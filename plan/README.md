@@ -43,15 +43,16 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 | 7 | D-50, D-51, D-52 | D-52 es opcional |
 | Bloqueado | B-41 | Necesita un export real de analíticas (ver decisiones) |
 
-```
-A-01 ─ A-02 ─────────────┐
-A-03 ────────────────────┤
-A-04 ─ A-06 ─┬─ B-10 ─ B-11 ─┐
-             ├─ B-20 ─ B-21..B-24 ─ B-25 ─┤
-             ├─ B-31 ─ B-30 ─────────────┤
-             └─ B-40 ────────────────────┴─ C-60..C-64 ─ C-65 ─ D-50..D-52
-B-41 (bloqueado hasta tener export) ────────┘ (se integra en C-60 y C-64 cuando exista)
-```
+Dependencias principales:
+
+- A-01 -> A-02 -> B-30
+- A-03 -> B-30
+- A-04 -> todo el bloque B
+- B-10 -> B-11 -> C-60 a C-64
+- B-20 -> B-21 a B-24 -> B-25 -> C-60, C-61, C-62
+- B-31 -> B-30 -> C-60, C-62, C-63, C-64
+- B-40 -> B-41 (bloqueado por P-2) y C-61
+- C-60 a C-64 -> C-65 -> bloque D
 
 ## Decisiones pendientes del usuario
 

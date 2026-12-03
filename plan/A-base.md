@@ -119,7 +119,7 @@ Correcciones y decisiones que el resto del plan necesita. Son tickets pequeños.
 **Hacer:** un workflow que corra en cada push y pull request:
 - `python3 -m unittest discover` sobre `shared/` y `tools/`.
 - `python3 tools/sync_shared.py --check`.
-- Comprobaciones de `CONTRIBUTING.md` que se pueden automatizar: enlaces locales que resuelven, sin `TODO`, sin guiones largos ni medios, frontmatter con `name` y `description` en cada `SKILL.md`, cuerpo de `SKILL.md` por debajo de 500 líneas.
+- Comprobaciones de `CONTRIBUTING.md` que se pueden automatizar: enlaces locales que resuelven, sin `TODO` (excluyendo `plan/`, que menciona la regla), sin guiones largos ni medios, frontmatter con `name` y `description` en cada `SKILL.md`, cuerpo de `SKILL.md` por debajo de 500 líneas.
 
 **Aceptación:**
 - El workflow pasa en la rama actual.
