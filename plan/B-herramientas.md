@@ -129,7 +129,7 @@ Cada script:
 
 ### B-31. Lista de frases vacías
 
-**Depende de:** A-04. Idiomas según P-3 (por defecto inglés y español).
+**Depende de:** A-04. Idiomas: inglés y español (P-3 resuelto).
 **Archivos:** nuevo `shared/data/banned-phrases.json`.
 
 **Hacer:**

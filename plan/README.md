@@ -34,7 +34,8 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 
 | Oleada | Tickets en paralelo | Notas |
 |---|---|---|
-| 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | A-05 espera respuesta del usuario |
+| 0 | A-05, solo | Toca casi todo el repo. Espera la respuesta a P-4 |
+| 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | |
 | 2 | B-10, B-20, B-31, B-40 | |
 | 3 | B-11, B-21, B-22, B-23, B-24, B-30 | B-21 a B-24 solo crean JSON y fixtures |
 | 4 | B-25 | Pruebas de repetibilidad de todas las rúbricas |
@@ -54,13 +55,14 @@ Dependencias principales:
 - B-40 -> B-41 (bloqueado por P-2) y C-61
 - C-60 a C-64 -> C-65 -> bloque D
 
-## Decisiones pendientes del usuario
+## Decisiones del usuario
 
 | Id | Pregunta | Bloquea |
 |---|---|---|
-| P-1 | El pie de cada `SKILL.md` enlaza a `promiseclick0-eng/linkedin-pipeline-playbooks`, pero este repo es `marketingits82-cmd/linkedin-pipeline-playbooks`. ¿Es intencional (repo espejo) o hay que corregirlo? | A-05 |
-| P-2 | Un export real de analíticas de la página y de posts (anonimizado si hace falta). Sin él, el lector de analíticas se escribiría a ciegas. | B-41 |
-| P-3 | Idiomas de la lista de frases vacías. Por defecto: inglés y español. | B-31 (se asume el valor por defecto si no hay respuesta) |
+| P-1 | ¿Qué hacer con las referencias a PromiseClick? **Resuelto:** eliminarlas todas. | A-05 |
+| P-2 | Un export real de analíticas de la página y de posts, descargado desde LinkedIn (anonimizado si hace falta). Solo para ver las columnas reales; no se sube al repo. Sin él, el lector de analíticas se escribiría a ciegas. | B-41 |
+| P-3 | Idiomas de la lista de frases vacías. **Resuelto:** inglés y español. | B-31 |
+| P-4 | El contenido actual se publicó con licencia CC BY 4.0, que obliga a atribuir al autor original si se reutiliza. Si el usuario es el titular de PromiseClick (o tiene su permiso), se elimina todo. Si no, hay que dejar un aviso mínimo de atribución (por ejemplo un archivo `NOTICE` con el autor original, la licencia y "modificado"), aunque se quiten todos los demás enlaces y menciones. | A-05 |
 
 ## Convenciones para todos los agentes
 

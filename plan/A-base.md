@@ -98,16 +98,30 @@ Correcciones y decisiones que el resto del plan necesita. Son tickets pequeños.
 
 ---
 
-## A-05. Corregir el enlace del pie de las skills
+## A-05. Eliminar todas las referencias a PromiseClick
 
-**Depende de:** respuesta del usuario a P-1. **No empezar sin ella.**
-**Archivos:** los 13 `SKILL.md` y cualquier otro archivo con el enlace.
+**Decisión del usuario (P-1):** eliminar toda referencia a PromiseClick del repo.
+**Depende de:** respuesta a P-4 (atribución de la licencia). **No empezar sin ella.**
+**Archivos:** los 13 `SKILL.md`, `README.md`, `CONTRIBUTING.md`, los README de cada carpeta, `references/linkedin-character-limits.md`, `templates/`, `prompts/founder-hooks.md`, `frameworks/clay-to-linkedin-prospecting-workflow.md`.
 
-**Hacer:** si el usuario confirma que hay que corregirlo, reemplazar `promiseclick0-eng/linkedin-pipeline-playbooks` por el repo correcto en todo el repo.
+**Alcance medido (unas 45 apariciones en 22 archivos):**
+- Pies de página "Part of ... by PromiseClick" y "Maintained by PromiseClick" en casi todos los archivos.
+- Enlaces a `github.com/promiseclick0-eng/linkedin-pipeline-playbooks`.
+- Enlaces a `promiseclick.com`: biblioteca de playbooks, blog, páginas de herramientas, y herramientas gratuitas que forman parte de un flujo (post formatter, About formatter, headline generator, post preview).
+- La regla de `CONTRIBUTING.md` sobre enlaces a páginas de PromiseClick.
 
-**Aceptación:** `grep -rn "promiseclick0-eng" .` no devuelve nada, o el usuario confirmó que el enlace es intencional y el ticket se cierra sin cambios.
+**Hacer:**
+- Quitar pies de página y menciones de marca. Si un pie solo decía la licencia, dejar solo "Licensed CC BY 4.0." o quitarlo.
+- Enlaces del repo `promiseclick0-eng`: cambiarlos por rutas relativas dentro del repo.
+- Enlaces a herramientas de `promiseclick.com` usadas en un flujo (por ejemplo, el paso 6 a 8 de "Formatting workflow" en la referencia de límites): quitar el enlace y reescribir el paso para que no dependa de una herramienta externa (por ejemplo, "Preview in LinkedIn before publishing" o "Run `validate.py`" cuando exista B-30). No sustituirlos por herramientas de otra marca sin preguntar.
+- Enlaces a artículos de blog o guías: quitarlos. Si el texto pierde una fuente necesaria para una afirmación, sustituirla por una fuente oficial (LinkedIn Help, documentación de Clay) o quitar la afirmación.
+- Atribución según la respuesta a P-4.
 
-**Nota de orquestación:** toca los 13 `SKILL.md`. No lanzarlo en paralelo con A-02 ni con el bloque C.
+**Aceptación:**
+- `grep -rni "promiseclick" --exclude-dir=.git --exclude-dir=plan .` no devuelve nada (salvo el aviso de atribución, si P-4 lo exige).
+- Ningún flujo de una skill o referencia quedó con un paso roto o un enlace muerto.
+
+**Nota de orquestación:** toca los 13 `SKILL.md` y casi todo el repo. Hacerlo solo, antes o después de la oleada 1, nunca en paralelo con A-02 ni con el bloque C. Recomendado: hacerlo primero, solo.
 
 ---
 
