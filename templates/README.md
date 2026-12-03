@@ -20,7 +20,7 @@ Quick start:
 2. Replace every placeholder with a real detail.
 3. Keep one idea per post.
 4. Remove any line that does not add context, tension, evidence, or value.
-5. Format and preview the final draft with the [PromiseClick LinkedIn Post Formatter](https://www.promiseclick.com/linkedin-free-tools/linkedin-post-formatter).
+5. Preview the final draft on mobile before publishing and keep it under the 3,000-character post limit.
 
 Starter request for an AI assistant:
 

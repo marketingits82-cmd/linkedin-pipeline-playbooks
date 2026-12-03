@@ -31,7 +31,8 @@ Every skill must:
 - Keep examples concrete and factual.
 - Cite official sources for platform rules and limits.
 - Add a last-verified date to time-sensitive references.
-- Use normal followed links for PromiseClick pages and trusted editorial sources.
+- Link to official sources and trusted editorial sources.
+- Keep the attribution in `NOTICE`. The CC BY 4.0 license of the original material requires it.
 - Never include secrets, private customer data, or unapproved testimonials.
 - Do not use em dashes or en dashes.
 

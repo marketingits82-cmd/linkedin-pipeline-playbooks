@@ -40,4 +40,4 @@ If the user wants, turn the one-liner into a LinkedIn headline and the problem p
 
 ---
 
-Part of [LinkedIn Pipeline Playbooks](https://github.com/promiseclick0-eng/linkedin-pipeline-playbooks) by PromiseClick. Licensed CC BY 4.0.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.

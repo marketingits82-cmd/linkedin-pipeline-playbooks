@@ -101,7 +101,7 @@ Correcciones y decisiones que el resto del plan necesita. Son tickets pequeños.
 ## A-05. Eliminar todas las referencias a PromiseClick
 
 **Decisión del usuario (P-1):** eliminar toda referencia a PromiseClick del repo.
-**Depende de:** respuesta a P-4 (atribución de la licencia). **No empezar sin ella.**
+**Estado:** hecho. P-4 resuelto: la atribución se conserva en `NOTICE`.
 **Archivos:** los 13 `SKILL.md`, `README.md`, `CONTRIBUTING.md`, los README de cada carpeta, `references/linkedin-character-limits.md`, `templates/`, `prompts/founder-hooks.md`, `frameworks/clay-to-linkedin-prospecting-workflow.md`.
 
 **Alcance medido (unas 45 apariciones en 22 archivos):**
@@ -118,7 +118,7 @@ Correcciones y decisiones que el resto del plan necesita. Son tickets pequeños.
 - Atribución según la respuesta a P-4.
 
 **Aceptación:**
-- `grep -rni "promiseclick" --exclude-dir=.git --exclude-dir=plan .` no devuelve nada (salvo el aviso de atribución, si P-4 lo exige).
+- `grep -rni "promiseclick" --exclude-dir=.git --exclude-dir=plan .` no devuelve nada (salvo `NOTICE`, que conserva la atribución).
 - Ningún flujo de una skill o referencia quedó con un paso roto o un enlace muerto.
 
 **Nota de orquestación:** toca los 13 `SKILL.md` y casi todo el repo. Hacerlo solo, antes o después de la oleada 1, nunca en paralelo con A-02 ni con el bloque C. Recomendado: hacerlo primero, solo.

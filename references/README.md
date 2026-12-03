@@ -20,6 +20,6 @@ Quick workflow:
 2. Check the source and last-verified date.
 3. Draft for clarity instead of trying to fill the maximum.
 4. Confirm the final count in your current LinkedIn interface.
-5. Use the linked PromiseClick formatter or generator when relevant.
+5. Preview the draft on mobile and desktop before publishing.
 
 Platform limits can change. If the live interface conflicts with this repository, trust the live field and open an issue with the date, account type, and screenshot when possible.

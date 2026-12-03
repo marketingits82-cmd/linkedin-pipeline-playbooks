@@ -86,4 +86,4 @@ For every asset, include a `Source basis` line naming the exact section, timesta
 
 ---
 
-Part of [LinkedIn Pipeline Playbooks](https://github.com/promiseclick0-eng/linkedin-pipeline-playbooks) by PromiseClick. Prepare final posts with the free [LinkedIn Post Formatter](https://www.promiseclick.com/linkedin-free-tools/linkedin-post-formatter). Licensed CC BY 4.0.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.

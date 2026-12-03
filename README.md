@@ -2,8 +2,6 @@
 
 Free, practical resources for B2B and SaaS founders and GTM teams building pipeline on LinkedIn: prompt packs, templates, and frameworks you can copy and use today.
 
-Maintained by [PromiseClick](https://www.promiseclick.com). Browse the full library, with guides and worked examples, at **[promiseclick.com/resources/playbooks](https://www.promiseclick.com/resources/playbooks)**.
-
 ## What's inside
 
 ### [Prompt packs](prompts/README.md)
@@ -37,8 +35,6 @@ Installable skills that teach Claude to do one job well, every time. Add a folde
 - **[LinkedIn Case Study Builder](claude-skills/linkedin-case-study-builder/SKILL.md)** - turns verified client evidence into case study posts, proof snippets, and Featured section assets without inventing results.
 - **[LinkedIn Featured Section Builder](claude-skills/linkedin-featured-section-builder/SKILL.md)** - turns supplied proof and resources into a focused three-item Featured sequence with ready-to-paste display copy.
 
-The complete guided versions, FAQs, internal tools, and related resources live in the [PromiseClick Playbooks library](https://www.promiseclick.com/resources/playbooks).
-
 ## How to use
 
 Choose the resource type that matches your workflow:
@@ -60,6 +56,7 @@ linkedin-pipeline-playbooks/
 |-- references/      Source-linked working references
 |-- CONTRIBUTING.md  Quality and contribution standards
 |-- LICENSE          CC BY 4.0 terms
+|-- NOTICE           Attribution for the original material
 `-- README.md        Repository overview
 ```
 
@@ -69,14 +66,8 @@ B2B and SaaS founders and GTM teams who use LinkedIn to generate pipeline and wa
 
 ## License
 
-Released under [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE). You are free to use, adapt, and share these resources, including commercially, as long as you credit PromiseClick with a link back to [promiseclick.com](https://www.promiseclick.com).
-
-LinkedIn Pipeline Playbooks (c) 2026 PromiseClick.
+Released under [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE). You are free to use, adapt, and share these resources, including commercially, as long as you keep the attribution in [NOTICE](NOTICE).
 
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a new skill or resource. New contributions must be distinct, source-aware, tested on realistic requests, and safe to use with real customer data.
-
-## About PromiseClick
-
-PromiseClick is a LinkedIn pipeline system for B2B and SaaS founders: positioning, founder-led content, and warm pipeline generation. Learn more at [promiseclick.com](https://www.promiseclick.com).

@@ -47,7 +47,7 @@ Use this default sequence:
 2. **Proof:** demonstrate credible expertise, process, or outcome.
 3. **Next step:** offer one useful, low-friction action.
 
-Treat this as a PromiseClick operating recommendation, not a LinkedIn limit. Change the order when the visitor's context supports a better sequence, and explain why.
+Treat this as an operating recommendation, not a LinkedIn limit. Change the order when the visitor's context supports a better sequence, and explain why.
 
 ## Write the display copy
 
@@ -91,9 +91,9 @@ Return:
 - Mark missing evidence with `[PROOF NEEDED]`.
 - Mark permission uncertainty with `[PERMISSION NEEDED]`.
 - Mark inaccessible assets with `[REVIEW NEEDED]`.
-- Separate LinkedIn platform facts from PromiseClick recommendations.
+- Separate LinkedIn platform facts from this skill's recommendations.
 - Prefer a smaller credible sequence over a full but confusing section.
 
 ---
 
-Part of [LinkedIn Pipeline Playbooks](https://github.com/promiseclick0-eng/linkedin-pipeline-playbooks) by PromiseClick. Licensed CC BY 4.0.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.

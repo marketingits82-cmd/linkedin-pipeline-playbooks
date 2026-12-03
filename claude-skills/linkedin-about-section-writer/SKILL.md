@@ -79,4 +79,4 @@ Before returning the copy, verify:
 
 ---
 
-Part of [LinkedIn Pipeline Playbooks](https://github.com/promiseclick0-eng/linkedin-pipeline-playbooks) by PromiseClick. Format the final copy with the free [LinkedIn About Section Formatter](https://www.promiseclick.com/linkedin-free-tools/linkedin-about-section-formatter). Licensed CC BY 4.0.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.
