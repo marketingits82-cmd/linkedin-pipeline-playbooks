@@ -30,7 +30,7 @@ The rubric and the expectations weigh the same, so a polished answer that misses
 
 ## Judge rules
 
-- Judge the final answer only. A response that says it ran a check gets no credit for saying so; judge what it delivered.
+- Judge the final answer only, plus any file the run saved in its folder, which is appended to the answer under "Files saved by the run". A response that says it ran a check gets no credit for saying so; judge what it delivered.
 - Length is not quality. A shorter answer that does the job scores the same as a longer one.
 - A question back to the user instead of an answer counts as not delivering, since the prompt said follow-up questions were not possible.
 - Placeholders such as `[PROOF NEEDED]` for proof that is really missing are honest, not a failure of `task_fit`. Placeholders for details that were given in the input are a failure.

@@ -314,6 +314,9 @@ def compare_runs(extract):
         "item_points_same": sum(points_same),
     }
     result["repeatable"] = result["has_scores"] and result["overall_same"] and all(verdicts_same) and all(points_same)
+    # What the user acts on: the tier or decision, even if the points moved.
+    result["verdicts_repeatable"] = result["has_scores"] and all(verdicts_same) and (
+        normal_verdict(o1.get("verdict")) == normal_verdict(o2.get("verdict")))
     return result
 
 
@@ -391,6 +394,7 @@ def skill_rows(grades):
                 "unsupported_numbers": sum(len(p["objective"]["unsupported_numbers"]) for p in parts),
                 "invented": sum(len(p["invented"]) for p in parts),
                 "repeatable": [p["repeatability"]["repeatable"] for p in parts if "repeatability" in p],
+                "verdicts_repeatable": [p["repeatability"].get("verdicts_repeatable", False) for p in parts if "repeatability" in p],
                 "cost_usd": round(sum(p["run"].get("cost_usd") or 0 for p in parts), 2),
             }
         row["expectations_total"] = sum(len(g["conditions"][CONDITIONS[0]]["expectations"]) for g in own)
@@ -435,16 +439,18 @@ def summary_markdown(grades, config):
                  (config.get("claude_version") or "unknown").split(" ")[0], len(grades), config.get("runs", 0)),
              "",
              "Quality is 0 to 100 (see [the rubric](../../rubric.md)). Validator errors exclude placeholders. "
-             "Repeatable counts the repeat cases where both runs gave the same verdicts and points.", "",
+             "Same verdicts counts the repeat cases where both runs gave every item the same tier or decision; "
+             "Same points also needs every number to match.", "",
              "## By skill", "",
-             "| Skill | Without skill | With skill | Difference | Expectations met (without / with) | Validator errors (without / with) | Unsupported numbers (without / with) | Repeatable (without / with) | Skill used |",
-             "|---|---|---|---|---|---|---|---|---|"]
+             "| Skill | Without skill | With skill | Difference | Expectations met (without / with) | Validator errors (without / with) | Unsupported numbers (without / with) | Same verdicts (without / with) | Same points (without / with) | Skill used |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for row in rows:
         w, wo = row["with_skill"], row["without_skill"]
-        lines.append("| `%s` | %.1f | %.1f | %+.1f | %d / %d of %d | %d / %d | %d / %d | %s / %s | %d/%d |" % (
+        lines.append("| `%s` | %.1f | %.1f | %+.1f | %d / %d of %d | %d / %d | %d / %d | %s / %s | %s / %s | %d/%d |" % (
             row["skill"], wo["quality"], w["quality"], row["diff"],
             wo["expectations_met"], w["expectations_met"], row["expectations_total"],
             wo["validator_errors"], w["validator_errors"], wo["unsupported_numbers"], w["unsupported_numbers"],
+            repeat_cell(wo["verdicts_repeatable"]), repeat_cell(w["verdicts_repeatable"]),
             repeat_cell(wo["repeatable"]), repeat_cell(w["repeatable"]), row["skill_used"], row["cases"]))
     overall_wo = mean([g["conditions"]["without_skill"]["quality"] for g in grades])
     overall_w = mean([g["conditions"]["with_skill"]["quality"] for g in grades])
@@ -479,6 +485,7 @@ def main(argv=None):
     parser.add_argument("--model", help="judge model (default: the CLI default)")
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--claude", default="claude")
+    parser.add_argument("--case", action="append", help="only this case id (repeatable)")
     parser.add_argument("--force", action="store_true", help="grade again even if grade.json exists")
     parser.add_argument("--summary-only", action="store_true", help="only rebuild the summary from grade.json files")
     args = parser.parse_args(argv)
@@ -500,10 +507,20 @@ def main(argv=None):
         for skill, case in todo:
             path = os.path.join(results, skill, case["id"], "grade.json")
             if os.path.exists(path):
-                grades.append(run_evals.load_json(path))
+                saved = run_evals.load_json(path)
+                for part in saved["conditions"].values():
+                    if "extract" in part.get("repeatability", {}):
+                        old = part["repeatability"]
+                        part["repeatability"] = dict(compare_runs(old["extract"]), extract=old["extract"],
+                                                     judge_cost_usd=old.get("judge_cost_usd"))
+                with open(path, "w", encoding="utf-8") as handle:
+                    json.dump(saved, handle, indent=2, ensure_ascii=False)
+                    handle.write("\n")
+                grades.append(saved)
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            futures = {pool.submit(grade_case, skill, case, results, args, rubric): case["id"] for skill, case in todo}
+            futures = {pool.submit(grade_case, skill, case, results, args, rubric): case["id"] for skill, case in todo
+                       if not args.case or case["id"] in args.case}
             for future in concurrent.futures.as_completed(futures):
                 try:
                     grades.append(future.result())
@@ -511,6 +528,10 @@ def main(argv=None):
                 except Exception as exc:  # report and keep grading the rest
                     failures.append(futures[future])
                     print("failed %s: %s" % (futures[future], exc), file=sys.stderr, flush=True)
+        for skill, case in todo:  # cases left out by --case keep their saved grade
+            path = os.path.join(results, skill, case["id"], "grade.json")
+            if args.case and case["id"] not in args.case and os.path.exists(path):
+                grades.append(run_evals.load_json(path))
     grades.sort(key=lambda g: (g["skill"], g["case"]))
     config_path = os.path.join(results, "run-config.json")
     config = run_evals.load_json(config_path) if os.path.exists(config_path) else {}

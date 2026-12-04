@@ -110,6 +110,23 @@ class RunnerTest(unittest.TestCase):
         self.assertTrue(run_evals.full_prompt({"prompt": "Hola", "language": "es"}).endswith(run_evals.SUFFIX["es"]))
         self.assertTrue(run_evals.full_prompt({"prompt": "Hi"}).endswith(run_evals.SUFFIX["en"]))
 
+    def test_saved_files_are_kept_with_the_answer(self):
+        case = {"files": {"leads.csv": "a,b\n"}, "profile": True}
+        ws, _ = run_evals.prepare_workspace(os.path.join(self.base, "w"), case, "with_skill")
+        with open(os.path.join(ws, "post.md"), "w", encoding="utf-8") as handle:
+            handle.write("The post text.")
+        with open(os.path.join(ws, ".claude", "notes.md"), "w", encoding="utf-8") as handle:
+            handle.write("ignored")
+        files = run_evals.saved_files(ws, case)
+        self.assertEqual(files, [("post.md", "The post text.")])
+        with open(os.path.join(ws, "leads.csv"), "w", encoding="utf-8") as handle:
+            handle.write("a,b,score\n")
+        self.assertEqual([rel for rel, _ in run_evals.saved_files(ws, case)], ["leads.csv", "post.md"])
+        text = run_evals.answer_text("I saved the post.", files)
+        self.assertIn("## Files saved by the run", text)
+        self.assertIn("### post.md\n\n````\nThe post text.\n````", text)
+        self.assertEqual(run_evals.answer_text("Only text.\n\n", []), "Only text.\n")
+
     def test_parse_stream(self):
         lines = [
             json.dumps({"type": "system", "subtype": "init", "model": "test-model"}),
@@ -189,6 +206,9 @@ class GraderTest(unittest.TestCase):
         self.assertFalse(result["repeatable"])
         self.assertEqual(result["item_verdicts_same"], 1)
         self.assertEqual(result["item_points_same"], 0)
+        self.assertTrue(result["verdicts_repeatable"])
+        moved["run2"]["items"]["Rachel"]["verdict"] = "B"
+        self.assertFalse(grade.compare_runs(moved)["verdicts_repeatable"])
         empty = {"run1": {"overall": {"verdict": None, "points": None}, "items": {}},
                  "run2": {"overall": {"verdict": None, "points": None}, "items": {}}}
         self.assertFalse(grade.compare_runs(empty)["repeatable"])

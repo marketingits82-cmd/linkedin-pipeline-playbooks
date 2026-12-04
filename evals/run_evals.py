@@ -9,7 +9,8 @@ the same files, and the same tools. The only difference is that the
 .claude/skills/.
 
 Outputs go to evals/results/<date>/<skill>/<case id>/:
-  with_skill.md, without_skill.md          final answer of each run
+  with_skill.md, without_skill.md          final answer of each run, plus any
+                                           file the run saved in its folder
   with_skill.json, without_skill.json      run facts: cost, turns, tools, skills used
   with_skill-2.*, without_skill-2.*        second run, for cases with "repeat": true
 
@@ -52,6 +53,7 @@ SUFFIX = {
 # Variables that would point a run at the repository or the parent session.
 DROP_ENV = ("CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD", "CLAUDE_ADDITIONAL_DIRECTORIES", "LINKEDIN_PROFILE")
 PROFILE_NAME = "linkedin-profile.json"
+MAX_SAVED_CHARS = 20000
 
 
 def load_json(path):
@@ -119,6 +121,50 @@ def prepare_workspace(base, case, condition):
                 shutil.copytree(os.path.join(SKILLS, name), os.path.join(target, name),
                                 ignore=shutil.ignore_patterns("__pycache__"))
     return workspace, home
+
+
+def input_files(case):
+    """Name and content of every file the workspace starts with."""
+    files = dict(case.get("files", {}))
+    if case.get("profile"):
+        files[PROFILE_NAME] = json.dumps(eval_profile(), indent=2, ensure_ascii=False)
+    return files
+
+
+def saved_files(workspace, case, limit=MAX_SAVED_CHARS):
+    """Files the run created or changed in its workspace, outside .claude/.
+
+    Claude sometimes saves the deliverable to a file and only summarizes it
+    in its reply. These files are kept with the answer so the judge sees
+    what the user would have.
+    """
+    inputs = input_files(case)
+    found = []
+    for dirpath, dirnames, filenames in os.walk(workspace):
+        dirnames[:] = sorted(d for d in dirnames if d != ".claude" and d != "__pycache__")
+        for filename in sorted(filenames):
+            path = os.path.join(dirpath, filename)
+            rel = os.path.relpath(path, workspace).replace(os.sep, "/")
+            try:
+                with open(path, encoding="utf-8") as handle:
+                    content = handle.read()
+            except (UnicodeDecodeError, OSError):
+                continue
+            if rel in inputs and (content == inputs[rel] or rel == PROFILE_NAME):
+                continue
+            if len(content) > limit:
+                content = content[:limit] + "\n[file cut at %d characters]" % limit
+            found.append((rel, content))
+    return found
+
+
+def answer_text(result, files):
+    text = result.rstrip() + "\n"
+    if files:
+        text += "\n---\n\n## Files saved by the run\n"
+        for rel, content in files:
+            text += "\n### %s\n\n````\n%s\n````\n" % (rel, content.rstrip())
+    return text
 
 
 def build_command(claude, prompt, model=None, budget=None):
@@ -198,7 +244,9 @@ def run_one(skill, case, run_name, out_dir, args):
             out = exc.stdout or ""
             lines = (out.decode("utf-8", "replace") if isinstance(out, bytes) else out).splitlines()
             stderr, code = "timeout after %ss" % args.timeout, None
+        files = saved_files(workspace, case)
     facts = parse_stream(lines)
+    facts["files_saved"] = [rel for rel, _ in files]
     facts.update({"skill": skill, "case": case["id"], "run": run_name, "condition": condition,
                   "exit_code": code, "wall_s": round(time.time() - started, 1)})
     if code != 0 or not facts["result"]:
@@ -208,7 +256,7 @@ def run_one(skill, case, run_name, out_dir, args):
         handle.write("\n")
     if facts["result"] and code == 0:
         with open(answer_path, "w", encoding="utf-8") as handle:
-            handle.write(facts["result"].rstrip() + "\n")
+            handle.write(answer_text(facts["result"], files))
         return run_name, case["id"], "done"
     return run_name, case["id"], "failed: " + facts.get("error", "")
 
@@ -221,6 +269,10 @@ def claude_version(claude):
 
 
 def write_config(out_dir, args, jobs):
+    """Record how the folder was produced. A later partial run (--case, --skill)
+    into the same folder keeps the first record."""
+    if os.path.exists(os.path.join(out_dir, "run-config.json")):
+        return
     config = {
         "date": os.path.basename(out_dir.rstrip(os.sep)),
         "claude_version": claude_version(args.claude),
@@ -240,6 +292,8 @@ def main(argv=None):
     parser.add_argument("--out", help="results folder (default: evals/results/<today>)")
     parser.add_argument("--skill", action="append", help="only this skill (repeatable)")
     parser.add_argument("--case", action="append", help="only this case id (repeatable)")
+    parser.add_argument("--run", action="append", choices=["with_skill", "without_skill", "with_skill-2", "without_skill-2"],
+                        help="only this run of each case (repeatable)")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--model", help="model for every run (default: the CLI default)")
     parser.add_argument("--budget", type=float, default=4.0, help="maximum USD per run")
@@ -250,7 +304,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     out_dir = args.out or os.path.join(EVALS, "results", datetime.date.today().isoformat())
-    jobs = [(skill, case, name) for skill, case in load_cases(args.skill, args.case) for name in run_names(case)]
+    jobs = [(skill, case, name) for skill, case in load_cases(args.skill, args.case) for name in run_names(case)
+            if not args.run or name in args.run]
     if args.dry_run:
         for skill, case, name in jobs:
             print("%s  %s  %s" % (skill, case["id"], name))
