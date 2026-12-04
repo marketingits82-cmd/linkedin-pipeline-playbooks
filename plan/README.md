@@ -70,12 +70,12 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 
 | Ticket | Estado | Nota |
 |---|---|---|
-| A-01 | pendiente | |
-| A-02 | pendiente | |
-| A-03 | pendiente | |
-| A-04 | pendiente | |
+| A-01 | hecho | Nota de conexión en dm-writer: 200 por defecto, 300 solo si el usuario lo confirma |
+| A-02 | hecho | 5 marcas canónicas; `[CONFIRM]` fusionada en `[PROOF NEEDED]`; `[ICP]` pasa a hueco `[the ICP]`; enlaces `[NOTICE]` pasan a `[NOTICE file]` |
+| A-03 | hecho | 16 campos en JSON. LinkedIn Help no publica límites de página de empresa ni de Featured: van como `to_verify` (tagline y descripción con fuente LinkedIn Learning; especialidades, una especialidad y Featured sin valor fiable, `max: null`) |
+| A-04 | hecho | `shared/`, `tools/sync_shared.py` con manifiestos en `shared/manifest.d/`; las carpetas `scripts/` y `data/` de cada skill las gestiona la herramienta |
 | A-05 | hecho | Referencias a PromiseClick eliminadas; atribución en `NOTICE` |
-| A-06 | pendiente | |
+| A-06 | hecho | `.github/workflows/checks.yml` y `tools/check_repo.py`; la coherencia Markdown y JSON de límites y marcas (A-02, A-03) se comprueba aquí |
 | B-10 | pendiente | |
 | B-11 | pendiente | |
 | B-20 | pendiente | |
@@ -116,7 +116,7 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 | Oleada | Tickets en paralelo | Notas |
 |---|---|---|
 | 0 | A-05, solo | **Hecho** |
-| 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | A-02 y A-03 tocan `references/README.md`: conflicto pequeño previsto |
+| 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | **Hecho** |
 | 2 | B-10, B-20, B-31, B-40 | |
 | 3 | B-11, B-21, B-22, B-23, B-24, B-30 | B-21 a B-24 solo crean JSON y fixtures |
 | 4 | B-25 | Pruebas de repetibilidad de todas las rúbricas |
