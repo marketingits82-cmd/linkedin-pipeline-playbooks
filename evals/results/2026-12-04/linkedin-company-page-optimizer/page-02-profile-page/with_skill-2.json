@@ -1,0 +1,56 @@
+{
+  "result": "I scored the page at **7/14 (\"Needs work\")** and rewrote the tagline, About section, cover text, button, specialties and post plan. The two biggest problems are that none of your proof is on the page, and the page doesn't say who it's for or what result it delivers.\n\n## Assumptions\n- **Your data:** I used `linkedin-profile.json` as your real company data. Your current page doesn't show a location, and your website button goes to the home page.\n- **\"(fictional example)\" labels:** The company name and every proof source in that file carry this label. I took them as leftover template text, used \"Lumen Ledger\" as the name and treated the three proof points as verified. If those results aren't real, take them out before publishing.\n- **Not reviewed:** I didn't look at your website or your founders' LinkedIn profiles, so the consistency score is partly a guess.\n- **Activity score:** There was no analytics export, so I scored activity from your description of the feed.\n\n## Summary\nThe page is complete and easy to find in search, because \"month-end close\" is in the tagline and the specialties. But it speaks to \"finance teams\" in general and promises \"close faster\" with nothing to back it up. Your strongest material — the five-day close, nightly intercompany reconciliation, the Northwind result and SOC 2 — isn't on the page, and the button leads to a generic demo instead of your close diagnostic.\n\n## Scorecard\n| Area | Score | What I saw |\n|---|---|---|\n| Completeness | 1 | Every field is filled in except location. I couldn't check the 11-50 size. |\n| Positioning | 1 | The buyer is described broadly and there's no measurable result or explanation of what you do differently. |\n| Discoverability | 2 | \"Month-end close\" is in the tagline, plus five accurate specialties. |\n| Trust | 0 | \"Close faster\" has no customer, number or certification behind it. |\n| Conversion | 1 | A generic \"Visit website\" button and \"Book a demo\", instead of the diagnostic. |\n| Consistency | 1 | The page says \"finance teams\" and \"demo\"; your positioning says multi-entity teams, a five-day close and a diagnostic. |\n| Activity | 1 | About one post a week, mostly product updates with little expertise or proof. |\n| **Total** | **7/14** | **Needs work** |\n\n**Top three fixes:** add proof, then sharpen positioning, then make the next step specific.\n\n## Ready-to-paste copy\n\n**Tagline options**\n1. Month-end close software for multi-entity finance teams. Close in five days, not twelve. *(recommended)*\n2. Close the books in five days, not twelve. Nightly intercompany reconciliation for multi-entity teams.\n3. Month-end close software that reconciles intercompany every night, so multi-entity teams close in five days.\n\n**About** (also saved in `about.txt`)\n> Lumen Ledger is month-end close software for multi-entity finance teams at B2B SaaS and marketplace companies.\n>\n> Most close delays trace back to one task: tying out intercompany balances once a month, under deadline, in spreadsheets. It usually breaks when you open a second entity, hire a new CFO, or prepare for a first audit.\n>\n> We reconcile intercompany balances every night instead of once at month end. By close week, most of the matching is already done, with an audit trail behind every entry. The goal is a five-day close instead of twelve.\n>\n> What that looks like in practice:\n> - Northwind Parcel cut its close from 12 to 5 business days.\n> - A Series B marketplace removed 40 hours of manual reconciliation per month.\n> - SOC 2 Type II report available on request.\n>\n> Who we are not for: single-entity companies, teams under 20 people, or companies running an in-house ERP.\n>\n> Month end should be boring. If your team works weekends to tie out intercompany, book a 20-minute close diagnostic: lumen-ledger.example.com/diagnostic\n\n**Cover image text**\n- **Headline:** Close in five days, not twelve.\n- **Supporting line:** Intercompany reconciled every night, with an audit trail behind every entry.\n- Keep the checklist screenshot behind the text.\n\n**Button:** Keep \"Visit website\", but point it at `/diagnostic` instead of the home page so it matches the end of the About. Changing the button's link may require a super admin or content admin role on the page. Remove \"Book a demo\" from your page entirely so there is only one next step.\n\n**Specialties:** month-end close, intercompany reconciliation, multi-entity accounting, financial close software, audit readiness\n\n**Other fields:** Add your headquarters location. Keep the industry (Software Development) and the size (11-50, which counts your own employees).\n\n**Three recurring post ideas**\n1. **Northwind's close timeline:** a day-by-day comparison of the 12-day close and the 5-day close. Pin this one.\n2. **\"Second entity\" checklist:** what breaks when you add an entity. This covers your most common buying trigger.\n3. **Monthly opinion post on audit readiness:** one intercompany mistake that auditors flag, and how a nightly audit trail prevents it.\n\n## Proof gaps\n- **Northwind case study:** link to it if one is public. If you have permission, a quote from their Controller would help.\n- **Series B marketplace:** keep it unnamed, since that proof point is approved for anonymous use only.\n- **SOC 2:** link the trust center in a post or in the Featured section.\n- **Website and founder profiles:** check that they say \"multi-entity\" and \"five days, not twelve\" in the same way as the page.\n\n## 30-day checklist\n- **Week 1:** paste in the new copy, update the cover, change the button link, add the location.\n- **Week 2:** publish and pin the Northwind post.\n- **Week 3:** publish the second-entity checklist and ask your founders to update their headlines to match.\n- **Week 4:** publish the audit-readiness post. Then export page analytics to check the engagement rate, which should be 2% or higher.\n- **Ongoing:** about one post in four can be a product update; the rest should show expertise or proof.\n\n## Checks\nThe validator found no errors.\n\n| Field | Length |\n|---|---|\n| Tagline 1 | 88/120 |\n| Tagline 2 | 101/120 |\n| Tagline 3 | 108/120 |\n| About | 1,025/2,000 |\n| Specialties | 5/20 |\n\n- **Limits:** LinkedIn Help doesn't publish limits for these page fields, so they're working estimates. Check them in the live editor.\n- **Numbers and names:** every number and customer name in the copy matches the proof list in your profile.\n- **No placeholders:** nothing is waiting on missing information.\n\nFiles are in `linkedin-page-audit/`:\n- about.txt\n- fields.json\n- evaluation.json",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.33605640000000003,
+  "num_turns": 10,
+  "duration_s": 56.2,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-company-page-optimizer\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-v1v4gwwb/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-v1v4gwwb/ws/.claude/skills/linkedin-company-page-optimizer && python3 scripts/profile.py missing --for linkedin-company-page-..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"grep -n \\\"argv\\\\|add_argument\\\\|environ\\\\|linkedin-profile\\\\|def find\\\" scripts/profile.py scripts/validate.py | head -40\", \"description\": \"See how..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-v1v4gwwb/ws/linkedin-profile.json && python3 scripts/profile.py missing --for linkedin-company-page-opti..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-v1v4gwwb/ws/linkedin-page-audit && cd /tmp/linkedin-eval-v1v4gwwb/ws/linkedin-page-audit && cat > evaluation.json <<'EO..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-v1v4gwwb/ws/linkedin-profile.json && python3 - <<'EOF'\\nimport json\\nabout = \\\"\\\"\\\"Lumen Ledger is month..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 - <<'EOF'\\nimport json\\nf=json.load(open(\\\"fields.json\\\"))\\nopen(\\\"about.txt\\\",\\\"w\\\").write(f[\\\"company_page_description\\\"]+\\\"\\\\n\\\")\\nEOF\\n..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-company-page-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py",
+    "score.py"
+  ],
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-02-profile-page",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 57.4
+}

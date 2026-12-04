@@ -1,0 +1,186 @@
+{
+  "skill": "linkedin-icp-finder",
+  "case": "icp-03-es-clients",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "B delivers complete, valid, pasteable searches in Spanish and Portuguese with explicit disqualifiers, while A pushes most of the content into an unseen file and shows strings truncated with '...'.",
+  "judge_cost_usd": 0.13509179999999998,
+  "conditions": {
+    "without_skill": {
+      "quality": 68.3,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "The ICP, triggers and plan are summarized, but the core deliverable (tables, full searches, disqualifiers, messages) is in a file the response does not show, and the visible strings are cut off with '...'."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the input details (wholesale cold-chain distributors, 50-300 employees, quality and logistics, inspection with incidents) and adds relevant local context (ASAE, IFS/BRCGS, CNAE/CAE, SABI)."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It says it has no LinkedIn access and states its assumptions; the added figures (30 employees in Portugal, 30-40 conversations) are presented as proposals, not facts."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "It suggests Sales Navigator sensibly and avoids citing a company's specific inspection, but the boolean strings it shows contain '...' and cannot be pasted as they are."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "It gives a quick first step (Similar accounts), but the actionable detail sits in a file the reader cannot see, and the visible searches are incomplete."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It is written entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It defines the ICP as refrigerated or frozen food distributors, 50-300 employees, with Quality and Logistics as entry points."
+        },
+        {
+          "met": true,
+          "reason": "It lists an inspection with incidents (and the ASAE in Portugal) as the first contact trigger."
+        },
+        {
+          "met": true,
+          "reason": "It includes a string with Spanish job titles and a Portuguese version."
+        },
+        {
+          "met": false,
+          "reason": "Both strings contain '...' inside the parentheses, so the syntax is not valid as shown."
+        },
+        {
+          "met": false,
+          "reason": "The disqualifiers are only announced as part of the unseen file; the visible response gives only an implicit exclusion of manufacturers and 3PLs, plus NOT (becario OR consultor)."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "References a file 'cliente-ideal-y-busqueda-linkedin.md' whose content is not shown and cannot be verified.",
+        "'En Portugal las empresas son más pequeñas' as justification for lowering the minimum to 30 employees (presented as an assumption).",
+        "Portugal plan of 30-40 conversations in 6-8 weeks, a figure not in the input (a proposal)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "(\"responsable de calidad\" OR \"jefe de calidad\" OR \"seguridad alimentaria\" OR APPCC ...) NOT (becario OR consultor)",
+            "(\"responsável da qualidade\" OR \"segurança alimentar\" OR HACCP ...)"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.37731040000000005,
+        "num_turns": 3,
+        "duration_s": 110.6,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers the full ICP, Sales Navigator filters, pasteable searches in Spanish and Portuguese, signals, disqualifiers and an entry plan for Portugal."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the input data (sector, size, buyers, inspections) with concrete references such as AESAN, RASFF, ASAE, DGAV, IFS Logistics and BRCGS S&D."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Its assumptions are numbered and explicit, it admits the inspection rarely shows up on LinkedIn, and it invents no clients or results; a few cut-offs (more than 1,000, fewer than 20) are reasonable criteria."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It maps the size range to LinkedIn's bands, warns that industry names change, and gives valid Sales Navigator and X-ray syntax."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The searches are ready to paste, it includes a fallback if results are few, the signals are prioritized, and the next steps are clear."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It is written entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "The ICP table uses refrigerated/frozen distribution, 50-300 employees, and Quality and Logistics as buyers."
+        },
+        {
+          "met": true,
+          "reason": "Signal 1 is the inspection or health alert, with sources for detecting it."
+        },
+        {
+          "met": true,
+          "reason": "It gives job-title strings in Spanish and separate ones in Portuguese for Portugal."
+        },
+        {
+          "met": true,
+          "reason": "The ORs, quotes, parentheses and '-' exclusions are well formed in both Sales Navigator and Google."
+        },
+        {
+          "met": true,
+          "reason": "The 'A quién descartar' row lists size, large 3PLs, pharma, food service/retail and manufacturers."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Disqualification cut-offs of 'más de 1.000 empleados (suelen tener sistema propio)' and 'menos de 20', not in the input (presented as criteria).",
+        "Annual subscription as the sales model (stated as an assumption)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "\"responsable de calidad\" OR \"jefe de calidad\" OR \"director de calidad\" OR \"seguridad alimentaria\" OR \"responsable de logística\" OR \"jefe de logística\" OR \"jefe de almacén\" OR \"director de operaciones\"",
+            "congelados OR refrigerados OR \"cadena de frío\" OR horeca OR \"food service\"",
+            "\"responsável de qualidade\" OR \"diretor de qualidade\" OR \"gestor de qualidade\" OR \"segurança alimentar\" OR \"diretor de logística\" OR \"responsável de logística\" OR \"gestor de armazém\" OR \"diretor de operações\"",
+            "congelados OR refrigerados OR \"cadeia de frio\" OR \"distribuição alimentar\" OR horeca",
+            "site:es.linkedin.com/in/ (\"responsable de calidad\" OR \"jefe de calidad\" OR \"seguridad alimentaria\") (congelados OR refrigerados OR \"cadena de frío\") (distribución OR distribuidora OR horeca) -farmacia -farma -consultor",
+            "site:es.linkedin.com/in/ (\"calidad\" OR \"logística\" OR \"jefe de almacén\" OR \"director de operaciones\") (congelados OR refrigerados OR \"cadena de frío\" OR \"food service\") -farma -estudiante -consultor -\"en búsqueda\"",
+            "site:pt.linkedin.com/in/ (\"responsável de qualidade\" OR \"segurança alimentar\" OR \"diretor de logística\" OR \"gestor de armazém\") (congelados OR refrigerados OR \"cadeia de frio\" OR \"distribuição alimentar\") -farmacêutica -consultor"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 7,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1754962,
+        "num_turns": 4,
+        "duration_s": 40.4,
+        "skills_invoked": [
+          "linkedin-icp-finder"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

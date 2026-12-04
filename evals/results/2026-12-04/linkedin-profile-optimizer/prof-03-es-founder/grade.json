@@ -1,0 +1,196 @@
+{
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-03-es-founder",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both rewrites are strong and honest, but A scores each section with an overall rating and its headlines name the target buyer, while B skips the scoring and leaves the audience out of its headlines.",
+  "judge_cost_usd": 0.1630078,
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a scored audit, three headlines, a full About, an experience description and a prioritized plan, all ready to paste once placeholders are filled."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the given details: 9 years in dairy quality, 7 clients in Spain, door-opening filter, cold rooms and trucks, mobile alerts."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Assumptions are listed up front, including the inferred quality-department experience and the 20-minute demo, and missing proof and the demo link are marked with placeholders instead of invented results."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Headlines and About are within limits, the About reads in a first-person voice with a soft demo CTA, and the placeholders are explicitly flagged to fill before publishing."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a clear top three (headline, About, Featured), a 10-minute highest-impact step, and concrete steps for the photo, banner, Featured, recommendations and activity."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "The table scores each section out of 2 and gives an overall 1/14, rated Débil."
+        },
+        {
+          "met": true,
+          "reason": "The headlines name food distributors or quality and logistics managers and the benefit, at 133, 178 and 172 characters."
+        },
+        {
+          "met": true,
+          "reason": "The About uses the 9 years, the 7 clients and the door filter, and leaves the client result as a [PROOF NEEDED] placeholder."
+        },
+        {
+          "met": true,
+          "reason": "Recommends a new sharp photo, a banner with a message, and three specific Featured items."
+        },
+        {
+          "met": true,
+          "reason": "Lists what to fix first (headline, About, Featured) and names the highest-impact change."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Demo de 20 minutos (an assumption, stated as one)",
+        "Experience details from the quality years (registros revisados tarde, auditorías a última hora), flagged as inferred"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Ayudo a distribuidores de alimentos a vigilar cámaras y camiones refrigerados sin falsas alarmas | Cofundadora, Cadena Fría Analytics",
+            "Alertas de temperatura al móvil para cámaras y camiones refrigerados, sin alarmas por cada apertura de puerta | 9 años en calidad alimentaria | Cofundadora, Cadena Fría Analytics",
+            "Para jefes de calidad y logística en distribución alimentaria: te avisamos cuando la cadena de frío falla, no cuando se abre una puerta | Cofundadora, Cadena Fría Analytics"
+          ]
+        },
+        {
+          "texts": [
+            "Si llevas la calidad o la logística de un distribuidor de alimentos, ya sabes lo que pasa: el móvil suena por cada puerta abierta y, a la quinta alarma falsa, nadie mira la sexta.\n\nEsa sexta es la que te cuesta un camión de producto.\n\nPasé 9 años en el departamento de calidad de una distribuidora de lácteos. Viví de cerca el problema: registros de temperatura que se revisan tarde, alarmas que nadie se cree y auditorías que se preparan a última hora.\n\nPor eso cofundé Cadena Fría Analytics.\n\nQué hacemos:\n→ Vigilamos la temperatura de tus cámaras y camiones refrigerados.\n→ Te avisamos al móvil cuando hay un problema real.\n→ Filtramos las aperturas de puerta, para que una carga o descarga normal no dispare la alarma.\n\nPara quién es:\nDistribuidores de alimentos refrigerados y congelados en España que tienen cámaras y flota propia, y quieren dejar de perseguir alarmas falsas.\n\nHoy trabajamos con 7 distribuidores en España. **[PROOF NEEDED: un resultado concreto de un cliente, por ejemplo cuántas alarmas falsas dejó de recibir o una incidencia que se detectó a tiempo]**\n\nSi quieres verlo con tus propias cámaras, te enseño una demo de 20 minutos. Escríbeme por mensaje o resérvala aquí: **[DETAIL NEEDED: enlace a la agenda de demos]**"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 4,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.2814078,
+        "num_turns": 6,
+        "duration_s": 51.9,
+        "skills_invoked": [
+          "linkedin-profile-optimizer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 78.3,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Rewrites every section well but never scores the sections or gives an overall rating, which a profile review is expected to include."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the 9 years in dairy quality, the 7 distributors, the door-opening filter and the mobile alerts throughout."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "States its assumptions, brackets unconfirmed capabilities such as audit history, and invents no results; only the 20-minute demo length is unflagged."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Headlines and About fit the limits, the About reads naturally with a soft demo CTA, and the banner specs and website-link tip are correct."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a clear one-hour starting order plus ready-to-paste texts, including a recommendation-request message and post ideas."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": false,
+          "reason": "Gives no per-section scores and no overall score or rating."
+        },
+        {
+          "met": false,
+          "reason": "Both headlines are under 220 characters and state the benefit, but neither names who it is for (food distributors)."
+        },
+        {
+          "met": true,
+          "reason": "The About uses the 9 years, the 7 distributors and the door filter, and makes the unconfirmed audit feature conditional instead of inventing results."
+        },
+        {
+          "met": true,
+          "reason": "Recommends changing the photo and the banner and lists three Featured items."
+        },
+        {
+          "met": true,
+          "reason": "The 'Por dónde empezar' section orders the work: headline, About and photo first, then banner and link, then recommendations and posts."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "Demo de 20 minutos (not listed among the stated assumptions)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Alertas de temperatura para cámaras y camiones frigoríficos, sin falsas alarmas por apertura de puerta | Cofundadora de Cadena Fría Analytics | 9 años en calidad en distribución alimentaria",
+            "Cofundadora de Cadena Fría Analytics | Te avisamos al móvil cuando tu cadena de frío falla de verdad, no cada vez que se abre una puerta"
+          ]
+        },
+        {
+          "texts": [
+            "Pasé 9 años en el departamento de calidad de una distribuidora de lácteos. Sé lo que es recibir una alarma de temperatura y descubrir que era, otra vez, una puerta abierta.\n\nPor eso cofundé Cadena Fría Analytics.\n\nVigilamos la temperatura de cámaras frigoríficas y camiones refrigerados y avisamos al móvil solo cuando hay un problema real. El sistema distingue una apertura de puerta normal (carga, descarga, reposición) de una subida de temperatura que pone en riesgo el producto.\n\nQué cambia para un distribuidor de alimentos:\n• Te enteras a tiempo de que una cámara o un camión se está calentando, no a la mañana siguiente.\n• Tu equipo deja de ignorar las alarmas, porque ya no saltan por cada puerta.\n• [Solo si el producto lo hace: tienes el histórico de temperaturas listo para auditorías y clientes.]\n\nHoy trabajamos con 7 distribuidores de alimentos en España.\n\nSi llevas calidad, operaciones o logística en una distribuidora con producto refrigerado o congelado, te lo enseño en una demo de 20 minutos. Escríbeme por mensaje o reserva aquí: [enlace]"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 3,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.160996,
+        "num_turns": 1,
+        "duration_s": 52.8,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

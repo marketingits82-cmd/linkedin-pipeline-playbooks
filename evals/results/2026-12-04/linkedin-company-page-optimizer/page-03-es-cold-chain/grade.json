@@ -1,0 +1,198 @@
+{
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-03-es-cold-chain",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both are specific and usable, but A meets all six expectations, including the overall score and a tagline that names food distributors, while B gives no overall grade.",
+  "judge_cost_usd": 0.1614238,
+  "conditions": {
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a scored audit, ordered priorities, ready-to-paste tagline and About texts, specialties, button, sector, cover and a 30-day plan."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the real offer (cold rooms and refrigerated trucks, food distributors, door-opening filter, 7 clients in Spain) instead of generic IoT language."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It states its assumptions and marks missing proof with [PROOF NEEDED], but adds an unsupported claim ('No hacemos proyectos de software a medida'), an invented 2% engagement target, and a check about 'transformación digital', a phrase that is not in the input."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Tagline and About are within limits and read naturally, and the demo CTA fits a company page; the only placeholder is honestly flagged proof."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives clear top-three priorities, paste-ready texts and a week-by-week plan, though it points to /tmp files the user cannot open."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Written entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Gives 'Débil, 3 de 14' with a scored table and three prioritized fixes."
+        },
+        {
+          "met": true,
+          "reason": "All three tagline options are under 120 characters, and options 1 and 2 name food distributors and the problem solved."
+        },
+        {
+          "met": true,
+          "reason": "The About text uses only the given facts and the 7 clients, with a [PROOF NEEDED] placeholder instead of an invented result."
+        },
+        {
+          "met": true,
+          "reason": "Proposes cold chain, temperature monitoring, cold rooms and refrigerated transport, among others."
+        },
+        {
+          "met": true,
+          "reason": "Recommends 'Contactar' linked directly to the demo page."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "No hacemos proyectos de software a medida: nos dedicamos solo a la monitorización de temperatura en la cadena de frío.",
+        "Engagement target 'objetivo: 2 % o más' is not in the input.",
+        "Claim that it rewrote the phrase 'transformación digital', which does not appear in the input.",
+        "Character counts for the taglines do not match the texts (option 1 is about 90 characters, not 85)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Alertas de temperatura para cámaras y camiones frigoríficos de distribuidores de alimentos",
+            "Monitorización de la cadena de frío para distribución alimentaria, sin falsas alarmas por aperturas de puerta",
+            "Sabe al momento si una cámara o un camión frigorífico se sale de rango de temperatura"
+          ]
+        },
+        {
+          "texts": [
+            "Ayudamos a distribuidores de alimentos a saber en el momento cuándo una cámara o un camión frigorífico se sale de rango de temperatura.\n\nUna rotura de frío que nadie ve a tiempo acaba en mercancía perdida o en una reclamación. Y si el sistema salta cada vez que alguien abre la puerta, el equipo deja de hacer caso a las alarmas.\n\nCómo lo hacemos:\n• Sensores en cámaras y vehículos refrigerados envían la temperatura a nuestro software.\n• El software vigila cada equipo y avisa cuando algo se sale del rango configurado.\n• Un filtro de aperturas de puerta separa una carga normal de una rotura de frío real, para que cada aviso merezca atención.\n\nHoy trabajamos con 7 distribuidores de alimentos en España. [PROOF NEEDED: un resultado de un cliente, con su permiso]\n\nNo hacemos proyectos de software a medida: nos dedicamos solo a la monitorización de temperatura en la cadena de frío.\n\n¿Quieres verlo aplicado a tus cámaras y rutas? Pide una demo con el botón de esta página."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 4,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.3437264,
+        "num_turns": 7,
+        "duration_s": 64.9,
+        "skills_invoked": [
+          "linkedin-company-page-optimizer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 81.7,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Covers every field with an ordered list of changes and paste-ready texts, but gives no overall score or level for the page."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Grounded in the real product, the door-opening filter, food distributors and the 7 clients, with buyer roles that are stated as an assumption."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Assumptions are stated and unknowns are bracketed, but the sample post 'un distribuidor de Valencia detectó un compresor fallando a las 3:00' reads like a real client case that the input does not support."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Tagline is within 120 characters, the button advice is realistic and the tone is natural, with bracketed placeholders only for details that were not given."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Changes are numbered by importance, with paste-ready texts plus button, UTM and content steps."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Written entirely in Spanish."
+        },
+        {
+          "met": false,
+          "reason": "Prioritizes the changes but gives no overall grade or level."
+        },
+        {
+          "met": true,
+          "reason": "The alternative tagline names food distribution and both options are under 120 characters, though the main proposal does not name the buyer."
+        },
+        {
+          "met": true,
+          "reason": "The About text uses the given facts and the 7 clients, with optional features bracketed for confirmation and no invented results."
+        },
+        {
+          "met": true,
+          "reason": "Lists concrete specialties such as cold chain, temperature monitoring, refrigerated transport and food safety."
+        },
+        {
+          "met": true,
+          "reason": "Recommends 'Contactar' or 'Más información' linked directly to the demo form."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Example post 'un distribuidor de Valencia detectó un compresor fallando a las 3:00' suggests a client case that is not in the input.",
+        "'Ya lo usan 7 distribuidores en España' assumes all 7 clients are distributors without flagging it as an assumption.",
+        "The '60 segundos' video and '20–30 minutos' demo length are not in the input (the demo length is stated as an assumption)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Control de temperatura para cámaras y camiones refrigerados. Alertas al momento, sin falsas alarmas por puertas.",
+            "Sensores y alertas de temperatura para la distribución de alimentos refrigerados."
+          ]
+        },
+        {
+          "texts": [
+            "Vigilamos la temperatura de cámaras frigoríficas y camiones refrigerados de distribuidores de alimentos. Si algo se sale de rango, te avisamos al momento. Si solo se ha abierto la puerta para cargar, no.\n\n**Cómo funciona**\n• Sensores en cámaras y vehículos que registran la temperatura de forma continua.\n• Alertas por [SMS / email / app] en cuanto se supera el rango que tú defines.\n• Filtro de aperturas de puerta: distingue una carga o descarga de un fallo real, para que tu equipo siga haciendo caso a las alarmas.\n• [Histórico de temperaturas exportable para auditorías y APPCC: solo si lo tenéis.]\n\n**Para quién:** distribuidores de alimentos con cámaras y flota refrigerada propia.\n\nYa lo usan 7 distribuidores en España.\n\n👉 Pide una demo de [20] minutos: [tuweb.es/demo]"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 3,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1288144,
+        "num_turns": 1,
+        "duration_s": 38.7,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

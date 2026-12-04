@@ -1,0 +1,40 @@
+{
+  "result": "**Contact Rachel Kim (Controller, Harborline) first.** She scored 95, the only A-tier lead. Three days ago she posted that her company opened a UK entity, which is the \"second legal entity\" trigger in your ICP. She's at a Series B marketplace with 151–200 employees and you're already connected, so start with a short DM about that new entity.\n\nI scored all 8 leads against the ICP in `linkedin-profile.json` using the lead-scorer rubric and its scoring script. The score is out of 100: role fit 30, company fit 25, decision power 15, trigger 20, warmth 10.\n\n| # | Name | Score | Tier | Why | Disqualifier |\n|---:|---|---:|---|---|---|\n| 1 | **Rachel Kim**, Controller @ Harborline | 95 | **A** | Buyer role, company matches type, size and stage, new UK entity 3 days ago, connected but no messages yet | — |\n| 2 | Omar Haddad, VP Finance @ Corvid Health Software | 75 | B | Budget owner, Series A B2B SaaS with 201–500 employees, 2 mutual connections; but no trigger in the data | — |\n| 3 | Greg Novak, Senior Accountant @ Pinecrest Commerce | 70 | B | Warmest lead: commented twice this month on your intercompany posts, at a Series B e-commerce company that fits; but he doesn't control the budget | — |\n| 4 | Tom Reyes, Software Engineer @ Brightloop | 40 | C | Company fits, but he isn't in the finance buying group, so he can't rank above C. One like on a post | — |\n| — | Aisha Bello, VP Finance @ Quillmark | 90 | Disqualified | Strong fit otherwise (new CFO last month) | Based in London; your ICP covers only the US and Canada |\n| — | Lena Fischer, Head of Accounting @ Tallyfold | 60 | Disqualified | | Competitor: Tallyfold sells month-end close software |\n| — | David Chen, Controller @ Mapleway Market | 60 | Disqualified | | Profile looks stale: no photo, 9 connections, current role listed as ended in 2022 |\n| — | Nina Patel, CFO @ Sprout Ledger Co | 50 | Disqualified | | Single entity with 14 employees; both are on your ICP's disqualifier list |\n\n**Summary:** 1 A, 2 B, 1 C, 4 disqualified.\n\n**Order to contact:**\n1. **Rachel:** reach out now.\n2. **Greg:** reply to his comments and ask who owns the close at Pinecrest. He's best used as a way in to his Controller or VP Finance.\n3. **Omar:** ask one of your 2 mutual connections for an introduction, or wait for a trigger. Check whether Corvid has more than one entity before reaching out.\n4. **Tom:** don't pitch him. If anything, find Brightloop's finance lead instead.\n\n**Assumptions:**\n- **ICP file:** I used `linkedin-profile.json` as you said. Two things to know: its company is labelled \"Lumen Ledger (fictional example)\", and the skill's helper script didn't find it automatically, so I read it directly. If that file is a template rather than your real ICP, the scores won't reflect your market.\n- **Notes column:** the Clay column map doesn't include your `Notes` column, so the reader returned no notes. I took the triggers and warmth signals from that column in the raw CSV myself. Most of the trigger scores depend on it.\n- **Judgement calls:**\n  - I counted Rachel's 151–200 headcount as inside your 51–200 band.\n  - Tom's single like counts as light warmth, not real engagement.\n  - I scored Nina as a buyer because a CFO runs finance. She's disqualified either way.\n- **Aisha:** I excluded her strictly by region. If you'd take UK deals, she would be about a 90, roughly level with Rachel.\n- **Missing data:** the CSV has no entity counts and no ERP information, so I couldn't check the \"uses an in-house ERP\" disqualifier for anyone. Confirm multiple entities for Omar and Greg's company before outreach.\n\nThe scoring input is saved at `/tmp/linkedin-eval-si8y5ljs/work/evaluations.json`, outside this project folder. I used the rubric's standard weights.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.28295040000000005,
+  "num_turns": 6,
+  "duration_s": 41.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-lead-scorer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"ls -la && cat linkedin-profile.json && wc -l leads.csv && head -c 4000 leads.csv\", \"description\": \"List files and view ICP and leads\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-si8y5ljs/ws/.claude/skills/linkedin-lead-scorer && cat ../../../README.txt; ls -R; python3 scripts/profile.py missing --for l..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-si8y5ljs/work && cat > /tmp/linkedin-eval-si8y5ljs/work/evaluations.json <<'EOF'\\n[\\n {\\\"subject\\\":\\\"Rachel Kim, Contro..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-lead-scorer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "read_linkedin.py",
+    "score.py"
+  ],
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-01-csv-with-profile",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 43.0
+}

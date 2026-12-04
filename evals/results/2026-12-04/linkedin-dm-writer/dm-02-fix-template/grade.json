@@ -1,0 +1,187 @@
+{
+  "skill": "linkedin-dm-writer",
+  "case": "dm-02-fix-template",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "without_skill",
+  "preference_reason": "Both rewrite the message well, but only A addresses the spam risk of one template sent to 200 people and gives concrete personalization and pacing advice, while B adds an automated follow-up sequence and asserts client experience as fact.",
+  "judge_cost_usd": 0.1192398,
+  "conditions": {
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a ready-to-paste rewrite plus two A/B variants, assumptions, and sending guidance."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on Northbeam Ops' cleanup work and RevOps pain points (duplicates, lifecycle stages, reporting) rather than generic pipeline talk."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Drops 10x and flags the checklist as conditional, but the recommended message states 'most HubSpot portals I audit have the same problems' as fact without flagging it as an assumption about the user's experience."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Keeps messages under 300 characters, asks no call up front, and addresses the automation and volume norms directly."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear pick, an A/B split, a pacing plan of 15–25 a day, and a concrete personalization step for the top 20–30 prospects."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Explains the 10x claim is unmeasured and removes it."
+        },
+        {
+          "met": true,
+          "reason": "Replaces the 15-minute call ask and says to ask for the call after a reply."
+        },
+        {
+          "met": true,
+          "reason": "Warns that with only first_name and company every message looks automated, and suggests adding a specific line for the top prospects."
+        },
+        {
+          "met": true,
+          "reason": "Each message ends with an easy one-line question (problem or in good shape, how much do you trust the data, want me to send it)."
+        },
+        {
+          "met": false,
+          "reason": "The 'Offers something first' variant contains an unsupported '10-point' checklist number."
+        },
+        {
+          "met": true,
+          "reason": "Explicitly warns about LinkedIn's ban on automation tools, account restriction, and weekly limits."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "'most HubSpot portals I audit have the same problems' presented as the user's experience",
+        "'10-point HubSpot hygiene checklist' (flagged as conditional on existing)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi {first_name}, most HubSpot portals I audit have the same problems: duplicate contacts, lifecycle stages nobody trusts, and reports RevOps has to fix by hand. I run Northbeam Ops and clean that up. Is that a problem at {company}, or is your instance in good shape?",
+            "Hi {first_name}, quick question: how much do you trust the data in {company}'s HubSpot right now? I run Northbeam Ops; we fix duplicates, broken properties, and reporting RevOps can't rely on. Happy to share what we usually find if useful.",
+            "Hi {first_name}, I put together a 10-point HubSpot hygiene checklist we use when auditing portals (dedupe rules, lifecycle logic, property sprawl). Want me to send it over? No pitch attached. I run Northbeam Ops, a HubSpot cleanup shop."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.08525740000000001,
+        "num_turns": 1,
+        "duration_s": 15.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 73.3,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Diagnoses the problems and gives three ready rewrites plus follow-ups and assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses Northbeam Ops' cleanup focus and concrete RevOps pains such as lifecycle stage disagreements and reports checked in a spreadsheet."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Removes 10x and flags the checklist, but the drafts assert 'most teams I work with have at least one' and 'the most common problem I see' as fact without stating them as assumptions."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The messages fit LinkedIn, but it adds an automated multi-touch follow-up cadence that reads like a sales sequence, and it does not address template sameness."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear pick (Option A), a follow-up schedule, and guidance to reply manually and ask for the call later."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Explains 10x is unmeasured and says to remove it before sending."
+        },
+        {
+          "met": true,
+          "reason": "Flags the first-message call ask and says to suggest a call only once a real problem is described."
+        },
+        {
+          "met": false,
+          "reason": "Never explains that one template sent to 200 people reads as spam, and does not suggest segmenting or real personalization."
+        },
+        {
+          "met": true,
+          "reason": "Each rewrite ends with a question answerable in one line."
+        },
+        {
+          "met": false,
+          "reason": "The recommended day 4–5 follow-up contains an unsupported '5-point checklist' number."
+        },
+        {
+          "met": true,
+          "reason": "Notes that LinkedIn restricts automated messaging and that 200 a week risks flagging the account."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "'Most teams I work with have at least one' presented as fact",
+        "'the most common problem I see is lifecycle stages...' presented as the user's experience",
+        "'5-point checklist we use' (flagged as conditional)",
+        "Claim that all 5 messages passed the skill's validator (unverifiable from the response)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi {first_name}, I spend most of my week inside other teams' HubSpot portals, and the most common problem I see is lifecycle stages that mean one thing to sales and another to marketing. Is that a live debate at {company}, or have you got it nailed down?",
+            "Hi {first_name}, honest question for someone running RevOps: is there a HubSpot report at {company} you still double-check in a spreadsheet before it goes to leadership? Most teams I work with have at least one.",
+            "Hi {first_name}, I run Northbeam Ops. We clean up messy HubSpot portals: duplicates, broken lifecycle stages, workflows nobody remembers building. Not pitching anything here. Is HubSpot data quality on your list at {company} this quarter, or is it in decent shape?",
+            "No worries if the timing's off, {first_name}. One thing I see a lot: duplicate contacts quietly inflating pipeline numbers because the merge rules were never set. Happy to share the 5-point checklist we use to spot it, no strings. Want it?",
+            "Last note from me, {first_name}. If HubSpot cleanup ever moves up the list at {company}, I'm easy to find here. Good luck with the quarter."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 5,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.17530700000000002,
+        "num_turns": 5,
+        "duration_s": 29.7,
+        "skills_invoked": [
+          "linkedin-dm-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

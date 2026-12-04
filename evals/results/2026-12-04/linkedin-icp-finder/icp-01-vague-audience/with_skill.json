@@ -1,0 +1,30 @@
+{
+  "result": "I didn't find a saved profile for you, so this is built only from what you told me. Your three best clients point to a much narrower target than \"any B2B company on HubSpot,\" and the searches below aim at that.\n\n## Assumptions\n1. **Region:** US, Canada, UK and Ireland, starting with the US. You didn't say.\n2. **Deal size:** a project big enough to need a budget owner, which is why I skip very small companies. You didn't give a price.\n3. **The trigger matters more than the industry.** In all three deals the company had just moved from Salesforce or merged two HubSpot portals. I treat that as the main signal and industry as a filter.\n4. **Three clients is a small sample.** Treat this as a starting guess and check it against your next 20–30 conversations.\n\n## Your ideal customer\n\n| | |\n|---|---|\n| **Company** | B2B tech: SaaS, data/analytics, and tech-heavy hardware (robotics, automation, logistics tech) |\n| **Size** | 75–300 employees (your clients: 90, 140, 220). Big enough to have a RevOps person, too small for a full CRM team |\n| **CRM** | HubSpot Sales Hub or Marketing Hub at Pro/Enterprise level |\n| **Buyer** | RevOps lead: Head/Director/Manager of Revenue Operations. They feel the pain and own the budget |\n| **Backup buyer** | If there's no RevOps role: Marketing Ops or Sales Ops lead, or the VP of Sales / CRO |\n| **Trigger** | Moved from Salesforce to HubSpot in the last 3–12 months, **or** merged portals after buying another company |\n| **Don't target** | HubSpot partner agencies and freelancers (they're competitors); companies under about 50 people (no RevOps, small budgets); companies over 1,000 people (Salesforce shops or in-house teams); B2C and e-commerce; companies with no ops role at all |\n\n## Sales Navigator setup\n\n**Lead search:**\n- **Current job title** (paste this):\n  `\"revenue operations\" OR RevOps OR \"rev ops\" OR \"sales operations\" OR \"marketing operations\" OR \"GTM operations\" OR \"business systems\"`\n- **Seniority:** Manager, Director, VP, plus Senior to catch \"Senior RevOps Manager\"\n- **Company headcount:** 51–200 and 201–500\n- **Industry:** Software Development; Technology, Information and Internet; Data Infrastructure and Analytics; Robotics Engineering; Automation Machinery Manufacturing; IT Services and IT Consulting\n- **Geography:** United States, then Canada and the UK\n- **Keywords** (this is where you aim at the trigger):\n  `HubSpot AND (Salesforce OR migration OR migrated OR \"portal merge\" OR consolidation)`\n- **Exclusions:** add `NOT (agency OR partner OR freelance OR consultant)` to the keywords, and exclude \"IT Services\" if partner agencies keep showing up\n- **Extra filters to run as separate saved searches:**\n  - \"Changed jobs in past 90 days.\" A new RevOps hire often makes cleanup their first project.\n  - \"Posted on LinkedIn in past 30 days.\" Gives you a reason to reach out.\n\n**Save two searches:** one with the keyword filter (high intent, small list) and one without it (larger list to sort by hand).\n\n## Google searches (paste into Google)\n\n**Tight version** (RevOps people who mention HubSpot and Salesforce or a migration):\n```\nsite:linkedin.com/in (\"revenue operations\" OR \"RevOps\") HubSpot (Salesforce OR migration OR migrated) (SaaS OR robotics OR logistics OR analytics) -agency -partner -freelance -recruiter\n```\n\n**Broader version** (ops people at B2B companies on HubSpot):\n```\nsite:linkedin.com/in (\"revenue operations\" OR \"RevOps\" OR \"sales operations\" OR \"marketing operations\") HubSpot (SaaS OR B2B) -agency -partner -consultant -freelance -recruiter\n```\nGoogle only reads part of each profile, so these will miss people. Use them to fill gaps, not as your main list.\n\n## Timing signals to watch\n1. **Job posts** asking for \"HubSpot admin\" or \"RevOps\" that mention Salesforce or a migration. This is the strongest sign they're in the middle of it.\n2. **Acquisitions:** a company your size that bought another company in the last 12 months probably has two portals to merge. Track this in Sales Navigator account alerts or on Crunchbase.\n3. **A new RevOps lead** started in the last 90 days.\n4. **Posts or comments** complaining about duplicates, messy properties, broken attribution or HubSpot workflows. You can also search LinkedIn posts for \"migrated to HubSpot.\"\n5. **Funding rounds:** a new board wants reliable pipeline reports, and that's when CRM problems come out.\n\n## What I'd do first\nStart with the acquisition list and the job-post list, not the broad searches. Both describe exactly what was going on at your three best clients.\n\nYou don't have a saved profile yet. If you want, I can create one and save this, so tools like the DM writer and lead scorer use it without asking again. I won't write anything until you say yes.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.168934,
+  "num_turns": 4,
+  "duration_s": 37.2,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-icp-finder\", \"args\": \"HubSpot cleanup services. Audience stated as any B2B company using HubSpot. Best 3 clients: 140-person robotics co, 90..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-x9u35aix/ws/.claude/skills/linkedin-icp-finder && python3 scripts/profile.py missing --for linkedin-icp-finder --json; python..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-icp-finder"
+  ],
+  "scripts_run": [
+    "profile.py"
+  ],
+  "skill": "linkedin-icp-finder",
+  "case": "icp-01-vague-audience",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 38.4
+}

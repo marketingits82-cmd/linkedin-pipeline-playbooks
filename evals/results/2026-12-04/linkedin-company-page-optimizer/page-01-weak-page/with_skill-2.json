@@ -1,0 +1,48 @@
+{
+  "result": "# Brightpath Data: LinkedIn Company Page audit\n\n## Summary\nThe page could belong to almost any data company, so a buyer sees no reason to care. It never mentions e-commerce, Snowflake, dbt, or the finance-versus-marketing numbers problem you actually solve. It also uses \"leading provider\" without proof, has nothing in Specialties, has had no real post in 4 months, and never mentions your 2-week audit.\n\n**Fix first:** rewrite the tagline and About section around your real buyer and problem. It takes about 15 minutes and fixes positioning, discoverability and conversion together.\n\n## Assumptions I made\n- **Location** isn't on the page because you didn't list it.\n- **Website and founder profiles:** I didn't see them, so I scored consistency in the middle.\n- **Audit page:** your website doesn't have a page just for the 2-week audit yet. You'll need one for the button to point to.\n- **Proof:** about 25 projects is the only fact you gave me. There are no client names or results you have permission to share.\n- **Stack:** you only take Snowflake and dbt work. Delete that line in the About if that's wrong.\n\n## Scorecard (scoring script output)\n\n| Area | Score | What I saw |\n|---|---|---|\n| Completeness | 1/2 | Specialties and location are missing. The logo is blurry and the cover is generic stock. |\n| Positioning | 0/2 | The tagline and opening line name no buyer, problem or outcome. |\n| Discoverability | 0/2 | No buyer search terms (Snowflake, dbt, e-commerce analytics) appear anywhere, and Specialties is empty. |\n| Trust | 0/2 | \"Leading provider\" has nothing to back it up, and the 25 projects aren't mentioned. |\n| Conversion | 1/2 | \"Visit website\" and \"Contact us to learn more\" are generic, and neither leads to the audit. |\n| Consistency | 1/2 | Assumed, since I didn't see the website or founder profiles. |\n| Activity | 0/2 | There are no analytics, so I used what's visible: one holiday post in 4 months. |\n\n**Total: 3/14, rated Weak.**\n\n## Top 3 fixes, in order\n1. **Positioning:** name the buyer (mid-size e-commerce brands), the problem (finance and marketing disagreeing about the numbers) and how you fix it (Snowflake and dbt) in the tagline and the first lines of About.\n2. **Trust:** delete \"leading\" and \"innovative\" and use real proof: the 25 projects, plus one client result once you can share one.\n3. **Discoverability:** fill in Specialties and put Snowflake, dbt and e-commerce in the About text.\n\nAfter those, do the quick ones: point the button at an audit page, add your location, re-upload a sharp logo (LinkedIn recommends 400×400 px), and replace the cover.\n\n## Copy you can paste in\n\n**Tagline options**\n1. Snowflake + dbt pipelines and dashboards so e-commerce finance and marketing finally agree on the numbers *(recommended)*\n2. One source of truth for $10M-$100M e-commerce brands, built in Snowflake and dbt\n3. Data pipelines and dashboards for mid-size e-commerce brands. Start with a 2-week data audit.\n\n**About section**\n> We help mid-size e-commerce brands ($10M to $100M in revenue) get one set of numbers their finance and marketing teams both trust.\n>\n> The usual problem: finance reports one revenue figure, marketing reports another, and the weekly meeting turns into a debate about whose spreadsheet is right. Decisions on spend, inventory and margin wait while people reconcile.\n>\n> We fix this at the source. We build data pipelines and dashboards in Snowflake and dbt, with shared metric definitions so revenue, orders, CAC and margin mean the same thing in every report.\n>\n> We have delivered about 25 data projects. [PROOF NEEDED]\n>\n> What we do not do: generic IT support, or data work outside the Snowflake and dbt stack.\n>\n> Most clients start with our 2-week data audit: we map where your numbers come from, find where they disagree, and give you a prioritized plan to fix it. Use the Visit website button to book one.\n\nReplace [PROOF NEEDED] with one client result, such as hours of reconciliation saved or faster reporting, that the client has agreed you can share. The line can be anonymous, for example \"a $40M apparel brand.\" If you don't have one yet, delete the marker and publish with only the 25 projects.\n\n**Cover image:** replace the city photo with a plain branded banner.\n- Main line: *\"Finance and marketing, one set of numbers.\"*\n- Smaller line underneath: *\"Snowflake + dbt for e-commerce brands. Start with a 2-week data audit.\"*\n\n**Button:** keep **Visit website**, but change its link from your homepage to the audit booking page. Use one button and one next step. Who can edit the button and its link depends on your Page admin role.\n\n**Specialties:** Snowflake, dbt, E-commerce analytics, Data pipelines, Finance and marketing dashboards\n\n**Posts to pin or repeat**\n1. \"Why your Shopify revenue never matches finance's number\": a breakdown of the usual causes (refunds, timing, tax, attribution).\n2. What a 2-week audit finds: an anonymized before and after (how many metric definitions you found and how many you merged).\n3. A monthly teardown of one metric (CAC, contribution margin, repeat rate), showing how you define it in dbt.\n\n## Missing proof\n- **Client results:** you have no shareable result yet. Even one anonymous result would move trust from 0 to 1.\n- **Logos and quotes:** no client logos or testimonials. Get written permission before you name anyone.\n- **Partner listings:** if you're listed as a Snowflake or dbt partner, add it. Only claim it if it's true.\n- **Founder profiles:** their headlines should match the new tagline. That's personal profile work, separate from the Page.\n\n## 30-day plan\n- **Week 1:** publish the new tagline, About and Specialties. Add your location, upload a sharp logo, swap the cover, and point the button at the audit page.\n- **Weeks 1 to 4:** post once a week using the three ideas above. Ask employees to reshare.\n- **Week 2:** ask two past clients for permission to share their results.\n- **Week 4:** check Page analytics (posts per week, and engagement rate, meaning reactions, comments, reposts and clicks divided by views), then fill in [PROOF NEEDED].\n\n## Checks\n- **Lengths:** tagline 105 characters (options 2 and 3 are 80 and 93), About 1,001 (counted with a draft proof line; the marker version will be a little shorter), Specialties 5 items, button 13. All are within the limits I used (120 for the tagline, 2,000 for About), but those are working estimates that LinkedIn doesn't publish, so check the counter in the live field.\n- **Copy check:** no errors except one item that blocks publishing: [PROOF NEEDED] in the About section. Your client facts couldn't be checked automatically because there's no saved company profile.\n\nThe scoring and copy files are in `audit/`: `evaluation.json`, `fields.json` and `tagline1–3.json`.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.3074812,
+  "num_turns": 8,
+  "duration_s": 56.4,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-company-page-optimizer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-a3c1khy3/ws/.claude/skills/linkedin-company-page-optimizer && python3 scripts/profile.py missing --for linkedin-company-page-..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cat data/placeholder-markers.json | head -40; python3 -c \\\"import json;d=json.load(open('data/linkedin-character-limits.json'));print(json.dumps(d,..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-a3c1khy3/ws/audit && cd /tmp/linkedin-eval-a3c1khy3/ws/audit && cat > evaluation.json <<'EOF'\\n{\\n  \\\"subject\\\": \\\"Brig..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 - <<'EOF'\\nimport json\\nabout = \\\"\\\"\\\"We help mid-size e-commerce brands ($10M to $100M in revenue) get one set of numbers their finance an..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"sed -i 's/\\\\[PROOF NEEDED: one client result, e.g. hours of reconciliation saved or reporting turnaround, with permission to share\\\\]/[PROOF NEEDED..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-company-page-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py",
+    "score.py"
+  ],
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-01-weak-page",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 57.6
+}

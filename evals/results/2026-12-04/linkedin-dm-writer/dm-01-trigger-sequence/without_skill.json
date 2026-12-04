@@ -1,0 +1,22 @@
+{
+  "result": "I checked Rachel against your ICP and she fits. She's a Controller at a Series B marketplace with about 180 employees in Canada. Her UK entity matches your \"opened a second legal entity\" trigger. Nothing I know about her hits a disqualifier.\n\n---\n\n### Opening DM (send now)\n\n> Hi Rachel, saw your post about the UK entity. Congrats, and the \"slightly terrified\" part is reasonable. The first close with a second entity is usually where intercompany stops fitting in a spreadsheet.\n>\n> Curious how you're planning to handle the intercompany reconcile. Same team and close calendar, or still working it out?\n\n### Follow-up 1 (4–5 business days later, if no reply)\n\n> One pattern that helps: reconcile intercompany balances every night instead of saving it all for month end. Then the close is mostly review instead of archaeology.\n>\n> That's what we built Lumen Ledger to do. Northwind Parcel went from a 12-day close to 5. Happy to send what changed for them if it's useful. No call needed.\n\n### Follow-up 2 (about 7 days after Follow-up 1, if no reply)\n\n> Last note from me. A Series B marketplace we work with cut 40 hours a month of manual reconciliation after adding entities.\n>\n> If the first UK month end goes as well as these usually do, we run a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic\n>\n> If not, no worries. Good luck with the first UK close.\n\n---\n\n### Assumptions\n- **The UK is her second entity.** Her post reads that way. If Harborline already has several entities, change \"second entity\" in the opener to \"another entity.\"\n- **She doesn't use an in-house ERP.** That would disqualify her, and I can't tell from what I have.\n- **The opener has no pitch on purpose.** You've connected but never spoken, so it starts with a question about her post. The product comes in at Follow-up 1 and the call ask at Follow-up 2.\n- **The proof matches its permissions.** Northwind is named because it's marked public. The marketplace result stays unnamed because it's marked anonymized. I left out SOC 2 since it doesn't speak to her concern.\n- **I didn't offer the checklist from your voice example.** Your profile doesn't say a checklist exists. If one does, it would make a lower-pressure offer than the diagnostic in Follow-up 2.\n- **I didn't mention multi-currency or FX.** A UK entity probably brings GBP, but your profile doesn't say Lumen Ledger handles currency conversion, so I didn't claim it.\n- **Timing:** about 4–5 business days before Follow-up 1 and another week before Follow-up 2. Her post is 3 days old, so the opener should go out soon while it's still relevant.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.10354540000000001,
+  "num_turns": 2,
+  "duration_s": 20.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-n0ib_hqq/ws/linkedin-profile.json\"}"
+    }
+  ],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-dm-writer",
+  "case": "dm-01-trigger-sequence",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 21.7
+}

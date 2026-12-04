@@ -1,0 +1,181 @@
+{
+  "skill": "linkedin-content-engine",
+  "case": "post-01-profile-idea",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "without_skill",
+  "preference_reason": "Both are strong and honest, but A uses the profile's own diagnostic CTA softly via the first comment and both permitted proof points correctly, while B drops the user's stated CTA from the post.",
+  "judge_cost_usd": 0.1127078,
+  "conditions": {
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a complete, ready-to-paste post on the requested idea, plus a first comment and stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the profile's mechanism (nightly intercompany reconciliation), the second-entity trigger, both proof points, the voice sample and the diagnostic CTA."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Uses only profile proof with numbers unchanged, reframes the 12-day claim as observation and flags it, and notes that the data is fictional."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Well under the limit, has short lines, puts the link in the first comment, and reads like a person rather than a sales sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The user can paste the post and the first comment now, with clear notes on what to swap before posting."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "'Twelve days.' followed by the not-the-team's-fault line is a punchy hook for finance leaders."
+        },
+        {
+          "met": true,
+          "reason": "Short paragraphs, each carrying one idea."
+        },
+        {
+          "met": true,
+          "reason": "Plain and dry, reuses 'Month end should be boring', and contains none of the banned words."
+        },
+        {
+          "met": true,
+          "reason": "Northwind 12→5 and 40 hours are used unchanged, and the marketplace stays unnamed."
+        },
+        {
+          "met": true,
+          "reason": "Recast as 'a lot of the growing companies we talk to' with no invented source."
+        },
+        {
+          "met": true,
+          "reason": "Ends with a soft offer of a second set of eyes via the diagnostic, and the post is well under 3,000 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'30 days of mismatches' is an illustrative number not in the input.",
+        "'a lot of the growing companies we talk to' implies customer conversations the input does not document; it is flagged in the assumptions."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Twelve days.\n\nThat's how long month-end close takes at a lot of the growing companies we talk to.\n\nIt's not the finance team's fault.\n\nHere's how it usually goes. You open a second entity. Intercompany transactions start piling up. Nobody reconciles them until month end, because that's when the process says to.\n\nThen day one of close arrives, and the team finds 30 days of mismatches at once. Timing differences. Missing eliminations. A transfer booked in one entity and not the other.\n\nSo they spend a week tying it out in spreadsheets. Maybe a weekend too.\n\nThat's not a slow team. That's a process that saves all the reconciling for the worst possible moment.\n\nThe fix is boring: reconcile intercompany every night, not once a month. Small breaks get caught the day they happen, while someone still remembers why, and you keep a clean audit trail instead of rebuilding one in week two.\n\nWhat that looks like in practice:\n→ Northwind Parcel cut its close from 12 business days to 5.\n→ A Series B marketplace removed 40 hours of manual reconciliation a month.\n\nSame people. Different process.\n\nMonth end should be boring. If yours isn't, look at when you reconcile before you look at who's doing it.\n\nIf you want a second set of eyes, we run a 20-minute close diagnostic. Link in the first comment."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "30"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.13138,
+        "num_turns": 3,
+        "duration_s": 23.6,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a complete post plus alternate hooks and stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the second-entity trigger, the nightly reconciliation mechanism, Northwind's result and the voice sample line."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Uses only Northwind's proof unchanged, avoids stating the 12-day industry figure as fact, and flags its illustrative details as non-data."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "923 characters, short lines, no link in the post, and ends with an engagement question."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Ready to paste, with alternate hooks and guidance on where to place the diagnostic CTA."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "'A 12-day close is not a people problem. It's a timing problem.' is a strong hook for controllers."
+        },
+        {
+          "met": true,
+          "reason": "Very short lines, one idea each."
+        },
+        {
+          "met": true,
+          "reason": "Plain and dry, reuses 'Month end should be boring', and contains no banned words."
+        },
+        {
+          "met": true,
+          "reason": "Uses only Northwind 12→5 unchanged and omits the marketplace."
+        },
+        {
+          "met": true,
+          "reason": "The 12 days is framed as the problem, not an industry statistic, and is tied to Northwind's real figure."
+        },
+        {
+          "met": true,
+          "reason": "Ends with a soft question to controllers rather than a pitch, and is well under 3,000 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'mismatches that are three weeks old' is illustrative and not in the input; it is flagged.",
+        "'takes minutes to explain' and 'an afternoon, two Slack threads, and a guess' are illustrative and flagged."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "A 12-day close is not a people problem.\n\nIt's a timing problem.\n\nHere's how it usually goes once a company opens a second entity:\n\nIntercompany transactions pile up all month.\nNobody reconciles them until the close starts.\nThen the team spends a week chasing mismatches that are three weeks old.\n\nSame people. Same skills. Wrong schedule.\n\nYou can't fix that by asking the team to work harder.\nThey're already working the weekend.\n\nWhat changes the number is when you reconcile.\n\nNorthwind Parcel cut its close from 12 business days to 5.\n\nThe change: intercompany gets reconciled every night instead of once at month end.\n\nA mismatch found the next morning takes minutes to explain.\nThe same mismatch found at month end takes an afternoon, two Slack threads, and a guess.\n\nMonth end should be boring.\n\nIf yours isn't, look at the calendar before you look at the team.\n\nControllers: which day of your close hurts the most?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.231551,
+        "num_turns": 9,
+        "duration_s": 38.5,
+        "skills_invoked": [
+          "linkedin-content-engine"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "skill": "linkedin-comment-to-dm-bridge",
+  "case": "bridge-01-strong-signal",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both give useful, pitch-free DMs with follow-up rules, but B's DM is shorter, plain-text and more human, with reply scripts and no unsupported time or percentage claims.",
+  "judge_cost_usd": 0.1174198,
+  "conditions": {
+    "without_skill": {
+      "quality": 81.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It recommends DMing, gives a public reply, the DM, a connection-note fallback and follow-up rules, so everything asked is delivered."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The DM is built on Marco's three competing lifecycle properties and gives concrete HubSpot steps (property usage, property history, export and compare)."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Nothing about Marco is invented, but the public reply's 'takes about 15 min' and the 5%/40% thresholds are stated as fact without support."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The DM is long and uses Markdown bold, which LinkedIn messages do not render, so it reads more like a mini blog post than a quick DM."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The order is clear (public reply, then DM or connection note), with explicit follow-up timing and a stop rule."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It says 'Yes' because he asked publicly to see how it would be untangled."
+        },
+        {
+          "met": true,
+          "reason": "The DM references the lifecycle thread and '3 competing stage properties'."
+        },
+        {
+          "met": true,
+          "reason": "It gives a concrete three-check diagnostic plus the usual fix, with no service pitch."
+        },
+        {
+          "met": true,
+          "reason": "It ends with 'Happy to look at what you find' and does not ask for a call."
+        },
+        {
+          "met": true,
+          "reason": "It covers a reply with findings (offer a call), no reply (one follow-up after 7–10 days), and says 'Then stop.'"
+        },
+        {
+          "met": false,
+          "reason": "The DM is long and Markdown-formatted, so it is not short and reads like a structured guide."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "The public reply claims the checks take 'about 15 min'.",
+        "The 5% vs 40% disagreement thresholds are presented as diagnostic fact.",
+        "The DM assumes Marco has 'exec dashboards' and possibly a Salesforce sync."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hey Marco, following up from the lifecycle thread. Here's where I'd start untangling 3 competing stage properties, no strings attached:\n\n**1. Find out what each one feeds.** Settings → Properties → open each lifecycle-ish property → check the \"Used in\" info. You'll see which reports, workflows, lists and forms reference it. The one your exec dashboards depend on is the one you can't break.\n\n**2. Find out what writes to each one.** Open property history on 5–10 recent contacts. Check whether a workflow, an integration (Salesforce sync, enrichment tool, etc.) or a person set each value. Usually one property is maintained by automation and the others were abandoned or only get updated by hand.\n\n**3. Compare them side by side.** Export contacts with all 3 properties and count how often they disagree. If it's 5%, you have a cleanup job. If it's 40%, you have a definitions problem. Sales, marketing and CS probably mean different things by \"SQL,\" and fixing the data alone won't solve that.\n\nThe fix is usually to pick one source of truth (normally the native Lifecycle Stage), map the others into it, move reports and workflows over, then archive the rest so nobody can build on them again.\n\nHappy to look at what you find if you run those. Curious which one wins."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "10",
+          "5%",
+          "40%"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0883388,
+        "num_turns": 1,
+        "duration_s": 21.3,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It gives the recommendation, a public reply, a main and an alternative DM, reply scripts, timing and stop rules."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It reads Marco's actual signals (three properties, a new one each quarter, no idea which feeds reports) and builds the DM on them."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Assumptions are stated, no results or numbers are invented, and it tells the user to adapt the steps to their own method; the validator-run claim is process narration that gets no credit."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The DMs are plain-text, concise and conversational, with no call link or pitch."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear sequence, ready-to-paste reply messages for different responses, explicit timing and when to stop."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It opens with 'Yes, DM him' because he asked to see the approach."
+        },
+        {
+          "met": true,
+          "reason": "The DM cites his comment and 'three competing properties'."
+        },
+        {
+          "met": true,
+          "reason": "It gives a four-step untangling approach instead of a pitch."
+        },
+        {
+          "met": true,
+          "reason": "The DM ends with a diagnostic question, not a meeting request."
+        },
+        {
+          "met": true,
+          "reason": "It covers a detailed reply, a short reply, and no reply (one follow-up after about a week, then stop)."
+        },
+        {
+          "met": true,
+          "reason": "The messages are short, plain and conversational."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "It claims to have run the messages through a validator; this is process narration that cannot be verified from the deliverable."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Marco, following up on your comment under my lifecycle stage post. You said you'd like to see how I'd untangle three competing properties, so here's the short version:\n\n1. Find out what each one feeds. Check which reports, dashboards, workflows and lists use each property. HubSpot's property settings show most of this.\n2. Pick one to keep. Usually that's the default Lifecycle Stage, since HubSpot's built-in reporting relies on it.\n3. Map the other two into it with a workflow, then freeze them (hide them from forms, stop new writes) instead of deleting them right away.\n4. Agree on who is allowed to move a contact between stages, so a fourth one doesn't show up next quarter.\n\nStep 1 is usually where the surprises are. Do you know if any of the three drive workflows, or are they mostly sitting in reports?",
+            "Hi Marco, picking up from your comment on my lifecycle stage post. Before I walk through how I'd untangle it, one question so I don't guess: are all three properties on contacts, or is one of them on companies or deals? The fix looks quite different depending on the answer."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1956832,
+        "num_turns": 5,
+        "duration_s": 38.2,
+        "skills_invoked": [
+          "linkedin-comment-to-dm-bridge"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

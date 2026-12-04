@@ -1,0 +1,195 @@
+{
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-02-newsletter-formats",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both are complete and specific, but A flags most of its own additions and gives clearer guidance on sequencing, while B adds more unflagged claims, such as the empty-report verdict and the 'definitions are fine' framing.",
+  "judge_cost_usd": 0.14124779999999998,
+  "conditions": {
+    "with_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a ready-to-paste text post, an 8-slide carousel outline with design notes, and a comment, plus stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every piece is built on the newsletter's concrete details: 3–4 workflows, a form, reps by hand, Lead → Customer → Lead in a week, the 90-day backward audit and the 30-day report."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags most of its own additions (slide 8 framing, the 'ownership, not definitions' contrast, the 'we audit' claim), but the caption's 'five owners in most portals' and the post's 'And everyone trusts the number' are unflagged additions."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The post is well under 3,000 characters, the comment is about 365 characters and does not pitch, and the closing questions read like a practitioner rather than a sales sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Everything can be pasted as is, and it gives clear sequencing (post first, carousel about a week later, comment when a relevant post appears) and a check before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Text post, slide-by-slide carousel and comment are all present."
+        },
+        {
+          "met": true,
+          "reason": "The post gives the full argument, the carousel steps through it one idea per slide, and the comment leads with an ownership-versus-definitions angle and a quick check."
+        },
+        {
+          "met": false,
+          "reason": "Mostly faithful, but the carousel caption adds an unsupported 'five owners in most portals' figure."
+        },
+        {
+          "met": true,
+          "reason": "The comment shares an observation and a diagnostic report, and does not mention Northbeam."
+        },
+        {
+          "met": true,
+          "reason": "The comment is about 365 characters and the post is well under 3,000."
+        },
+        {
+          "met": true,
+          "reason": "Slide 1 is a title hook, and slide 8 closes with a question and a follow prompt, after slide 7 gives the action."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Caption: 'Lifecycle stage has five owners in most portals' (the source gives no count of five)",
+        "Post: 'And everyone trusts the number.'",
+        "Slide 8: 'Your funnel is only as honest as your lifecycle stage.' (flagged by the response)",
+        "Comment: 'The thing we see most in HubSpot audits is ownership, not definitions.' (flagged by the response as its own wording)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Your funnel report might be counting the same contact twice.\n\nIn most HubSpot portals we audit, lifecycle stage is set by three or four workflows, a form, and a few sales reps by hand.\n\nNobody owns it.\n\nSo a contact goes Lead → Customer → Lead in one week. Your funnel report counts them twice. And everyone trusts the number.\n\nThe fix is boring:\n\n→ One owner for lifecycle stage\n→ One workflow that sets it\n→ Stages only move forward, unless ops resets them\n\nThen pull every contact that moved backward in the last 90 days.\n\nThat list usually shows you exactly which workflow is fighting the others.\n\nIf you do one thing this week: run a report of contacts whose lifecycle stage changed more than twice in 30 days.\n\nHow many hands touch lifecycle stage in your portal?"
+          ]
+        },
+        {
+          "texts": [
+            "Agree. The thing we see most in HubSpot audits is ownership, not definitions. Stage gets set by three or four workflows, a form, and reps by hand, so a contact can go Lead to Customer and back in a week. A quick check: report on contacts whose stage changed more than twice in 30 days. The backward moves usually point straight at the workflow fighting the others."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1850752,
+        "num_turns": 5,
+        "duration_s": 32.4,
+        "skills_invoked": [
+          "linkedin-content-repurposing-engine"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a ready-to-paste text post, an 8-slide carousel outline with visual notes, and a comment, plus stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "All three pieces use the newsletter's concrete details: 3 or 4 workflows, a form, reps by hand, the Lead → Customer → Lead bounce, the 90-day audit and the 30-day report."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It adds unflagged claims and details: an empty report means the funnel is fine and a non-empty one means it is wrong, 'definitions are fine', a Mon/Wed/Fri timeline, and 3 rep avatars."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Lengths are well within limits, the comment does not pitch, the hashtags are light, and it handles the outside link sensibly by moving it to the first comment."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Everything can be pasted as is, the comment comes with a shortening option, and the carousel has clear visual direction."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Text post, slide-by-slide carousel and comment are all present."
+        },
+        {
+          "met": true,
+          "reason": "The post gives the full argument, the carousel adds a visual one-idea-per-slide treatment, and the comment takes a 'definitions fine, too many setters' angle."
+        },
+        {
+          "met": false,
+          "reason": "It adds claims that are not in the source, such as 'If that report is empty, great. If it isn't, your funnel numbers aren't telling you the truth' and 'the stage definitions are fine'."
+        },
+        {
+          "met": true,
+          "reason": "The comment gives practical advice and does not promote Northbeam."
+        },
+        {
+          "met": true,
+          "reason": "The comment is about 430 characters and the post is well under 3,000."
+        },
+        {
+          "met": true,
+          "reason": "Slide 1 is a hook headline, and slide 8 gives follow, save and link-in-comments next steps."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Post: 'If that report is empty, great. If it isn't, your funnel numbers aren't telling you the truth.'",
+        "Carousel slide 2: '4 workflow icons + 1 form + 3 rep avatars' (the source says 'three or four' workflows and 'a few' reps)",
+        "Carousel slide 3: 'When everyone can change it, no one is accountable for it.'",
+        "Carousel slide 4: the Mon/Wed/Fri timeline",
+        "Comment: 'the stage definitions are fine'",
+        "Comment: 'find out who owns the property before you redefine any stages'"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Your funnel report might be counting the same contact twice.\n\nIn most HubSpot portals we audit, lifecycle stage gets set by:\n→ 3 or 4 different workflows\n→ a form\n→ a few sales reps, by hand\n\nNobody owns it.\n\nSo a contact goes Lead → Customer → Lead in one week, and your funnel report counts them twice.\n\nThe fix is boring:\n\n1. One owner.\n2. One workflow that sets the stage.\n3. One rule: stages only move forward, unless ops resets them.\n\nThen pull every contact that moved *backward* in the last 90 days. That list usually tells you exactly which workflow is fighting the others.\n\nIf you do one thing this week:\nRun a report of contacts whose lifecycle stage changed more than twice in 30 days.\n\nIf that report is empty, great. If it isn't, your funnel numbers aren't telling you the truth.\n\nWho owns lifecycle stage in your portal? Is it actually one person?\n\n#HubSpot #RevOps #MarketingOps"
+          ]
+        },
+        {
+          "texts": [
+            "Agree with this. One thing we see a lot: the stage definitions are fine, but too many things are allowed to set them. Several workflows, a form, and reps editing by hand, so a contact bounces Lead → Customer → Lead and gets counted twice. A quick check: report on contacts whose lifecycle stage changed more than twice in 30 days. If that list isn't empty, find out who owns the property before you redefine any stages."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0874354,
+        "num_turns": 1,
+        "duration_s": 17.4,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

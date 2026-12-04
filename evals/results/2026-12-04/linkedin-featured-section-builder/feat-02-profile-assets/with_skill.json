@@ -1,0 +1,48 @@
+{
+  "result": "I'd use **the Northwind case study first, the demo video second and the diagnostic booking page third.** Drop the marathon post and the 2023 Excel post, and keep the SOC 2 page out of the top three. I scored all six against your profile, and all the display copy below passed the copy checker with no errors.\n\n## Assumptions I made\n- **The profile is your real data.** Some entries in `linkedin-profile.json` say \"fictional example\", but the file isn't marked as fictional overall. I treated it as yours and only used the three verified items in its proof list.\n- I couldn't open any of the assets, so I scored them from your descriptions. I assumed that:\n  - each item currently shows its default link preview, not a written title;\n  - neither the video nor the case study post sends people to the diagnostic;\n  - the booking page has no proof on it.\n\n## Recommended order\n\n| # | Job | Asset |\n|---|---|---|\n| 1 | Show the result | Northwind Parcel case study |\n| 2 | Show how it works | Nightly reconciliation demo |\n| 3 | Next step | 20-minute close diagnostic |\n\nThe usual order is **problem → proof → next step**. You don't have a post that only names the problem, so the case study goes first. \"12 to 5 business days\" makes a Controller stuck on a 12-day close think \"that's us,\" so it does that job and proves the claim at the same time. The demo then shows how the result happens, and the booking page is the only call to action.\n\n**Different order for buyers already evaluating you** (for example, a new CFO or a company preparing for its first audit): case study, then SOC 2 trust center, then diagnostic.\n\n## Scores for all six\n\n| Asset | Score /10 | Decision | Fix first |\n|---|---:|---|---|\n| 2. Northwind case study | 8 | Keep | Add a written title and description; end the post by pointing to the diagnostic |\n| 1. Demo video | 7 | Improve | Mention the verified result (12 to 5 days) in the description or the video |\n| 3. SOC 2 trust center | 7 | Improve | Only partly relevant to a buyer with a slow close. Use it for buyers already evaluating, not in the top three |\n| 5. Diagnostic booking page | 7 | Improve | Add one proof line next to the booking button |\n| 6. 2023 Excel tips | 5 | Improve, but leave out | It's over a year old, aimed at general spreadsheet users, and argues for staying in Excel, which goes against your pitch |\n| 4. Marathon post | 2 | Remove | Not relevant to your buyers. 8,000 impressions don't change that |\n\n**Missing asset:** a short post or checklist that names the problem, such as \"Why the close breaks when you add a second entity\". Once it exists, it would go in slot 1 and the case study would move to slot 2.\n\n## Copy to paste\n\n**1. Northwind case study (post)**\n- Title: `Case study: Northwind Parcel cut its close from 12 to 5 business days`\n- Description: `How a multi-entity finance team stopped tying out intercompany at month end and started reconciling every night.`\n\n**2. Demo video (post)**\n- Title: `Demo: intercompany reconciled every night, not once at month end`\n- Description: `A short walkthrough for Controllers running more than one entity: what nightly reconciliation looks like and where the audit trail lives.`\n- Remove \"and where the audit trail lives\" if the video doesn't show it.\n\n**3. Diagnostic (link: lumen-ledger.example.com/diagnostic)**\n- Title: `Book a 20-minute close diagnostic`\n- Description: `For finance teams with two or more entities. Bring your current close calendar; leave knowing where the days go. Northwind Parcel went from 12 to 5 business days.`\n- I guessed what the call covers (\"bring your close calendar\"). Change that part if the session works differently.\n\n**Spare: SOC 2 (for buyers already evaluating)**\n- Title: `SOC 2 Type II: our trust center`\n- Description: `For finance and security reviewers. Controls overview and how to request the SOC 2 Type II report.`\n\n## Before you publish\n- Open each link while logged out of LinkedIn and confirm it works, especially the booking page.\n- Confirm Northwind's permission still covers this use. It's recorded as public and was checked on 2026-11-20.\n- Check the order on both desktop and mobile.\n- Add a line pointing to the diagnostic at the end of the case study and demo posts.\n- Make sure your headline and About section mention the same outcome (a 5-day close, down from 12).\n\n**Review every quarter, or sooner if any proof changes.** Replace slot 1 when you have a newer or stronger result. The Series B marketplace result (40 hours a month saved) is cleared for use only if the company isn't named.\n\n**Checks:** passed, with no errors. On every item the checker noted only that LinkedIn doesn't publish a length limit for these fields, so check that the text isn't cut off in the live field.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.31795579999999996,
+  "num_turns": 8,
+  "duration_s": 57.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-featured-section-builder\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-4awibtgt/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-4awibtgt/ws/.claude/skills/linkedin-featured-section-builder && python3 scripts/profile.py missing --for linkedin-featured-se..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-4awibtgt/ws && python3 .claude/skills/linkedin-featured-section-builder/scripts/profile.py missing --for linkedin-featured-se..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-4awibtgt/work && cd /tmp/linkedin-eval-4awibtgt/work && cat > assets.json <<'EOF'\\n[\\n {\\\"subject\\\":\\\"1. Nightly reconc..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"V=.claude/skills/linkedin-featured-section-builder/scripts/validate.py; W=/tmp/linkedin-eval-4awibtgt/work\\ncat > $W/f1.json <<'EOF'\\n{\\\"featured_t..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-featured-section-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-02-profile-assets",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 59.2
+}

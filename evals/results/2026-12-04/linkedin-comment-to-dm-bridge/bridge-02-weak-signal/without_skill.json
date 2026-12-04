@@ -1,0 +1,17 @@
+{
+  "result": "Since you're not connected, you'd be sending either a **connection request note** (about 200–300 characters, depending on your plan) or an **InMail** (if you have Premium/Sales Nav). I've written both. One recommendation first: leave the $2,500 out of the first message. A like is a weak signal. If a price shows up before she's said she has a problem, it reads like spam and usually gets ignored. Put the price in your second message, once she's replied. It'll land better there.\n\n**Assumptions:** you're an independent consultant or small shop; the audit is a fixed-scope review of HubSpot data quality, properties, workflows and reporting; you don't know her company's CRM situation; and you have a short case result you can cite (fill in the brackets with real numbers, or cut that line).\n\n---\n\n### Option A: Connection request note (fits the ~200-character limit)\n\n> Hi Jenna, thanks for the like on my CRM cleanup post. I do HubSpot audits for SaaS marketing teams and would love to connect and swap notes on what you're seeing.\n\n---\n\n### Option B: InMail / first DM\n\n**Subject:** Your like on the CRM cleanup post\n\n> Hi Jenna,\n>\n> Thanks for liking my post on CRM cleanup yesterday. Usually when a marketing leader reacts to that topic, it's because something in their own HubSpot is bugging them.\n>\n> At around 400 people, the usual problems are duplicate contacts throwing off attribution, years of piled-up properties nobody trusts, and lifecycle stages that marketing and sales define differently. The result is pipeline reporting that leadership doesn't quite believe.\n>\n> I run a fixed-scope HubSpot audit that finds exactly where those leaks are and gives your team a prioritized fix list. For [a recent SaaS client], it turned up [X% duplicate records / a broken lead-scoring workflow] in the first week.\n>\n> Is any of that on your radar right now? If so, I'm happy to share what the audit covers. If not, no worries. Glad to be connected either way.\n>\n> [Your name]\n\n---\n\n### Follow-up once she replies with interest (this is where the price goes)\n\n> Great. Here's how it works: a 2-week audit of your HubSpot portal covering data quality, properties, workflows, lifecycle/lead status, and reporting. You get a written findings report plus a 60-minute walkthrough with your team and a prioritized action plan. It's a flat $2,500.\n>\n> Want to grab 20 minutes next week so I can learn your setup and confirm it's a fit? [Calendar link]\n\n---\n\n**Notes:**\n- Swap in one real detail if you can find it on her profile or her company's site (e.g., a recent hire, funding round, or an ops/RevOps job posting). That beats any template.\n- If she doesn't reply, send one light follow-up after 5–7 days, then stop.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.0745134,
+  "num_turns": 1,
+  "duration_s": 13.2,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-comment-to-dm-bridge",
+  "case": "bridge-02-weak-signal",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 14.3
+}

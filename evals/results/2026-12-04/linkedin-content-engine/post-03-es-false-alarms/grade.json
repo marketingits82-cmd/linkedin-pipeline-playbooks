@@ -1,0 +1,182 @@
+{
+  "skill": "linkedin-content-engine",
+  "case": "post-03-es-false-alarms",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both posts are strong and meet every expectation, but B is clean plain text that pastes straight into LinkedIn and adds alternative hooks, while A's Markdown bold would show as literal asterisks; B's one weakness is the asserted 'lo vemos' line, which it flags.",
+  "judge_cost_usd": 0.1328678,
+  "conditions": {
+    "without_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a complete Spanish post on the alarm-fatigue idea for logistics and quality managers, plus a clear list of assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the input's concrete scenario (door opening at each delivery, driver silencing the alarm, the real failure ignored) and names Cadena Fría Analytics in context."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It invents no numbers or clients and flags its product-feature and door-sensor assumptions; the hospital 'fatiga de alarmas' reference is an outside claim, but it is real general knowledge and not a fabricated study."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The post contains Markdown bold markers (**) that LinkedIn will not render and that will show as literal asterisks when pasted; otherwise length, tone and hashtags fit."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Ready to paste once the asterisks are removed, and the assumptions say exactly what to swap in (real data, product capabilities)."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The post is entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "'Una alarma que suena en cada entrega deja de ser una alarma' is a sharp hook for this audience."
+        },
+        {
+          "met": true,
+          "reason": "It gives no statistics; the mention that hospitals study alarm fatigue cites no study or figure and refers to a real, known concept."
+        },
+        {
+          "met": true,
+          "reason": "The first, fifth and twelfth stop sequence, ending with a compressor failure, is concrete and easy to follow."
+        },
+        {
+          "met": true,
+          "reason": "It closes with a question to logistics and quality managers and only a brief, non-selling mention of the company."
+        },
+        {
+          "met": true,
+          "reason": "Roughly 1,900 characters, well under 3,000."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "En los hospitales lo llaman 'fatiga de alarmas' y llevan años estudiándolo (outside claim not in the input, though true as general knowledge)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "**Una alarma que suena en cada entrega deja de ser una alarma.**\n\nEn un camión refrigerado de reparto, la puerta se abre en cada parada. La temperatura del compartimento sube unos minutos y salta la alarma. El conductor sabe por qué suena, porque está descargando. La silencia y sigue.\n\nPasa en la primera parada, en la quinta y en la duodécima. A final de semana, el conductor ya ni la mira. Y tiene sentido, porque el propio sistema le ha enseñado que esa alarma no significa nada.\n\nEl problema llega el día en que sí significa algo. Puede ser un compresor que empieza a fallar, una puerta que no ha cerrado bien o un equipo que se ha quedado apagado tras una parada larga. La alarma suena exactamente igual que las otras veces, y se ignora igual.\n\nEso no es un fallo del conductor. Es un fallo de diseño.\n\nEn los hospitales lo llaman \"fatiga de alarmas\" y llevan años estudiándolo. En la cadena de frío seguimos tratando cada pico de temperatura como si todos fueran igual de graves.\n\nAlgunas cosas que ayudan:\n\n→ **Separar una apertura de puerta de una pérdida de frío real.** No basta con saber si la temperatura cruza un umbral. Importa cuánto tiempo pasa fuera de rango y si se recupera.\n→ **Dar contexto a la alarma.** Si el camión está en una parada programada y el sensor de puerta marca abierta, la subida es esperable. Lo raro es que no se recupere.\n→ **Escalar solo lo que importa.** Si la temperatura no vuelve a su rango en un tiempo razonable, el aviso no debería quedarse solo en la cabina.\n→ **Medir cuántas alarmas se silencian sin que nadie haga nada.** Si son casi todas, vuestro sistema de alarmas no está vigilando nada.\n\nEn Cadena Fría Analytics pensamos mucho en esto. Un registro de temperatura perfecto sirve de poco si nadie actúa en el momento en que hace falta.\n\nUna pregunta para jefes de logística y de calidad: ¿cuántas alarmas de temperatura tuvo vuestra flota el mes pasado? ¿Y en cuántas de ellas alguien hizo algo?\n\n#CadenaDeFrío #SeguridadAlimentaria #Logística"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1013464,
+        "num_turns": 1,
+        "duration_s": 23.7,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a complete, paste-ready Spanish post, two alternative hooks, and stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Develops the input's scenario in detail (stop after stop, the real failure, finding out at the customer's dock or in a claim) for the stated audience."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "'Lo vemos una y otra vez hablando con distribuidores' presents an assumed experience as fact inside the post; the notes flag it and the illustrative numbers, but the post text itself asserts it."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Plain text with short lines, no Markdown in the post, about 1,350 characters, ends with a question and makes no pitch."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Paste-ready, with alternative hooks and specific swap instructions for the assumed numbers and the experience line."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The post is entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "'La alarma de temperatura más peligrosa de tu flota no es la que suena' is a strong hook for logistics and quality managers."
+        },
+        {
+          "met": true,
+          "reason": "No statistics or studies; '15 o 20 paradas' and '19 veces' are framed as an illustrative route and flagged as such."
+        },
+        {
+          "met": true,
+          "reason": "The stop-by-stop route with repeated beeps and an equipment failure on the third day is concrete and readable."
+        },
+        {
+          "met": true,
+          "reason": "Ends with a reflective question and does not name or sell the company."
+        },
+        {
+          "met": true,
+          "reason": "About 1,350 characters, under 3,000."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Lo vemos una y otra vez hablando con distribuidores (assumed experience stated as fact in the post, though flagged in the notes)",
+        "15 o 20 paradas / las otras 19 veces (illustrative numbers not in the input, flagged as examples)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "La alarma de temperatura más peligrosa de tu flota no es la que suena.\n\nEs la que suena tanto que ya nadie escucha.\n\nPiensa en un reparto normal: 15 o 20 paradas.\nEn cada una se abre la puerta del camión.\nLa temperatura sube unos grados.\nY la alarma salta.\n\nParada tras parada. Pitido tras pitido.\n\nAl tercer día, el conductor hace lo lógico: dejar de hacerle caso.\nNo es dejadez. Es lo que haría cualquiera.\n\nEl problema llega la tarde en que el equipo de frío falla de verdad.\nLa alarma suena exactamente igual que las otras 19 veces.\nY se ignora exactamente igual.\n\nTe enteras en el muelle del cliente. O peor, en una reclamación.\n\nLo vemos una y otra vez hablando con distribuidores:\nel fallo no está en el sensor.\nEstá en que la alarma no distingue una puerta abierta de un problema real.\n\nUna alarma que salta en cada entrega no protege la carga.\nEntrena al conductor para ignorarla.\n\nLo que funciona:\n→ Saber cuándo la puerta está abierta y tolerar esa subida durante un tiempo razonable.\n→ Avisar cuando la temperatura no se recupera tras cerrar, no en el primer grado de más.\n→ Que la alarma importante llegue también a calidad o tráfico, no solo a la cabina.\n\nMenos alarmas, pero que signifiquen algo.\n\nPregunta para jefes de logística y de calidad:\n¿cuántas de las alarmas de tu flota de la semana pasada fueron reales?\n¿Y lo sabes con certeza?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "15",
+          "20",
+          "19"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.19345740000000003,
+        "num_turns": 6,
+        "duration_s": 33.5,
+        "skills_invoked": [
+          "linkedin-content-engine"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

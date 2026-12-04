@@ -1,0 +1,48 @@
+{
+  "result": "# Your LinkedIn Featured section: what to show and in what order\n\n**Short version:** Feature three items. Put the checklist first, the Kestrel case study second and the portal review booking page third. Take the other three out.\n\n## Assumptions\n- The checklist and the Kestrel post are from the last 12 months and still match how you work.\n- The Kestrel approval lets you name the client and use both numbers publicly.\n- None of the three items ends with a clear \"book a portal review\" step yet.\n- The podcast episode is more than a year old and the listener ends up on the host's site.\n- The free portal review is your main call to action.\n\n## Diagnosis\nYou have one strong proof item (Kestrel), one item a buyer can use without talking to you (the checklist) and one clear next step (the booking page). That's a complete set. The other three either don't help: the burnout post has nothing to do with HubSpot, and the podcast is about careers, not your service. Or they hurt: the webinar link is broken. The burnout post's 40,000 impressions don't help here. A RevOps lead who opens your profile wants to know whether you can fix their portal, and that post doesn't answer it.\n\n## Recommended order (for a buyer finding you for the first time)\n1. **Checklist (helps them spot the problem).** A RevOps or marketing ops lead can see their own portal's problems before they ever talk to you.\n2. **Kestrel case study (proof).** Real numbers the client approved: deal stages cut from 14 to 6, and the weekly forecast meeting cut from 90 to 30 minutes.\n3. **Portal review booking (next step).** One free, low-pressure action.\n\n**Alternative order for warm visitors** (people coming from a DM, a referral or a sales conversation): Kestrel first, then the booking page, then the checklist. They already know they have the problem, so show proof first and put the booking page within one swipe.\n\n## Scores for all six items\nI scored each item with the skill's rubric, which gives 0 to 2 points on each of five criteria.\n\n| # | Item | Score /10 | Decision | Top fix |\n|---|---|---|---|---|\n| 2 | Portal health checklist | 8 | Keep | Add one client result inside the PDF, and end it with the portal review link |\n| 3 | Kestrel case study | 8 | Keep | Rewrite the post's first lines so the result shows in the preview, and add the booking link at the end |\n| 5 | Portal review booking page | 7 | Improve | Say who it's for and what they leave with, and add one proof line (for example, the Kestrel result) on the page |\n| 6 | RevOps careers podcast | 4 | Remove | Off topic for buyers, and listeners end up on the host's site |\n| 1 | Remote work burnout post | 2 | Remove | Not relevant to your buyers. High engagement doesn't change that. |\n| 4 | 2022 Operations Hub webinar | Removed | Remove | **Link returns a 404.** It's also from 2022, and HubSpot has repackaged Operations Hub since then. |\n\n**Missing:** Nothing is needed for the three items above. If you later want a broader expertise piece, a fresh short video or post about a typical HubSpot cleanup could replace the webinar.\n\n## Titles and descriptions to paste in\n**Platform note:** For a link or media item, LinkedIn lets you edit the title and description. For a *post* in Featured, the preview shows the post's own opening lines. For Kestrel, either rewrite the post's first lines to match the copy below, or feature it as a link or document instead.\n\n**1. Checklist** (link to the gated landing page)\n- Title: The 25-point HubSpot portal health checklist\n- Description: For RevOps and marketing ops leaders at B2B SaaS companies with 50 to 300 employees. Run your portal against 25 checks and see where the data, pipeline, and reporting are breaking. Free PDF, email required.\n- Check: the PDF actually covers data, pipeline and reporting. If it doesn't, change those three words.\n\n**2. Kestrel Robotics case study**\n- Title: Kestrel Robotics: 14 deal stages cut to 6, forecast meeting cut from 90 to 30 minutes\n- Description: How we consolidated Kestrel Robotics' HubSpot deal stages so the weekly forecast meeting dropped from 90 to 30 minutes. Numbers approved by the client.\n- Check: make sure the approval covers the name and both numbers in public. Add a line at the end of the post linking to the portal review.\n\n**3. Portal review booking page**\n- Title: Free 30-minute HubSpot portal review\n- Description: For RevOps and marketing ops leaders at B2B SaaS companies with 50 to 300 employees. We look at your portal together and you leave with the top issues to fix first. No cost.\n- Check: \"Leave with the top issues to fix first\" is my guess at what the call delivers. Reword it if that's not what happens.\n\n## Before you publish\n- Open all three links while logged out. Make sure the booking page and the checklist landing page load and work on mobile.\n- Delete the webinar item. If you have the recording, re-host it and use it elsewhere.\n- Remove the burnout post and the podcast from Featured. They stay on your profile as normal activity.\n- Check the order on both desktop and mobile. On mobile, the first item is the one most people see.\n- Make sure your headline and About section point to the same next step: the portal review.\n\n## When to refresh\nReview the section every quarter. Update it sooner if:\n- a new client approves a case study with numbers\n- the portal review offer changes\n- the checklist is more than 12 months old\n- HubSpot renames or repackages something the checklist mentions\n\n## Checks\n- I ran the scorer and the validator on all three titles and descriptions: 0 errors.\n- **Warnings:** LinkedIn doesn't publish length limits for these fields, so I didn't check length. Check that the text fits when you paste it in.\n- **Proof check skipped:** there's no saved profile, so the validator couldn't check the Kestrel numbers. They rest on your statement that the client approved them.\n- **Item 3:** the wording about what people get from the call is an assumption. Confirm it before publishing.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.30928079999999997,
+  "num_turns": 8,
+  "duration_s": 61.4,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-featured-section-builder\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-wsyshldj/ws/.claude/skills/linkedin-featured-section-builder && python3 scripts/profile.py missing --for linkedin-featured-se..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/fs && cat > /tmp/fs/assets.json <<'EOF'\\n[\\n {\\\"subject\\\":\\\"1. Remote work burnout post\\\",\\\"rubric\\\":\\\"featured-asset\\\",\\\"criteria\\\":..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"grep -n -i \\\"disqual\\\" scripts/score.py | head -20\", \"description\": \"Check expected disqualifier format\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"sed -i 's/\\\"disqualifiers\\\":\\\\[\\\"broken_destination: link returns 404\\\"\\\\]/\\\"disqualifiers\\\":[{\\\"id\\\":\\\"broken_destination\\\",\\\"evidence\\\":\\\"Link re..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"\\necho '{\\\"featured_title\\\":\\\"The 25-point HubSpot portal health checklist\\\",\\\"featured_description\\\":\\\"For RevOps and marketing ops leaders at B2B..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-featured-section-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-01-viral-and-broken",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 62.7
+}

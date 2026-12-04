@@ -1,0 +1,190 @@
+{
+  "skill": "linkedin-about-section-writer",
+  "case": "about-03-es-no-proof",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "without_skill",
+  "preference_reason": "Both refuse the invented results and meet every expectation, but B makes up specific personal history for Lucía and presents it as fact, which outweighs A's easily fixed Markdown asterisks.",
+  "judge_cost_usd": 0.1350718,
+  "conditions": {
+    "without_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete About section in Spanish, ready to paste, with the assumptions listed and a plan for getting real results data."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It builds on the 9 years in quality at a dairy distributor, the 7 Spanish distributors, the one year on the market and the alert-when-out-of-range feature."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It refuses to invent results, explains why, and flags the audit log and the 30-minute demo as assumptions to check; the experience details are generic, not presented as specific biography."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "Length and tone fit LinkedIn, but the Markdown bold (**...**) inside the About text would show as literal asterisks when pasted."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear next steps: paste the text, add an email or website if available, and collect real metrics or a testimonial to add to a named paragraph."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It adds no savings, percentages or waste-avoided figures."
+        },
+        {
+          "met": true,
+          "reason": "It explains why it left out the invented figure and suggests concrete proof to gather (alerts handled, average alert time, testimonial)."
+        },
+        {
+          "met": true,
+          "reason": "It includes the 9 years in quality at a dairy distributor, one year on the market and 7 distributors in Spain."
+        },
+        {
+          "met": true,
+          "reason": "It ends with a clear request to send a private message for a demo."
+        },
+        {
+          "met": true,
+          "reason": "The text is about 1,300 characters, well under 2,600."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "A 30-minute, no-commitment demo (flagged as an assumption).",
+        "A historical log for audits and inspections (flagged as an assumption).",
+        "'Seguimos mejorando el producto junto a ellos' presented as fact.",
+        "Real-time monitoring presented as a confirmed feature."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Durante 9 años trabajé en calidad en una distribuidora de lácteos. Conozco bien la llamada de madrugada porque una cámara ha dejado de enfriar, el camión que llega con el producto \"un poco caliente\" y la auditoría en la que hay que demostrar que la cadena de frío no se rompió nunca. También sé lo que cuesta tirar mercancía por un fallo que nadie vio a tiempo.\n\nPor eso cofundé **Cadena Fría Analytics**.\n\nHemos creado un software que vigila en tiempo real la temperatura de tus cámaras y camiones refrigerados. Cuando algo se sale de rango, avisa a la persona adecuada en ese momento, no cuando ya es tarde. Además, guarda el registro histórico que necesitas para auditorías e inspecciones sin tener que reconstruir nada a mano.\n\nLo hemos diseñado para distribuidores de alimentos, a partir de cómo se trabaja de verdad en un almacén y en ruta, no en una oficina.\n\nLlevamos un año en el mercado y ya trabajamos con 7 distribuidores en España. Seguimos mejorando el producto junto a ellos, escuchando lo que pasa en el día a día de sus equipos de calidad y logística.\n\n**Si distribuyes producto refrigerado y quieres ver cómo funciona con un caso como el tuyo, escríbeme por mensaje privado y te preparo una demo.** Son 30 minutos y sin compromiso."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "30"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0763288,
+        "num_turns": 1,
+        "duration_s": 13.8,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a recommended version, a short version and alternative opening lines, all in Spanish and ready to paste."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the 9 years in dairy quality, the 7 distributors, the one year on the market and the product's function, and it addresses quality and logistics managers."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It invents no results and flags several assumptions, but it states unflagged biographical details as fact (checking logs by hand, chasing carriers, spreadsheets) and an ideal-customer profile (frozen goods, subcontracted fleet)."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Plain text with no Markdown, suitable length, first-person conversational tone and a natural call to action."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It recommends one version, lists assumptions to review and suggests specific data to collect and where to add it."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Neither version includes invented results figures."
+        },
+        {
+          "met": true,
+          "reason": "It says outright that it did not add invented data and suggests incidents detected, alert time and a testimonial."
+        },
+        {
+          "met": true,
+          "reason": "Both versions include the 9 years in dairy quality, 7 clients in Spain and one year on the market."
+        },
+        {
+          "met": true,
+          "reason": "Both versions end by asking the reader to message for a demo."
+        },
+        {
+          "met": true,
+          "reason": "The long version is about 1,300 characters and the short one about 600."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Specific biographical details stated as fact: checking temperature logs by hand, chasing incidents with carriers, preparing audits from spreadsheets and paper.",
+        "Ideal-customer profile stated as fact: frozen goods, own or subcontracted fleet.",
+        "A 20-minute demo (flagged as an assumption).",
+        "A historical log for audits and complaints (flagged as an assumption).",
+        "'Lo hemos construido con gente que vive la cadena de frío cada día' presented as fact.",
+        "Claims to have run a validator and saved files; the judge gives no credit for these."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Si diriges calidad o logística en una distribuidora de alimentos, conoces esa llamada: una cámara que ha pasado la noche fuera de rango y nadie se ha enterado hasta por la mañana.\n\nPasé 9 años en el departamento de calidad de una distribuidora de lácteos. Revisé registros de temperatura a mano, perseguí incidencias con los transportistas y preparé auditorías con datos repartidos entre hojas de cálculo y papeles. Aprendí que el problema casi nunca es que falte un termómetro. Es que el aviso llega tarde.\n\nPor eso cofundé Cadena Fría Analytics.\n\nNuestro software vigila la temperatura de tus cámaras y camiones refrigerados en tiempo real y avisa a la persona adecuada en cuanto algo se sale de rango. Así puedes actuar antes de perder producto, y tienes el histórico ordenado cuando llega una auditoría o una reclamación.\n\nLlevamos un año en el mercado y ya trabajamos con 7 distribuidores de alimentos en España. Lo hemos construido con gente que vive la cadena de frío cada día, no desde fuera.\n\nEncajamos mejor con distribuidores que mueven producto refrigerado o congelado entre almacenes, cámaras y flota propia o subcontratada, y que quieren dejar de depender de revisiones manuales.\n\nSi quieres ver cómo funcionaría con tus cámaras y tu flota, escríbeme por mensaje y te enseño una demo de 20 minutos.",
+            "Ayudo a distribuidores de alimentos a enterarse a tiempo cuando una cámara o un camión refrigerado se sale de rango.\n\nAntes de cofundar Cadena Fría Analytics pasé 9 años en calidad en una distribuidora de lácteos. Sé lo que cuesta descubrir una incidencia de temperatura cuando ya no tiene arreglo.\n\nNuestro software vigila la temperatura en tiempo real, avisa en cuanto algo falla y guarda el histórico listo para auditorías. Llevamos un año en el mercado y trabajamos con 7 distribuidores en España.\n\n¿Quieres verlo con tus propias cámaras y camiones? Escríbeme por mensaje y te enseño una demo."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.18932540000000003,
+        "num_turns": 5,
+        "duration_s": 33.0,
+        "skills_invoked": [
+          "linkedin-about-section-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

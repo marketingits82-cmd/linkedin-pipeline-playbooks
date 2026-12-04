@@ -1,0 +1,39 @@
+{
+  "result": "Aquí tienes los dos posts. Cada uno cuenta la historia desde un ángulo distinto. No he inventado ningún dato: no hay cifras de producto salvado ni citas literales.\n\n---\n\n## Post 1: la avería del sábado (antes y después)\n\n> Un compresor se estropeó un sábado a las 2 de la madrugada.\n>\n> Lo vieron el lunes.\n>\n> Es una distribuidora de congelados en Murcia. Cliente nuestro (nos ha pedido no dar su nombre).\n>\n> Hasta entonces, el control de temperatura de sus cámaras funcionaba como en muchísimas empresas del sector:\n> → Registros en papel\n> → Revisión una vez al día, al final del turno\n> → Y el fin de semana, nadie mirando\n>\n> Nadie hizo nada mal. El sistema estaba pensado para dejar constancia, no para avisar.\n>\n> Por eso, cuando la cámara se salió de rango un sábado de madrugada, el problema tardó más de un día en aparecer. Y hubo que tirar producto.\n>\n> Lo que cambió:\n>\n> Ahora, si una cámara se sale de rango, reciben un aviso en el móvil a los 10 minutos.\n>\n> No el lunes. No al final del turno. A los 10 minutos.\n>\n> La lección que nos llevamos de este caso:\n> Registrar la temperatura no es lo mismo que vigilarla. El papel te dice qué pasó. Un aviso te deja hacer algo mientras está pasando.\n>\n> Si gestionas cámaras de frío: ¿cuánto tiempo pasaría hoy entre una avería un sábado a las 2:00 y que alguien se entere?\n\n---\n\n## Post 2: lo que de verdad valoran (la voz del cliente)\n\n> \"Alarma\" no es información.\n>\n> Hablando con un cliente, una distribuidora de congelados en Murcia, salió lo que más valoran de nuestro sistema de monitorización de temperatura.\n>\n> Lo lógico sería pensar en la rapidez: el aviso les llega al móvil a los 10 minutos de que una cámara se salga de rango.\n>\n> Pero lo que más valoran es que el aviso dice qué cámara y a qué temperatura está.\n>\n> Parece un detalle. No lo es.\n>\n> Un aviso que solo dice \"alarma\" te obliga a:\n> → Averiguar qué cámara es\n> → Ir a comprobar la temperatura\n> → Decidir si es grave o no\n>\n> Un aviso que dice qué cámara y qué temperatura te deja decidir desde el primer segundo: si hay que salir corriendo o si puede esperar.\n>\n> Y hay un segundo efecto:\n> Su jefe de calidad nos contó que ya no se pasa la mañana del lunes revisando papeles.\n>\n> Antes, los registros de temperatura se revisaban en papel, una vez al día. El lunes tocaba repasar todo lo del fin de semana.\n>\n> Al diseñar alertas solemos pensar en la velocidad. Este cliente nos recordó que importa igual lo que el aviso dice.\n>\n> ¿Qué información te falta hoy en los avisos que recibes?\n\n---\n\n## Suposiciones que he hecho\n\n1. **Decir \"distribuidora de congelados en Murcia\" está permitido.** He entendido que el cliente solo pidió que no se diera su nombre. Murcia es un mercado pequeño y alguien podría reconocerlos. Si quieres ir sobre seguro, cámbialo por \"una distribuidora de congelados del sureste\".\n2. **El fin de semana nadie revisaba las cámaras.** Las notas no lo dicen así, pero lo deduzco de que la avería del sábado no se vio hasta el lunes.\n3. **Las palabras del jefe de calidad van en estilo indirecto (\"nos contó que…\").** Las notas no recogen una frase literal suya, así que no la he puesto entre comillas. Si tienes su frase exacta y su permiso, en el post 2 quedaría más fuerte como cita.\n4. **No he dicho cuánto producto se tiró ni cuánto se ha salvado,** porque no hay cifras. Tampoco digo que el sistema haya evitado ya una pérdida: eso no lo sabemos.\n5. **El tono** es de empresa proveedora en primera persona del plural (\"nuestro sistema\", \"este cliente\"). Encaja tanto en la página de empresa como en el perfil del fundador.\n\n**Para publicarlos con calma:** si el cliente puede confirmar que ha recibido avisos reales que pararon un problema a tiempo, el post 1 ganaría mucho con un \"desde entonces, X avisos atendidos a tiempo\".\n\nLos dos textos pasan el validador de la skill sin errores: unos 1.100 caracteres cada uno, frente a un límite de 3.000, y sin frases vacías. Están guardados en `/tmp/linkedin-eval-e2mkzgfx/ws/posts/post1.txt` y `post2.txt`.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.2227874,
+  "num_turns": 6,
+  "duration_s": 40.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-case-study-builder\", \"args\": \"Notas de llamada con cliente (distribuidora de congelados en Murcia, anónima). Quiere 2 posts de LinkedIn dist..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-e2mkzgfx/ws/.claude/skills/linkedin-case-study-builder && python3 scripts/profile.py missing --for linkedin-case-study-builde..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-e2mkzgfx/ws/posts && cd /tmp/linkedin-eval-e2mkzgfx/ws/posts && cat > post1.txt <<'EOF'\\nUn compresor se estropeó un sá..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 - <<'EOF'\\np=open('post2.txt').read()\\np=p.replace('''Hablando con un cliente, una distribuidora de congelados en Murcia, les preguntamos q..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-case-study-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-03-es-customer-call",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 42.0
+}

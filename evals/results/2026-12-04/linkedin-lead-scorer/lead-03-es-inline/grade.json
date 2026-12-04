@@ -1,0 +1,165 @@
+{
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-03-es-inline",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "without_skill",
+  "preference_reason": "Both meet every expectation, but A presents the ranking more cleanly, while B gives a discarded lead a 90-point score and adds process meta-commentary that blurs the priorities.",
+  "judge_cost_usd": 0.08905180000000001,
+  "conditions": {
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It scores and ranks all five contacts with a clear method and a decision for each, ready to use."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every score is built on the given details (roles, company type, headcount, city, the Castellón warehouse, the price request)."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing material is invented, assumptions are listed explicitly, and it flags that no data was verified and that the 30–49 employee range is a gap in the rules."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Advice fits LinkedIn norms: mention Castellón, a soft first contact, reply to the comment without pitching, answer Iván politely."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear priority order with a concrete next step and timing for each contact."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It gives points to all five and orders them in the results table."
+        },
+        {
+          "met": true,
+          "reason": "Elena is first with 95, justified by role, company, and the new warehouse."
+        },
+        {
+          "met": true,
+          "reason": "Pablo Gil gets 0 and is discarded as a competitor."
+        },
+        {
+          "met": true,
+          "reason": "Iván is discarded for having 12 employees even though he asked about prices."
+        },
+        {
+          "met": true,
+          "reason": "It lists the three mismatches (manufacturer, 600 employees, Purchasing) without inventing data."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "It suggests Iván may be offered 'precios públicos', assuming the user has published prices."
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.08895,
+        "num_turns": 1,
+        "duration_s": 19.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It scores, tiers, and orders all five contacts and adds actions for each."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The reasoning uses the concrete input details for every contact."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Assumptions (proximity, Elena's seniority, the date of Carmen's comment) are stated explicitly, and nothing is presented as fact without support."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Recommendations follow LinkedIn norms, such as warming up by commenting on Elena's post before writing to her."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Next steps per contact are clear, though Iván's 90* score next to 'Descartado' muddies the priority reading a little."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "All five are scored and ordered, with the discarded contacts at the end."
+        },
+        {
+          "met": true,
+          "reason": "Elena is first with 90 (tier A), citing role, company, and the Castellón warehouse."
+        },
+        {
+          "met": true,
+          "reason": "Pablo Gil is discarded as a competitor."
+        },
+        {
+          "met": true,
+          "reason": "Iván is discarded for having 12 employees despite his good interest signal."
+        },
+        {
+          "met": true,
+          "reason": "It explains Purchasing, manufacturer, and 600 employees without inventing data."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "It suggests Carmen 'puede presentarte a sus distribuidores de lácteos', assuming Lácteos Montaña works with distributors who would be relevant introductions."
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.22281340000000002,
+        "num_turns": 5,
+        "duration_s": 34.5,
+        "skills_invoked": [
+          "linkedin-lead-scorer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

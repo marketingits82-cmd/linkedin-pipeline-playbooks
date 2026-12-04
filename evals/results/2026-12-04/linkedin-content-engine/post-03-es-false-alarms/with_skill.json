@@ -1,0 +1,39 @@
+{
+  "result": "Aquí tienes el post, listo para pegar:\n\n---\n\nLa alarma de temperatura más peligrosa de tu flota no es la que suena.\n\nEs la que suena tanto que ya nadie escucha.\n\nPiensa en un reparto normal: 15 o 20 paradas.\nEn cada una se abre la puerta del camión.\nLa temperatura sube unos grados.\nY la alarma salta.\n\nParada tras parada. Pitido tras pitido.\n\nAl tercer día, el conductor hace lo lógico: dejar de hacerle caso.\nNo es dejadez. Es lo que haría cualquiera.\n\nEl problema llega la tarde en que el equipo de frío falla de verdad.\nLa alarma suena exactamente igual que las otras 19 veces.\nY se ignora exactamente igual.\n\nTe enteras en el muelle del cliente. O peor, en una reclamación.\n\nLo vemos una y otra vez hablando con distribuidores:\nel fallo no está en el sensor.\nEstá en que la alarma no distingue una puerta abierta de un problema real.\n\nUna alarma que salta en cada entrega no protege la carga.\nEntrena al conductor para ignorarla.\n\nLo que funciona:\n→ Saber cuándo la puerta está abierta y tolerar esa subida durante un tiempo razonable.\n→ Avisar cuando la temperatura no se recupera tras cerrar, no en el primer grado de más.\n→ Que la alarma importante llegue también a calidad o tráfico, no solo a la cabina.\n\nMenos alarmas, pero que signifiquen algo.\n\nPregunta para jefes de logística y de calidad:\n¿cuántas de las alarmas de tu flota de la semana pasada fueron reales?\n¿Y lo sabes con certeza?\n\n---\n\n**Otros dos ganchos para el mismo post:**\n- **Pregunta:** «¿Cuántas alarmas de temperatura saltaron ayer en tu flota? Ahora la pregunta difícil: ¿cuántas eran reales?»\n- **Contrario a lo esperado:** «Un conductor que ignora la alarma de temperatura no es un mal conductor. Es alguien a quien la alarma ha entrenado para ignorarla.»\n\n**A quién va dirigido:** a jefes de logística y de calidad que ya han perdido alguna carga sin que nadie reaccionara a tiempo. La pregunta final busca comentarios y que revisen sus propias alarmas. No hay venta directa: Cadena Fría Analytics no se nombra, porque en LinkedIn suele funcionar mejor que tu cargo lo deje claro.\n\n**Suposiciones que he hecho:**\n- **Español de España, tuteando** al lector («tu flota»). Si vendes en Latinoamérica, revisa palabras como «muelle» o «tráfico».\n- **«15 o 20 paradas» y «las otras 19 veces»** son un ejemplo de reparto urbano, no datos tuyos. Si tienes cifras reales de clientes (por ejemplo, el porcentaje de alarmas que eran aperturas de puerta), ponlas en su lugar: harán el post mucho más fuerte.\n- **«Lo vemos una y otra vez hablando con distribuidores»** supone que lo has visto en clientes o en llamadas comerciales. Si no es así, cámbialo por «Es un patrón muy común».\n- **Las tres soluciones** describen buenas prácticas en general. No he dicho que tu software haga todo eso. Si lo hace, puedes añadir una línea al final o mencionarlo en un comentario.\n- No he usado hashtags ni emojis.\n\n**Comprobaciones:** 1.356 caracteres de un máximo de 3.000. El validador no encontró errores ni avisos. No pudo comprobar las cifras porque no tienes perfil guardado con datos tuyos verificables. El texto está guardado en `post-linkedin.txt`.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.19345740000000003,
+  "num_turns": 6,
+  "duration_s": 33.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-content-engine\", \"args\": \"Post sobre fatiga de alarmas en camiones refrigerados: las alarmas de temperatura suenan en cada apertura de puert..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-vhdkvjoq/ws/.claude/skills/linkedin-content-engine && python3 scripts/profile.py missing --for linkedin-content-engine --json..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-vhdkvjoq/scratch && cd /tmp/linkedin-eval-vhdkvjoq/scratch && cat > post.txt <<'EOF'\\nLa alarma de temperatura más peli..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-vhdkvjoq/scratch && sed -i 's/^Pensad en un reparto normal/Piensa en un reparto normal/; s/de vuestra flota/de tu flota/; s/¿..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-content-engine"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-content-engine",
+  "case": "post-03-es-false-alarms",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 34.7
+}

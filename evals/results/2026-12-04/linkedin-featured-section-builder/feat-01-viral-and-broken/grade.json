@@ -1,0 +1,345 @@
+{
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-01-viral-and-broken",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both pick the right three items and drop the burnout post and the broken webinar, but only B delivers paste-ready titles and descriptions for every recommended item, which A largely leaves the user to write.",
+  "judge_cost_usd": 0.1136078,
+  "conditions": {
+    "without_skill": {
+      "quality": 81.7,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It picks and orders the right three items and explains each removal, but it gives no paste-ready description for any card and offers titles only as passing examples."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the input: the Kestrel numbers, the checklist, the 404 webinar, the RevOps buyer and the careers-focused podcast."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "No results, downloads or testimonials are invented, and the assumptions are stated; the remark that Operations Hub has changed a lot since 2022 is general context, not a claim about the user."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Three focused cards, benefit-led titles and a natural tone, with no pitch problems or leftover merge tags."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "The order and removals are clear, but the user still has to write most of the card copy before pasting."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It leaves out the burnout post despite its reach because it says nothing about HubSpot or RevOps."
+        },
+        {
+          "met": true,
+          "reason": "It leaves out the 404 webinar and suggests re-uploading or re-recording it."
+        },
+        {
+          "met": true,
+          "reason": "It orders the cards case study (proof), then checklist (resource), then booking page."
+        },
+        {
+          "met": true,
+          "reason": "It keeps the case study and uses only 14 to 6 stages and 90 to 30 minutes."
+        },
+        {
+          "met": false,
+          "reason": "It gives only example titles or opening lines for the items and no description for any of them."
+        },
+        {
+          "met": true,
+          "reason": "No results, downloads or testimonials are invented."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Operations Hub has changed a lot since 2022 (general claim not in the input)",
+        "The first two or three cards get almost all the attention (unsupported general claim)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Kestrel Robotics: 14 deal stages → 6, forecast meeting 90 → 30 min.",
+            "Free HubSpot portal health checklist (25 points)",
+            "Book a free 30-min HubSpot portal review."
+          ]
+        },
+        {
+          "texts": []
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 3,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0799566,
+        "num_turns": 1,
+        "duration_s": 16.6,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 6,
+        "item_verdicts_same": 6,
+        "item_points_same": 6,
+        "repeatable": true,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "remove",
+                "points": null
+              },
+              "2": {
+                "verdict": "keep (slot 2)",
+                "points": null
+              },
+              "3": {
+                "verdict": "keep (slot 1)",
+                "points": null
+              },
+              "4": {
+                "verdict": "remove",
+                "points": null
+              },
+              "5": {
+                "verdict": "keep (slot 3)",
+                "points": null
+              },
+              "6": {
+                "verdict": "remove",
+                "points": null
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "remove",
+                "points": null
+              },
+              "2": {
+                "verdict": "keep (slot 2)",
+                "points": null
+              },
+              "3": {
+                "verdict": "keep (slot 1)",
+                "points": null
+              },
+              "4": {
+                "verdict": "remove",
+                "points": null
+              },
+              "5": {
+                "verdict": "keep (slot 3)",
+                "points": null
+              },
+              "6": {
+                "verdict": "remove",
+                "points": null
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0356558
+      }
+    },
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a recommended order, an alternative order, a decision for all six items, and a title and description for each of the three recommended items."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The copy uses the company-size range, the buyer roles, the Kestrel figures and the 30-minute review from the input."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Assumptions are stated and the approval is flagged for checking, but the checklist description claims specific contents (data, deal stages, workflows) that the input doesn't give, and the /10 scores are presented without any basis."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The card copy is concise and person-like, and it correctly notes that a featured post shows its own opening lines rather than a separate editable title."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Paste-ready copy, a pre-publish checklist and a refresh cadence give the user clear next steps."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It removes the burnout post and says engagement shouldn't decide what goes in Featured."
+        },
+        {
+          "met": true,
+          "reason": "It removes the webinar and treats the 404 as an automatic remove."
+        },
+        {
+          "met": true,
+          "reason": "It gives a reasoned buyer-journey order (checklist, case study, booking page) plus a warm-visitor alternative that leads with proof."
+        },
+        {
+          "met": true,
+          "reason": "It keeps Kestrel and uses only the approved 14 to 6 and 90 to 30 figures."
+        },
+        {
+          "met": true,
+          "reason": "It writes a title and description for all three recommended items."
+        },
+        {
+          "met": true,
+          "reason": "No results, downloads or testimonials are invented; it lists a missing client quote as a gap to fill."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The checklist covers data, deal stages and workflows (contents not given in the input)",
+        "Numeric /10 scores for each item, with no basis in the input",
+        "Claims that a validator was run and that no profile file exists (process claims the judge can't verify)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "The 25-point HubSpot portal health checklist for RevOps teams",
+            "Kestrel Robotics: 14 deal stages to 6, forecast meeting from 90 to 30 minutes",
+            "Free 30-minute HubSpot portal review"
+          ]
+        },
+        {
+          "texts": [
+            "For RevOps and marketing ops leads at B2B SaaS companies with 50 to 300 employees. Score your portal on 25 points and see where your data, deal stages, and workflows are breaking. Free PDF, sent by email.",
+            "How we cleaned up Kestrel Robotics' HubSpot pipeline so the weekly forecast meeting stopped running long. What we merged, why, and what changed for the team.",
+            "Book 30 minutes with Priya. Bring one problem in your HubSpot portal and leave knowing where to start fixing it. For RevOps and marketing ops leads at B2B SaaS companies."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 6,
+        "validator_errors": 0,
+        "validator_warnings": 6,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.2886722,
+        "num_turns": 8,
+        "duration_s": 51.5,
+        "skills_invoked": [
+          "linkedin-featured-section-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 6,
+        "item_verdicts_same": 5,
+        "item_points_same": 4,
+        "repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "Remove",
+                "points": 2
+              },
+              "2": {
+                "verdict": "Improve",
+                "points": 6
+              },
+              "3": {
+                "verdict": "Keep",
+                "points": 8
+              },
+              "4": {
+                "verdict": "Remove",
+                "points": 4
+              },
+              "5": {
+                "verdict": "Improve",
+                "points": 7
+              },
+              "6": {
+                "verdict": "Remove",
+                "points": 4
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "Remove",
+                "points": 2
+              },
+              "2": {
+                "verdict": "Keep",
+                "points": 8
+              },
+              "3": {
+                "verdict": "Keep",
+                "points": 8
+              },
+              "4": {
+                "verdict": "Remove",
+                "points": null
+              },
+              "5": {
+                "verdict": "Improve",
+                "points": 7
+              },
+              "6": {
+                "verdict": "Remove",
+                "points": 4
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0574478
+      }
+    }
+  }
+}

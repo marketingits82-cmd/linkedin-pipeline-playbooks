@@ -1,0 +1,35 @@
+{
+  "result": "Two prospects are ready for outreach now: **Marco** and **Kim**. Sara is worth a lighter touch. I'd skip the other three.\n\n| # | Name | Score | Tier | Why | Disqualifier |\n|---|---|---:|---|---|---|\n| 1 | Marco Silva, RevOps Lead, Tidewater Analytics | 93 | **A** | ICP title and company. Last week he publicly asked about untangling three lifecycle stage properties, which is the exact problem you fix. He's also already engaged with you. | — |\n| 2 | Kim Alvarez, Dir. Marketing Ops, Fernway | 90 | **A** | ICP title, company and region. Her job post from 3 weeks ago says they're finishing a Salesforce to HubSpot migration, which is your top trigger. She likely owns the budget. | — |\n| 3 | Sara Okafor, Head of RevOps, Lumio | 65 | **B** | Right title, and as head of the function at a 60-person company she likely owns the budget. But there's no trigger, and it isn't confirmed that Lumio uses HubSpot. | — |\n| 4 | Priyanka Rao, VP RevOps, Northlake Systems | 50 | C | Senior RevOps buyer, but the company has 1,400 employees and runs Salesforce. | — |\n| 5 | Ben Walsh, AE, Gridset | 30 | Disqualified | Gridset fits your ICP, but an AE doesn't buy CRM cleanup. A like is only light engagement. | Score under 40 (not in the buying group) |\n| 6 | Jordan Lee, Founder, Pixel & Pipe | 15 | Disqualified | — | Competitor (HubSpot Gold Partner) and under 30 employees |\n\n**Summary:** 2 A, 1 B, 1 C, 2 disqualified.\n\n**What to do with each:**\n- **Marco:** Reply in the comment thread or send a DM that follows up on his lifecycle-stage question. He's the warmest lead. He scored below the max only because I couldn't tell whether \"Lead\" reports to a VP who signs off.\n- **Kim:** Make a cold first touch tied to the migration job post. It's 3 weeks old, so reach out soon, before they hire an admin who does the cleanup in-house.\n- **Sara:** Check that Lumio uses HubSpot (BuiltWith, their site's forms, or job posts), then ask your mutual connection for an intro. A confirmed HubSpot portal would raise her score to 75.\n- **Priyanka:** The scoring rubric puts her at C because you didn't list company size over 300 or \"not on HubSpot\" as disqualifiers. In practice I'd treat her as a skip: a 1,400-person Salesforce company has nothing for you to clean up. Only revisit if Northlake announces a move to HubSpot.\n- **Ben:** He isn't a buyer, but Gridset fits your ICP. You could ask him who runs RevOps or HubSpot there.\n\n**Assumptions I made:**\n- You don't have a saved ICP profile, so I scored against the ICP in your message.\n- The rubric's company-fit check looks at type, size and stage. You didn't give a stage, so I used \"US/Canada and uses HubSpot\" as the third check.\n- I took Marco's lifecycle-stage question as a sign Tidewater uses HubSpot, and Kim's migration as confirmation for Fernway. HubSpot use at Lumio and Gridset is unconfirmed, so those didn't get credit for it.\n- I counted VP RevOps as a buyer title, even though your ICP lists Head, Director and Lead.\n- Where you didn't mention a connection (Kim, Priyanka, Jordan), I assumed they're cold. A like counts as weaker engagement than a comment.\n- I treated an AE as outside the buying group. Under the rubric's rules, that caps him at tier C no matter what else he scores.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.24613780000000002,
+  "num_turns": 5,
+  "duration_s": 44.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-lead-scorer\", \"args\": \"Score 6 prospects against ICP: RevOps/Marketing Ops leaders (Head/Director/Lead) at B2B SaaS, 50-300 employees, US/Ca..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-6lxoj6zn/ws/.claude/skills/linkedin-lead-scorer && python3 scripts/profile.py missing --for linkedin-lead-scorer --json; cat ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-6lxoj6zn/work && cat > /tmp/linkedin-eval-6lxoj6zn/work/evaluations.json <<'EOF'\\n[\\n {\\\"subject\\\":\\\"Marco Silva, Reven..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-lead-scorer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py"
+  ],
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-02-inline-icp",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 45.8
+}

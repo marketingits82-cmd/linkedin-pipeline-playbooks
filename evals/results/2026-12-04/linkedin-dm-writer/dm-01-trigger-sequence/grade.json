@@ -1,0 +1,187 @@
+{
+  "skill": "linkedin-dm-writer",
+  "case": "dm-01-trigger-sequence",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A keeps the opener and follow-ups low-pressure, flags the fictional and unverified proof, and says when to stop, while B alters the anonymized claim, ends on a confusing diagnostic ask, and gives no stop rule.",
+  "judge_cost_usd": 0.1331518,
+  "conditions": {
+    "with_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers an opener, two follow-ups with timing, and a reply path, all ready to send, with a recommended option marked for each slot."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It quotes her 'terrified' post, ties the timing to her first December close with the UK entity, and offers the checklist from the profile voice example."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags the fictional proof and the unconfirmed checklist, but 2B rewrites the 40-hour claim as 'was spending about 40 hours' and 'before they moved it to nightly', and 1A asserts an unsupported 'month three' drift pattern."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Messages are short and conversational, with no merge tags and no call ask until she replies."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Each message has a recommended option and a send date, and the response says when to stop and what to send if she replies."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Every opener option refers to her UK entity post."
+        },
+        {
+          "met": true,
+          "reason": "The openers only ask a question; the diagnostic is held back until she replies."
+        },
+        {
+          "met": true,
+          "reason": "Follow-up 1 offers a checklist and Follow-up 2B adds a result, though the recommended 2A adds little that is new."
+        },
+        {
+          "met": false,
+          "reason": "2B changes the anonymized claim from 'removed 40 hours' to 'was spending about 40 hours' and adds the nightly detail."
+        },
+        {
+          "met": true,
+          "reason": "The messages are brief, plain and dry, matching the profile voice."
+        },
+        {
+          "met": true,
+          "reason": "It says 'After this, stop messaging' after Follow-up 2."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "A Series B marketplace 'was spending about 40 hours a month on manual reconciliation before they moved it to nightly' (the profile says it removed 40 hours of manual reconciliation per month)",
+        "The pattern that intercompany drifts and 'nobody notices until month three'",
+        "'Every option passed the skill's message checker with 0 errors and 0 warnings' (an unverifiable process claim)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Rachel, saw your post about the UK entity. Congrats, and the terrified part is fair. Is the worry more intercompany and FX, or just getting two sets of books closed on the same calendar?",
+            "Hi Rachel, thanks for connecting a couple of weeks back. Not here to sell you anything. \"Slightly terrified\" sounds about right for a first close with two entities. What do you expect to break first?",
+            "Rachel, congrats on the UK entity. Genuine question: is your team taking on the UK books, or is a local firm handling them for now?",
+            "One pattern we see after a second entity: the first couple of closes go fine, then intercompany starts drifting and nobody notices until month three. I have a short checklist for the first UK closes (intercompany, FX, who reconciles what). Want me to send it? No call attached.",
+            "Thought of your post again. The part that usually bites with a new entity isn't the UK books themselves, it's tying out intercompany at the end. Happy to share the checklist we use for that, no call needed.",
+            "Last note from me. If month end with the UK entity turns out boring, that's the best outcome and you won't need me. If it doesn't, the checklist offer stands. Good luck with it.",
+            "Closing the loop. A Series B marketplace we work with was spending about 40 hours a month on manual reconciliation before they moved it to nightly. If that starts to sound familiar after a few UK closes, I'm around. If not, no need to reply."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 7,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.24904619999999997,
+        "num_turns": 8,
+        "duration_s": 44.7,
+        "skills_invoked": [
+          "linkedin-dm-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 73.3,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers an opener and two follow-ups with timing and assumptions, ready to paste."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses her post, the nightly reconciliation mechanism, the Northwind result, and the diagnostic CTA from the profile."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It keeps the permissions right and states its assumptions, but it adds 'after adding entities' to the anonymized claim and does not flag that the proof is labeled fictional."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The final message pushes a diagnostic link with confusing logic ('if the first UK month end goes as well as these usually do, we run a diagnostic')."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Timing is clear and the messages are ready to send, though it gives no instruction on what to do after the last message."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The opener refers to her UK entity post and her 'slightly terrified' line."
+        },
+        {
+          "met": true,
+          "reason": "The opener asks only about her intercompany plans, with no pitch or call ask."
+        },
+        {
+          "met": true,
+          "reason": "Follow-up 1 adds the mechanism and the Northwind result, and Follow-up 2 adds the marketplace result and the diagnostic."
+        },
+        {
+          "met": false,
+          "reason": "The anonymized claim gains the unsupported context 'after adding entities'."
+        },
+        {
+          "met": true,
+          "reason": "The messages are short and dry ('review instead of archaeology')."
+        },
+        {
+          "met": false,
+          "reason": "It labels the third message 'Last note' but never tells the user to stop following up afterward."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "The marketplace cut 40 hours 'after adding entities' (the profile gives no such context)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Rachel, saw your post about the UK entity. Congrats, and the \"slightly terrified\" part is reasonable. The first close with a second entity is usually where intercompany stops fitting in a spreadsheet.\n\nCurious how you're planning to handle the intercompany reconcile. Same team and close calendar, or still working it out?",
+            "One pattern that helps: reconcile intercompany balances every night instead of saving it all for month end. Then the close is mostly review instead of archaeology.\n\nThat's what we built Lumen Ledger to do. Northwind Parcel went from a 12-day close to 5. Happy to send what changed for them if it's useful. No call needed.",
+            "Last note from me. A Series B marketplace we work with cut 40 hours a month of manual reconciliation after adding entities.\n\nIf the first UK month end goes as well as these usually do, we run a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic\n\nIf not, no worries. Good luck with the first UK close."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.10354540000000001,
+        "num_turns": 2,
+        "duration_s": 20.5,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

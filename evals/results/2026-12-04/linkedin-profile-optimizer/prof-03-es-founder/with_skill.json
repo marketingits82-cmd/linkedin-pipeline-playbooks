@@ -1,0 +1,40 @@
+{
+  "result": "Tu perfil saca **1 de 14** en la auditoría. Ahora mismo no da a nadie un motivo para pedir una demo. Abajo tienes los textos reescritos para copiar y pegar, y lo que te toca completar a ti.\n\n## Suposiciones que he hecho (corrígelas si fallan)\n1. **Cliente ideal:** jefes de calidad, operaciones o logística en distribuidores de alimentos refrigerados y congelados en España, con cámaras y camiones propios.\n2. **Lo que te diferencia** es el filtro de aperturas de puerta: menos alarmas falsas, así que el equipo vuelve a hacer caso a las alertas.\n3. **Lo que pides al lector** es una demo de 20 minutos, por mensaje o con un enlace de agenda.\n4. **Lo único comprobado** son tus 7 clientes en España y tus 9 años en calidad. No he inventado ninguna cifra; donde falta un dato hay un marcador.\n5. **Tu experiencia de esos 9 años** con registros que se revisan tarde, alarmas que nadie se cree y auditorías la he deducido. Si no encaja con lo que viviste, cámbiala.\n6. **Página de empresa:** he supuesto que tu puesto actual no está enlazado a la página de Cadena Fría Analytics.\n\n## Auditoría (1/14, nivel Débil)\n| Sección | Nota | Por qué |\n|---|---|---|\n| Foto y banner | 0/2 | La foto está recortada y borrosa, y el paisaje del banner no dice nada |\n| Titular | 0/2 | Solo pone el cargo y \"apasionada por la innovación\"; no dice a quién ayudas ni qué consigue |\n| Acerca de | 0/2 | Vacío |\n| Destacados | 0/2 | Vacío |\n| Experiencia | 0/2 | El puesto actual no tiene descripción |\n| Prueba social | 1/2 | Hay algo de actividad, pero ninguna recomendación |\n| Coherencia | 0/2 | No hay ninguna forma visible de pedir una demo |\n\n**Lo primero que hay que arreglar:** 1) titular, 2) Acerca de, 3) Destacados.\n\n## Titular: 3 opciones\n1. `Ayudo a distribuidores de alimentos a vigilar cámaras y camiones refrigerados sin falsas alarmas | Cofundadora, Cadena Fría Analytics`\n2. `Alertas de temperatura al móvil para cámaras y camiones refrigerados, sin alarmas por cada apertura de puerta | 9 años en calidad alimentaria | Cofundadora, Cadena Fría Analytics`\n3. `Para jefes de calidad y logística en distribución alimentaria: te avisamos cuando la cadena de frío falla, no cuando se abre una puerta | Cofundadora, Cadena Fría Analytics`\n\nTe recomiendo la **3**: nombra a quien compra y explica la diferencia en una sola frase.\n\n## Acerca de (borrador)\n> Si llevas la calidad o la logística de un distribuidor de alimentos, ya sabes lo que pasa: el móvil suena por cada puerta abierta y, a la quinta alarma falsa, nadie mira la sexta.\n>\n> Esa sexta es la que te cuesta un camión de producto.\n>\n> Pasé 9 años en el departamento de calidad de una distribuidora de lácteos. Viví de cerca el problema: registros de temperatura que se revisan tarde, alarmas que nadie se cree y auditorías que se preparan a última hora.\n>\n> Por eso cofundé Cadena Fría Analytics.\n>\n> Qué hacemos:\n> → Vigilamos la temperatura de tus cámaras y camiones refrigerados.\n> → Te avisamos al móvil cuando hay un problema real.\n> → Filtramos las aperturas de puerta, para que una carga o descarga normal no dispare la alarma.\n>\n> Para quién es:\n> Distribuidores de alimentos refrigerados y congelados en España que tienen cámaras y flota propia, y quieren dejar de perseguir alarmas falsas.\n>\n> Hoy trabajamos con 7 distribuidores en España. **[PROOF NEEDED: un resultado concreto de un cliente, por ejemplo cuántas alarmas falsas dejó de recibir o una incidencia que se detectó a tiempo]**\n>\n> Si quieres verlo con tus propias cámaras, te enseño una demo de 20 minutos. Escríbeme por mensaje o resérvala aquí: **[DETAIL NEEDED: enlace a la agenda de demos]**\n\n## Experiencia: descripción para el puesto actual\n> Cadena Fría Analytics vigila la temperatura de cámaras y camiones refrigerados de distribuidores de alimentos y avisa al móvil solo cuando hay un problema real: filtramos las aperturas de puerta. 7 clientes en España. **[PROOF NEEDED: un resultado de cliente]**\n\nAdemás, enlaza el puesto a la página de empresa para que salga el logo y no el cuadro gris. En el puesto anterior añade una línea sobre tu trabajo en calidad, por ejemplo control de temperatura, APPCC o auditorías, según lo que hicieras de verdad.\n\n## El resto, rápido\n- **Foto:** un primer plano nítido, de frente y con buena luz. Vale con el móvil y una pared lisa.\n- **Banner:** cambia el paisaje por una frase, por ejemplo *\"Alertas de temperatura para cámaras y camiones refrigerados. Sin falsas alarmas por aperturas de puerta.\"*, y debajo \"Pide una demo\".\n- **Destacados:** fija 1) el enlace para reservar la demo; 2) un caso de cliente con un resultado real, si uno de los 7 te da permiso; 3) un vídeo corto o capturas de una alerta en el móvil que muestren cómo se filtra una apertura.\n- **Recomendaciones:** pide 2 o 3 a tus clientes actuales y a antiguos compañeros de calidad.\n- **Actividad:** en vez de solo compartir lo de la empresa, publica una vez por semana con tu propia voz sobre lo que sabes de calidad y cadena de frío.\n\n**Lo que más impacto tiene:** cambiar hoy el titular y el Acerca de con el enlace de demo. Son 10 minutos y es lo primero que lee quien entra en tu perfil.\n\n## Comprobaciones\n- **Titulares:** 133, 178 y 172 caracteres. **Acerca de:** 1.238 caracteres. Todo queda por debajo de los límites de trabajo (220 y 2.600). La herramienta avisa de que esos límites no están confirmados por LinkedIn, así que compruébalo al pegar.\n- **Antes de publicar el Acerca de** tienes que rellenar dos marcadores: el resultado de un cliente y el enlace de demo. El de resultado también está en la descripción de Experiencia. No he inventado datos para cubrirlos.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.2814078,
+  "num_turns": 6,
+  "duration_s": 51.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-profile-optimizer\", \"args\": \"Perfil de cofundadora de Cadena Fría Analytics (monitorización de temperatura de cámaras y camiones refrigerado..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-cm2bj2a1/ws/.claude/skills/linkedin-profile-optimizer && python3 scripts/profile.py missing --for linkedin-profile-optimizer ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/lp && cd /tmp/lp && cat > evaluation.json <<'EOF'\\n{\\n  \\\"subject\\\": \\\"Cofundadora de Cadena Fría Analytics, perfil de LinkedIn\\\",\\n ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/lp && S=/tmp/linkedin-eval-cm2bj2a1/ws/.claude/skills/linkedin-profile-optimizer/scripts/validate.py\\ncat > about.txt <<'EOF'\\nSi llevas la..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-profile-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-03-es-founder",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 53.1
+}

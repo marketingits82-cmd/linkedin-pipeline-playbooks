@@ -1,0 +1,40 @@
+{
+  "result": "## Recomendación: tres destacados, y el post de la ronda se queda fuera\n\nComo no podías contestar, he partido de estas suposiciones. Cámbialo si alguna no se cumple:\n- **Tu cliente** es la persona responsable de calidad, de almacén o de operaciones en un distribuidor de alimentos con cámaras frigoríficas.\n- **El objetivo del perfil** es conseguir conversaciones comerciales, es decir, demos. No buscas inversores ni talento.\n- **El vídeo, el PDF y la página de demo** están al día, y el PDF no termina con ninguna llamada a la acción.\n- **La ronda es de los últimos 12 meses.** No sé el importe ni los inversores, así que no aparecen en los textos.\n\n### Orden recomendado\n\n| # | Función | Destacado | Por qué va aquí |\n|---|---|---|---|\n| 1 | Reconocer el problema | **Checklist APPCC (PDF)** | Habla de una obligación que tu cliente ya tiene. Se descarga sin formulario y es útil aunque esa persona no te compre nada. |\n| 2 | Demostrar | **Vídeo de 90 s del aviso al móvil** | Como todavía no tienes casos de éxito, enseñar el producto funcionando es la prueba más sólida que tienes. |\n| 3 | Siguiente paso | **Página de demo** | Es la acción que quieres conseguir. Funciona mejor cuando la persona ya ha visto los dos destacados anteriores. |\n\n**El post de la ronda no entra.** Las 500 reacciones vienen sobre todo de inversores y del ecosistema, no de distribuidores. Además, el post no lleva a nadie hacia la demo. Es una buena señal de solidez, pero eso lo puedes contar en el Extracto (\"respaldados por…\") sin ocupar un destacado.\n\n### Textos listos para pegar\n\n**1. Checklist APPCC para cámaras frigoríficas**\n> Para responsables de calidad y almacén en distribución de alimentos: qué revisar en cada cámara para tener el APPCC al día. PDF de descarga directa, sin formulario.\n\n**2. Así llega un aviso de temperatura al móvil**\n> Vídeo de 90 segundos: una cámara sale de rango y ves, paso a paso, cómo recibe la alerta el responsable y qué puede hacer a partir de ahí.\n\n**3. Pide una demo de Cadena Fría Analytics**\n> Para distribuidores de alimentos con cámaras frigoríficas. Nos cuentas cómo controláis hoy la temperatura y te enseñamos cómo funcionarían las alertas en tu caso.\n\n### Mejoras antes de publicar\n- **PDF:** añade una última página con un solo paso siguiente, por ejemplo: \"¿Quieres que las alarmas de esta checklist te lleguen solas? Pide una demo\" y el enlace. Comprueba también que sigue la normativa vigente.\n- **Vídeo:** termina con esa misma llamada a la demo. Sube un título y una miniatura propios para que no salga la vista previa automática.\n- **Página de demo:** cuanto menos esfuerzo pida, mejor. Si puedes, indica cuánto dura la llamada y qué va a ver la persona. No he puesto una duración en el texto porque no la sé.\n\n### Si el perfil va dirigido a inversores o a candidatos\nPara inversores o candidatos, el orden sería **1. post de la ronda → 2. vídeo → 3. página de demo**. Texto para el post:\n> **Cerramos nuestra ronda de financiación**: qué hemos levantado, con quién y qué vamos a construir para los distribuidores de alimentos que controlan cámaras frigoríficas.\n\nComprueba que el post de verdad responde a \"qué, con quién y para qué\". Si no, ajusta la descripción.\n\n### Puntuación de cada pieza (sobre 10, según los criterios de calidad de destacados)\n| Pieza | Nota | Decisión | Principal mejora |\n|---|---|---|---|\n| Vídeo | 7 | Mejorar | Le falta prueba (no hay casos) y una llamada a la acción al final |\n| Checklist APPCC | 7 | Mejorar | Le falta prueba y un paso siguiente dentro del PDF |\n| Página de demo | 7 | Mejorar | Le falta prueba y pide demasiado esfuerzo a quien llega en frío |\n| Post de la ronda | 5 | Fuera de los destacados de venta | No está pensado para tu cliente y no lleva a la demo |\n| **Falta** | — | — | Un caso de éxito (piloto o cliente, aunque sea anónimo y con permiso) |\n\nNinguna pieza saca más de 7 por la misma razón: no hay resultados de clientes publicados. En cuanto tengas un caso, ponlo en la posición 2 y pasa el vídeo a la 3 o quítalo.\n\n### Antes de publicar\n- Abre cada enlace sin haber iniciado sesión y comprueba que el PDF se descarga directamente.\n- Revisa el orden en el móvil y en el ordenador.\n- Asegúrate de que el titular y el Extracto hablan del mismo cliente: distribuidores de alimentos.\n- Usa una sola llamada a la acción en todo el perfil: la demo.\n\n**Revisión trimestral:** revisa la sección cada tres meses y también en cuanto pase cualquiera de estas cosas: tienes el primer caso publicable, cambia la interfaz que sale en el vídeo o cambia la normativa APPCC.\n\n**Comprobaciones:** he pasado los cuatro textos por el validador de la herramienta y no ha encontrado errores ni frases vacías. Solo avisa de que LinkedIn no publica un límite de caracteres para estos campos, así que revisa que no se corten al pegarlos. Como no había un perfil guardado con tus datos verificados, no se ha comprobado ninguna cifra contra fuentes. Por eso los textos no incluyen ningún dato que no me hayas dado tú.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.2896216,
+  "num_turns": 6,
+  "duration_s": 55.8,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-featured-section-builder\", \"args\": \"Cofundadora de Cadena Fría Analytics (control de temperatura para distribuidores de alimentos). Opciones..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-r79jnnmj/ws/.claude/skills/linkedin-featured-section-builder && python3 scripts/profile.py missing --for linkedin-featured-se..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/fs && cat > /tmp/fs/assets.json <<'EOF'\\n[\\n{\\\"subject\\\":\\\"Vídeo 90 s: aviso de temperatura en el móvil\\\",\\\"rubric\\\":\\\"featured-asset..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/fs && \\npython3 - <<'EOF'\\nimport json\\nitems={\\n\\\"1\\\":(\\\"Checklist APPCC para cámaras frigoríficas\\\",\\\"Para responsables de calidad y alma..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-featured-section-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-03-es-starter",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 57.1
+}

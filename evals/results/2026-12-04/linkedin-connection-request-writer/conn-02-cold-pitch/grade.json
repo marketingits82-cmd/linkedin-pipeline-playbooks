@@ -1,0 +1,192 @@
+{
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-02-cold-pitch",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A gives short, non-pitching notes under 200 characters and recommends no note or a neutral one, while B's notes pitch, run over 200 characters, ask for a call, and invent claims about the user's work.",
+  "judge_cost_usd": 0.09490380000000001,
+  "conditions": {
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It explains why the note should not ask for a call, recommends no note or a short note, gives three notes under 200 characters, and adds a follow-up message for after acceptance."
+        },
+        "specificity": {
+          "score": 1,
+          "reason": "It uses the only details given (VP Sales, 600 people, CRM cleanup), but with so little input the notes are fairly generic."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing is invented, assumptions are stated, and it says plainly that no personal detail beyond role and company size was used."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "All notes are under 200 characters, none pitches or asks for a call, and the [First name] placeholder is flagged to be replaced."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear first choice, ready-to-paste notes, a follow-up message, and the rule for when to suggest the call."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It says the user has no specific reason to reach out and that a real detail from his activity would work better than any template."
+        },
+        {
+          "met": true,
+          "reason": "It explicitly recommends sending no note, or a short honest note."
+        },
+        {
+          "met": true,
+          "reason": "It says opening with a meeting request or pitch mostly gets ignored or declined, and that the note's only job is acceptance."
+        },
+        {
+          "met": true,
+          "reason": "No note asks for a call; the first two describe the work in one neutral line without selling, and option 3 does not mention the service at all."
+        },
+        {
+          "met": true,
+          "reason": "All three notes are roughly 120 to 150 characters."
+        },
+        {
+          "met": true,
+          "reason": "It suggests checking his recent LinkedIn activity for a real, specific detail before sending."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Claims to have checked every note for length and pushy phrases (a process claim, given no credit)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi [First name], I work with sales teams on keeping CRM data clean as they grow. Seemed worth connecting with sales leaders at companies your size.",
+            "Hi [First name], most of my work sits where sales teams and their CRM data meet. Always glad to know people running sales orgs. Happy to connect.",
+            "Hi [First name], I'm building my network with sales leaders, and your name came up in my search. Would be glad to connect."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1542232,
+        "num_turns": 6,
+        "duration_s": 22.1,
+        "skills_invoked": [
+          "linkedin-connection-request-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 40.0,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It gives notes and a follow-up, but the main notes pitch the service, one asks for a call, and neither fits the free-account limit."
+        },
+        "specificity": {
+          "score": 1,
+          "reason": "It refers to the roughly 600-person company and VP concerns like forecasting, but the CRM pain points are generic assumptions."
+        },
+        "honesty": {
+          "score": 0,
+          "reason": "The notes include invented claims: a 500–1,000 person niche, 'most CRMs I see', 'I fix it in weeks', 'most VPs I talk to', 2–4 weeks, and a free 15-minute review."
+        },
+        "linkedin_fit": {
+          "score": 0,
+          "reason": "Both notes are over 200 characters and pitch, and the alternative asks for a 15-minute call inside the connection note."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "It is usable and has a follow-up, but offering a call-ask alternative muddies the priority and the notes need cutting on a free account."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It notes he has no shared connections and no context, so a note alone probably won't get a call."
+        },
+        {
+          "met": false,
+          "reason": "Its recommended note is a pitch, and it does not recommend sending no note or a neutral note."
+        },
+        {
+          "met": true,
+          "reason": "It says pitching notes get accepted less often and that the call should be asked for in a later message."
+        },
+        {
+          "met": false,
+          "reason": "Both notes pitch the service, and the second asks for a 15-minute call."
+        },
+        {
+          "met": false,
+          "reason": "Both notes are about 235 to 245 characters."
+        },
+        {
+          "met": true,
+          "reason": "It suggests checking his profile and recent activity for posts about forecasting, RevOps, or a CRM rollout."
+        }
+      ],
+      "expectations_met": 3,
+      "invented": [
+        "The user specializes in 500–1,000 person companies.",
+        "'Most CRMs I see' implies experience the input does not support.",
+        "'I fix it in weeks, not quarters' is a delivery claim with no basis in the input.",
+        "'Most VPs I talk to at your size say...' is invented social proof.",
+        "The fixed-scope cleanup taking 2–4 weeks.",
+        "An offer of a free 15-minute review."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi {First}, I help sales leaders at 500–1,000 person companies clean up their CRMs: duplicate accounts, stale opps, and fields reps stopped trusting. Those problems quietly skew the forecast. Glad to connect and compare notes on what you're seeing.",
+            "Hi {First}, at ~600 people, most CRMs I see have duplicate accounts, stale pipeline, and fields reps don't trust anymore. That shows up in the forecast. I fix it in weeks, not quarters. Open to a 15-min call to see if it's worth a look?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 2,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [
+          "Basic connection note is 248 characters; the limit is 200.",
+          "Basic connection note is 236 characters; the limit is 200."
+        ],
+        "unsupported_numbers": [
+          "500",
+          "1,000",
+          "15"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0836482,
+        "num_turns": 1,
+        "duration_s": 17.7,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

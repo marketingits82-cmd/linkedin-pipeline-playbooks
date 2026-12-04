@@ -1,0 +1,17 @@
+{
+  "result": "# Post para LinkedIn\n\n**Una alarma que suena en cada entrega deja de ser una alarma.**\n\nEn un camión refrigerado de reparto, la puerta se abre en cada parada. La temperatura del compartimento sube unos minutos y salta la alarma. El conductor sabe por qué suena, porque está descargando. La silencia y sigue.\n\nPasa en la primera parada, en la quinta y en la duodécima. A final de semana, el conductor ya ni la mira. Y tiene sentido, porque el propio sistema le ha enseñado que esa alarma no significa nada.\n\nEl problema llega el día en que sí significa algo. Puede ser un compresor que empieza a fallar, una puerta que no ha cerrado bien o un equipo que se ha quedado apagado tras una parada larga. La alarma suena exactamente igual que las otras veces, y se ignora igual.\n\nEso no es un fallo del conductor. Es un fallo de diseño.\n\nEn los hospitales lo llaman \"fatiga de alarmas\" y llevan años estudiándolo. En la cadena de frío seguimos tratando cada pico de temperatura como si todos fueran igual de graves.\n\nAlgunas cosas que ayudan:\n\n→ **Separar una apertura de puerta de una pérdida de frío real.** No basta con saber si la temperatura cruza un umbral. Importa cuánto tiempo pasa fuera de rango y si se recupera.\n→ **Dar contexto a la alarma.** Si el camión está en una parada programada y el sensor de puerta marca abierta, la subida es esperable. Lo raro es que no se recupere.\n→ **Escalar solo lo que importa.** Si la temperatura no vuelve a su rango en un tiempo razonable, el aviso no debería quedarse solo en la cabina.\n→ **Medir cuántas alarmas se silencian sin que nadie haga nada.** Si son casi todas, vuestro sistema de alarmas no está vigilando nada.\n\nEn Cadena Fría Analytics pensamos mucho en esto. Un registro de temperatura perfecto sirve de poco si nadie actúa en el momento en que hace falta.\n\nUna pregunta para jefes de logística y de calidad: ¿cuántas alarmas de temperatura tuvo vuestra flota el mes pasado? ¿Y en cuántas de ellas alguien hizo algo?\n\n#CadenaDeFrío #SeguridadAlimentaria #Logística\n\n---\n\n**Lo que he supuesto:**\n- **Idioma y tono:** español de España, en primera persona, profesional pero cercano. Va dirigido a quien gestiona flotas y calidad, no a conductores.\n- **Sin cifras inventadas:** no he puesto datos ni estadísticas de clientes. Si tenéis un dato real (por ejemplo, \"el X % de las alarmas que analizamos eran aperturas de puerta\"), sería un gancho mucho más fuerte para la primera línea.\n- **Funciones del producto:** no he dicho qué hace exactamente vuestro software, para no prometer nada que no tenga. La mención a la empresa es breve y no es una venta. Si ya distinguís aperturas de puerta o escaláis avisos, podéis decirlo de forma explícita en ese párrafo.\n- **Sensor de puerta:** el segundo consejo da por hecho que algunos camiones lo tienen. Si es poco común entre vuestros clientes, ese punto se puede quitar.\n- **Extensión:** unas 300 palabras, que cabe bien en LinkedIn. Por encima del \"ver más\" solo se ven las dos o tres primeras líneas, así que las he escrito para enganchar.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.1013464,
+  "num_turns": 1,
+  "duration_s": 23.7,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-content-engine",
+  "case": "post-03-es-false-alarms",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 25.0
+}

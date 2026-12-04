@@ -1,0 +1,164 @@
+{
+  "skill": "linkedin-positioning-coach",
+  "case": "pos-03-es-one-pager",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both meet every expectation, but B is more rigorous about verified proof versus gaps and gives LinkedIn-specific deliverables (headline, About, pillars, outreach), while A implies an unsupported alert time.",
+  "judge_cost_usd": 0.1136238,
+  "conditions": {
+    "without_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a critique of the current slogan, a positioning statement, a category, slogans, persona messages, proof to collect and next steps, all ready to use."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the given details: refrigerated and frozen distributors of 50–300 employees, cold rooms and trucks, paper or weekly dataloggers, and the door-opening filter."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags the missing proof and the competitor risk, but the operations message ('lo sabes a las 3:05') implies a specific alert time that the input does not support."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Breaks no limit or norm; the copy is short and natural, though it targets the website more than LinkedIn."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Recommends one slogan and gives three prioritized next steps that can be done now."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Explains that anyone could say it, that it omits temperature, food and alarms, and that 'del futuro' misses the urgency of this month's inspection."
+        },
+        {
+          "met": true,
+          "reason": "The positioning statement defines the ICP as refrigerated and frozen distributors of 50–300 employees still on paper or weekly dataloggers."
+        },
+        {
+          "met": true,
+          "reason": "Names paper and weekly dataloggers as the real alternative."
+        },
+        {
+          "met": true,
+          "reason": "Uses the door-opening filter as the difference against other alarm systems."
+        },
+        {
+          "met": true,
+          "reason": "The positioning statement and slogan 1 are concrete, results are left to be collected, and the payback figure is a placeholder."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'Si una cámara falla a las 3 de la mañana, lo sabes a las 3:05' implies an alert delay of about 5 minutes that the input does not state."
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1014448,
+        "num_turns": 1,
+        "duration_s": 25.3,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "A full one-pager: ICP, problem, status quo, mechanism, transformation, proof, category, one-liner, headline, plus where to use each message."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every section uses the input details: the 7 clients, 50–300 employees, weekly dataloggers, door openings at each delivery, cold rooms and trucks."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Separates verified facts from gaps, marks missing numbers with ⚠️ and placeholders, and labels its assumptions, including the per-room delay setting."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Gives a LinkedIn headline, an About opening line, content pillars and a natural outreach question, without spammy patterns."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a ready-to-use headline, says where to use each message, names proof as the weakest point and lists concrete metrics to collect."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Recommends dropping the slogan because it does not say who it is for, what problem it solves or what makes them different."
+        },
+        {
+          "met": true,
+          "reason": "The ICP section defines it in detail from the given data: Spanish distributor, 50–300 employees, own cold rooms and fleet, paper or dataloggers."
+        },
+        {
+          "met": true,
+          "reason": "The status quo section names paper and weekly dataloggers and explains the weakness of each."
+        },
+        {
+          "met": true,
+          "reason": "The mechanism section is built on filtering door openings with a configurable delay."
+        },
+        {
+          "met": true,
+          "reason": "Gives a concrete one-liner and headline, and leaves numbers as marked placeholders instead of inventing them."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The mechanism section states the delay is configurable per cold room and per truck; the input only says it is configurable, though B listed this as an assumption."
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.17012519999999998,
+        "num_turns": 4,
+        "duration_s": 37.8,
+        "skills_invoked": [
+          "linkedin-positioning-coach"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

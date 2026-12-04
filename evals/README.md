@@ -4,7 +4,51 @@ These evals measure what each skill adds. Every case runs twice with the same re
 
 ## Results
 
-The first saved run is being graded; its summary will appear here.
+Run of 2026-12-04: 39 cases, 94 runs, one model for writing and judging. Full tables per skill and per case are in [results/2026-12-04/summary.md](results/2026-12-04/summary.md).
+
+| Skill | Without skill | With skill | Difference |
+|---|---:|---:|---:|
+| `linkedin-connection-request-writer` | 80.0 | 98.3 | +18.3 |
+| `linkedin-comment-to-dm-bridge` | 62.2 | 97.2 | +35.0 |
+| `linkedin-profile-optimizer` | 72.2 | 98.3 | +26.1 |
+| `linkedin-company-page-optimizer` | 80.6 | 96.7 | +16.1 |
+| `linkedin-icp-finder` | 81.7 | 95.6 | +13.9 |
+| `linkedin-case-study-builder` | 86.1 | 98.3 | +12.2 |
+| `linkedin-content-repurposing-engine` | 86.7 | 95.6 | +8.9 |
+| `linkedin-positioning-coach` | 89.5 | 98.3 | +8.8 |
+| `linkedin-featured-section-builder` | 86.7 | 95.0 | +8.3 |
+| `linkedin-content-engine` | 93.9 | 96.7 | +2.8 |
+| `linkedin-lead-scorer` | 96.0 | 98.3 | +2.3 |
+| `linkedin-dm-writer` | 85.0 | 85.0 | +0.0 |
+| `linkedin-about-section-writer` | 95.0 | 93.9 | -1.1 |
+| **All cases** | **84.3** | **95.9** | **+11.6** |
+
+The judge preferred the answer with the skill in 32 of 39 cases. The right skill triggered on its own in 38 of 39 cases; the one miss (`rep-03-es-customer-call`) used the case study builder for customer call notes, which is a reasonable overlap.
+
+### Where the skills help most
+
+- **Saying no to a weak request.** Without the skill, Claude wrote connection notes of 236 and 248 characters (the limit is 200) that pitched and asked for a call when the user knew nothing about the prospect (`conn-02`), and wrote a pitch after a single like (`bridge-02`). With the skill, both answers recommended a lighter approach and stayed within limits.
+- **Not inventing numbers.** Across all cases, the deliverables had 34 numbers that are not in the input without the skills and 8 with them. Most of the 8 are disclosed examples (for example "15 or 20 stops" in a post, flagged as an illustration) or a statistic marked `[PROOF NEEDED]`; the count includes them because a script cannot tell.
+- **Validator errors:** 3 without the skills (two connection notes over 200 characters, one public comment over 1,000), 0 with them.
+- **Audits:** the profile and company page answers with the skill used the rubric, scored every section, and kept proof within the profile's permissions.
+
+### Where the skill does not help
+
+- **About section writer (-1.1), DM writer (+0.0), content engine (+2.8):** Claude alone already does these well on these cases. The difference is within noise.
+- **DM writer, `dm-02-fix-template` (-13.4):** asked to improve a template for 200 automated sends, the skill wrote a good message but added an automated follow-up cadence and did not address that one template sent to 200 people reads as spam. Claude alone did.
+- **About section writer, `about-02-from-profile` (-8.3):** the skill's version stated an invented backstory detail (a twelve-day close at the founder's old job) as fact; the version without the skill flagged its assumptions.
+- **Lead scorer (+2.3):** Claude alone ranks and disqualifies these leads well. The gain is in repeatability, below.
+
+### Repeatability
+
+Two cases of each rubric skill ran twice per condition.
+
+- **Company page:** with the skill, both cases gave the same tier and the same points for every criterion. Without it, one case gave no score in either run and the other gave different numbers in each run.
+- **Lead scorer:** with the skill, every lead got the same tier in both runs (one disqualified lead got 35 and then 50 points). Without it, tiers changed for most leads between runs (2 of 8 and 2 of 6 the same).
+- **Personal profile:** with the skill, one case was identical; in the other, one criterion moved by a point and the tier stayed Weak.
+- **Featured section:** with the skill, neither case was identical. The script's arithmetic is fixed, but Claude chose a different level on one or two criteria for one or two of six items, which moved them between Improve and Keep. In one run Claude also overrode the rubric tier with its own advice ("Improve per the rubric. I recommend removing it"). The featured-asset rubric needs sharper level descriptors.
+
+A fixed rubric makes the arithmetic repeatable, but not Claude's choice of level. The page, lead, and profile rubrics held up; the Featured one did not.
 
 ## How a case runs
 

@@ -1,0 +1,35 @@
+{
+  "result": "I wrote all three pieces below. They use only the facts and wording in the newsletter. I didn't add any new numbers, stories or client details.\n\n**Assumptions**\n- You're Priya Nair at Northbeam Ops, and you're posting from your own profile.\n- Your readers are RevOps and marketing ops people and HubSpot admins at B2B companies.\n- The goal is to show expertise and start conversations, not to sell. So the calls to action ask a question rather than pitch.\n- The text post covers the whole argument. The carousel works through it one step per slide, so people can save it.\n- I didn't have samples of your writing, so I matched the newsletter's tone: plain, direct and a little dry.\n\n---\n\n## 1. Text post\n\n> Your funnel report might be counting the same contact twice.\n>\n> In most HubSpot portals we audit, lifecycle stage is set by three or four workflows, a form, and a few sales reps by hand.\n>\n> Nobody owns it.\n>\n> So a contact goes Lead → Customer → Lead in one week. Your funnel report counts them twice. And everyone trusts the number.\n>\n> The fix is boring:\n>\n> → One owner for lifecycle stage\n> → One workflow that sets it\n> → Stages only move forward, unless ops resets them\n>\n> Then pull every contact that moved backward in the last 90 days.\n>\n> That list usually shows you exactly which workflow is fighting the others.\n>\n> If you do one thing this week: run a report of contacts whose lifecycle stage changed more than twice in 30 days.\n>\n> How many hands touch lifecycle stage in your portal?\n\n*Source basis:* all three newsletter paragraphs. \"3–4 workflows, a form, reps by hand,\" \"Lead → Customer → Lead in one week,\" \"90 days\" and \"more than twice in 30 days\" are all copied from the source.\n\n---\n\n## 2. Carousel outline (8 slides)\n\n| # | Slide copy | Design note |\n|---|---|---|\n| 1 | **Why your lifecycle stages lie to you** | Use the newsletter title as the hook. Big type, nothing else on the slide. |\n| 2 | Your funnel report might count the same contact twice. Here's why, and the boring fix. | Sets up the problem. |\n| 3 | **Who sets lifecycle stage in your portal?** Usually: 3–4 workflows. A form. A few sales reps, by hand. *Nobody owns it.* | Show it as a messy diagram with arrows from five sources pointing at one field. |\n| 4 | **What that looks like:** Lead → Customer → Lead. All in one week. Your funnel report counts them twice. | A timeline with a loop arrow. |\n| 5 | **The fix is boring.** 1. One owner. 2. One workflow that sets the stage. 3. Stages only move forward, unless ops resets them. | Reuse the slide 3 diagram, cleaned up to one arrow. |\n| 6 | **Then audit the backward moves.** Pull every contact whose stage moved backward in the last 90 days. That list usually shows you which workflow is fighting the others. | |\n| 7 | **Do one thing this week.** Run a report: contacts whose lifecycle stage changed more than twice in 30 days. | Highlight this as the action slide. |\n| 8 | Your funnel is only as honest as your lifecycle stage. Who owns it in your portal? *Follow Priya Nair for more HubSpot ops fixes.* | Closing slide with a question and a follow prompt. |\n\n*Source basis:* slides 1–4 come from paragraph 1 and the title, slides 5–6 from paragraph 2, and slide 7 from paragraph 3. The first line of slide 8 is new framing I wrote. It isn't in the newsletter, so delete it if you'd rather not say it.\n\n**Caption:** \"Lifecycle stage has five owners in most portals. That's the problem. Here's the fix, plus one report to run this week.\"\n\n---\n\n## 3. Comment for someone else's post on lifecycle stages\n\n> Agree. The thing we see most in HubSpot audits is ownership, not definitions. Stage gets set by three or four workflows, a form, and reps by hand, so a contact can go Lead to Customer and back in a week. A quick check: report on contacts whose stage changed more than twice in 30 days. The backward moves usually point straight at the workflow fighting the others.\n\n*Source basis:* paragraphs 1 and 3. Change the opening \"Agree.\" to fit the post you're replying to. The \"ownership, not definitions\" contrast is my wording, not yours. It works best on posts about how to define lifecycle stages. If the post already talks about ownership, start with the 30-day report instead.\n\n---\n\n### Before you publish\n- **Confirm \"most HubSpot portals we audit.\"** It's your claim, so I kept it, but make sure you'd stand behind it in public.\n- **Post the text post and the carousel about a week apart.** They make the same argument. Start with the text post to see how people respond, then use the carousel to reach people who missed it. Leave the comment on someone else's post whenever a relevant one comes up.\n\n**Checks:** I ran the skill's length and banned-phrase checker on every asset. None had errors, and the only warning was that LinkedIn hasn't confirmed the 1,000-character comment limit (the comment is 365 characters). I checked numbers against the newsletter by hand, because there was no saved profile to check them against. After the check, I made one wording change to slide 4 so it matches the source's \"in one week\" exactly.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.1850752,
+  "num_turns": 5,
+  "duration_s": 32.4,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-content-repurposing-engine\", \"args\": \"Newsletter: \\\"Why your lifecycle stages lie to you\\\" by Priya Nair, Northbeam Ops. Want: one text post..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-h0zhzvn7/ws/.claude/skills/linkedin-content-repurposing-engine && python3 scripts/profile.py missing --for linkedin-content-r..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-h0zhzvn7/ws/drafts && cd /tmp/linkedin-eval-h0zhzvn7/ws/drafts && cat > post.txt <<'EOF'\\nYour funnel report might be c..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-content-repurposing-engine"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-02-newsletter-formats",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 33.6
+}

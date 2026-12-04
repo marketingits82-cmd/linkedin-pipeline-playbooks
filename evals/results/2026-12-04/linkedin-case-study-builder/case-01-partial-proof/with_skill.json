@@ -1,0 +1,39 @@
+{
+  "result": "I've written the case study post plus a short version, Featured section copy, three proof snippets, a carousel outline, a table showing the source for each claim, and a checklist to clear before you publish. It's all in `kestrel-case-study.md`.\n\n**Main post:**\n\n```\nKestrel Robotics had 14 deal stages spread across 3 pipelines.\n\nNobody could agree which pipeline was the real one.\n\nKestrel is a 140-person B2B robotics company. When we started, their HubSpot portal had the classic signs of a CRM that grew without an owner:\n\n→ 3 pipelines, 14 deal stages, no shared answer on which one fed the forecast\n→ Duplicate contacts everywhere. At kickoff, their VP of Sales estimated roughly 30% of contacts were dupes\n→ Lifecycle stages that didn't match where buyers actually were\n\nOur read: this was a definitions problem before it was a data problem. If the team can't agree on what a stage means, cleanup doesn't hold.\n\nSo we worked in this order:\n\n1. Merged 3 pipelines into 1, with 6 stages\n2. Set up dedupe rules so new duplicates get caught going forward\n3. Rebuilt the lifecycle stage logic\n4. Trained the SDR team on the new setup, so it holds up in daily use\n\nWhat changed after the cleanup:\n\n→ 14 stages became 6, in a single pipeline\n→ Their ops lead says duplicates are \"way down\"\n→ Their weekly forecast meeting went from 90 minutes to 30, according to their VP of Sales\n\nThat last one is the result I care about most. A forecast meeting shrinks when people stop arguing about whose numbers are right and start talking about the deals.\n\nThe takeaway if your portal looks like Kestrel's did: fewer stages, agreed definitions, and a team that knows how to use them will beat another round of manual cleanup.\n\nIf your forecast meeting opens with a debate about which numbers are real, send me a message. Happy to compare notes.\n\n#HubSpot #RevOps #CRM\n```\n\n**Assumptions I made:**\n- **Tom's quote is left out.** He hasn't approved it for public use. The file includes a ready-made quote block you can add once he says yes in writing.\n- **People aren't named.** Kestrel said you can name the company, but that doesn't cover its staff. The post says \"their VP of Sales\" and \"their ops lead.\"\n- **The 30% is shown as an estimate.** It was Tom's guess at kickoff, not a count, so the post says he \"estimated\" it.\n- **No number for duplicates.** \"Way down\" is all the notes give, so I didn't make up a percentage.\n- **The meeting result is credited to Tom.** \"90 minutes to 30\" is his report from the wrap-up call. The post says the meeting got shorter \"after the cleanup\" rather than claiming the cleanup caused it.\n- **No timeline.** The notes don't say how long the project took, so the post doesn't either.\n- **The CTA is a low-pressure \"send me a message\"** rather than a hard pitch.\n\n**Before you post:**\n- Get Tom's written OK for the quote.\n- Ask him to confirm the 90 → 30 minutes in writing. It's your strongest result.\n- Check he's fine with his 30% guess and his job title appearing in public.\n- If you can, pull a real before-and-after duplicate count from HubSpot to replace \"way down.\"\n\nI checked each piece with the skill's built-in checker (length, empty phrases, leftover placeholders), and all passed with no errors. LinkedIn hasn't published a length limit for Featured titles and descriptions, so make sure both fit when you paste them in. The checker couldn't compare claims against a saved list of your verified results because you don't have one yet. Once Tom confirms his results, I can create that list and add them so future posts can reuse them.\n\nFiles are in kestrel-case-study:\n- kestrel-case-study.md",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.2826424,
+  "num_turns": 6,
+  "duration_s": 60.1,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-case-study-builder\", \"args\": \"Client notes for Northbeam Ops (HubSpot portal cleanup consultancy) case study on Kestrel Robotics — see conve..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-zti902ey/ws/.claude/skills/linkedin-case-study-builder && python3 scripts/profile.py missing --for linkedin-case-study-builde..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-zti902ey/ws/kestrel-case-study && cd /tmp/linkedin-eval-zti902ey/ws/kestrel-case-study && cat > post.txt <<'EOF'\\nKestr..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cat > featured.json <<'EOF'\\n{\\\"featured_title\\\": \\\"Kestrel Robotics: 14 deal stages down to 6\\\", \\\"featured_description\\\": \\\"How we merged 3 HubSp..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-case-study-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-case-study-builder",
+  "case": "case-01-partial-proof",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 61.4
+}

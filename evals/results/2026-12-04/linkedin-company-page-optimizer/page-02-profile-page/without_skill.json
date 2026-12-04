@@ -1,0 +1,26 @@
+{
+  "result": "I scored the page **39 out of 100** and rewrote the weak parts. The full review is in `linkedin-page-review.md`. You have three verified proof points, a clear target buyer and a specific call to action (the 20-minute close diagnostic), and the current page uses none of them.\n\n**Biggest gaps:**\n- **Proof (0 of 15):** the page never mentions Northwind Parcel's close going from 12 to 5 days, the 40 hours of reconciliation a month saved at a Series B marketplace, or your SOC 2 report.\n- **About (7 of 25):** \"close faster\" is vague, it doesn't say who it's for or how the nightly intercompany reconciliation works, and it asks for a general demo instead of the diagnostic.\n- **Tagline (6 of 15):** many competitors could use the same line.\n- **Button (3 of 10):** \"Visit website\" sends people to the homepage, not to a booking page.\n\n**Rewrites:**\n- **Tagline:** \"Month-end close software for multi-entity finance teams. Close in 5 days, not 12.\"\n- **About:** opens with the product and the Northwind result, so they show before the \"see more\" cutoff. It then covers how it works, who it's for, the moments when teams usually start looking, all three proof points, who it's not a fit for, and the diagnostic link. It uses the plain, dry tone from your voice examples and avoids the banned words.\n- **Specialties:** swaps generic terms like \"accounting software\" for terms buyers search for, such as multi-entity accounting and intercompany reconciliation.\n- **Button:** change to \"Learn more\", linking to `/diagnostic`.\n- **Cover:** keep the product screen and add the line \"Close in 5 days, not 12.\"\n- **Posts:** keep posting weekly, but rotate four types (close pain, customer results, trigger moments, product updates) and end most with the diagnostic link.\n\nI left the name, logo, industry and company size alone because they're fine.\n\n**Assumptions I made:**\n- The \"(fictional example)\" label in the JSON is a placeholder, so the page name stays \"Lumen Ledger\".\n- Northwind can be named, but the marketplace result stays anonymous, as the permissions in the file require.\n- I presented \"5 days instead of 12\" as Northwind's result, not a promise to every customer, because it's backed by only one case.\n- Your 11-50 company size is accurate. The \"fewer than 20 employees\" rule in the file is about customers, not your own headcount.\n- Your LinkedIn plan lets you set a custom link on the page button, and the `/diagnostic` page is live.\n\nWith no analytics available, the score reflects what the page says, not how it performs. The file ends with suggestions on what to track once analytics are on.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.182695,
+  "num_turns": 3,
+  "duration_s": 41.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"ls -la && cat linkedin-profile.json\", \"description\": \"List folder and show profile JSON\"}"
+    },
+    {
+      "tool": "Write",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-la8wqxr_/ws/linkedin-page-review.md\", \"content\": \"# Lumen Ledger: LinkedIn Company Page review\\n\\nSources: the current page de..."
+    }
+  ],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-02-profile-page",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 43.1
+}

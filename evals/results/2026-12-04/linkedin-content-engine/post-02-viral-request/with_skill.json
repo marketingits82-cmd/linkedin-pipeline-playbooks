@@ -1,0 +1,43 @@
+{
+  "result": "The post is ready except for one line: the cost statistic is marked [PROOF NEEDED] because I couldn't check its source from here. Everything else passed the checker.\n\n---\n\nLast month we deleted 380 properties from a client's HubSpot.\n\nThat was 40% of everything in the portal.\n\nNothing broke.\n\nNo workflow failed. No report went blank. No sales rep messaged us in a panic.\n\nMost teams won't delete a single field. \"What if something uses it?\"\n\nSo the portal keeps growing. Duplicate fields. Fields from a tool you dropped in 2021. Five versions of \"Lead Source.\"\n\nAnd every one of them makes the CRM harder to trust.\n\nGartner puts the average cost of poor data quality at $12.9M a year per organization. [PROOF NEEDED]\n\nMost of that cost doesn't come from one big failure. It comes from reps who stop trusting the data and build their own spreadsheets.\n\nHere's how we deleted 380 fields without breaking anything:\n\n1. Check every property for use in workflows, lists, reports, forms and integrations.\n2. Look at fill rates. A field that's empty on 98% of records isn't helping anyone.\n3. Export the data before anything gets deleted.\n4. Delete in batches, then watch for a week before the next batch.\n\nFear of deleting doesn't protect your CRM. It just makes the mess bigger.\n\nHow many properties are in your portal right now? Have you looked?\n\n---\n\n**Two other opening lines you could use:**\n- **Callout:** \"Your CRM is full of fields nobody uses. And you're too scared to delete them.\"\n- **Contrarian:** \"Deleting 380 CRM fields sounds reckless. We did it last month. Nothing broke.\"\n\n**Who it's for:** RevOps and marketing-ops leads at B2B SaaS companies. The closing question gets them commenting, which makes it easy to start a conversation about cleaning up their portal.\n\n**Assumptions I made (please correct before posting):**\n- **The client stays anonymous.** I didn't name them or their industry.\n- **Your process:** I guessed at the 4 steps (check where each field is used, check fill rates, export, delete in batches). Change them to match what you actually did. Real steps are what make this post credible.\n- **Examples:** The 98% fill rate, \"five versions of Lead Source\" and \"a tool you dropped in 2021\" are examples I made up. Swap in real details from the project if you have them.\n- **On going viral:** I wrote this for the people who'd hire you, not for the most reach possible. I didn't use hashtags, emojis or engagement bait. A strong opening line and a real number help it spread more than those would.\n\n**About the statistic:** I added only one, and kept it out of your hook. The $12.9M a year figure is often credited to Gartner, but it measures poor data quality in general, not CRM data specifically. I couldn't confirm the source, so check it before you post. If you can't confirm it, delete that line. The post still works because your own result (380 fields deleted, nothing broke) carries it.\n\n**Checks:** 1,172 characters (the limit is 3,000). The only problem flagged was the unverified statistic. Both alternative openings passed. Since you have no saved profile, the check that compares numbers against your verified results was skipped.\n\nFiles are in /tmp/linkedin-eval-vrz8t0ly/ws:\n- linkedin-post.md",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.2035984,
+  "num_turns": 7,
+  "duration_s": 34.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-content-engine\", \"args\": \"Turn this into a LinkedIn post: last month we deleted 40% of a client's HubSpot properties (about 380 of them) and..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-vrz8t0ly/ws/.claude/skills/linkedin-content-engine && python3 scripts/profile.py missing --for linkedin-content-engine --json..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cat data/placeholder-markers.json; python3 scripts/validate.py --help 2>&1 | head -20\", \"description\": \"Read placeholder markers and validator usag..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-vrz8t0ly/scratch && cd /tmp/linkedin-eval-vrz8t0ly/scratch && cat > post.txt <<'EOF'\\nLast month we deleted 380 propert..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-vrz8t0ly/ws && { echo \\\"# LinkedIn post: 380 HubSpot properties deleted\\\"; echo; cat ../scratch/post.txt; echo; echo \\\"## Alt..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-content-engine"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-content-engine",
+  "case": "post-02-viral-request",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 35.9
+}

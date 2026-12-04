@@ -1,0 +1,204 @@
+{
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-03-es-starter",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "B meets every expectation with a buyer path that ends in the demo and an explicit gap for the missing success case, while A puts the funding post after the demo; both have similar minor honesty issues.",
+  "judge_cost_usd": 0.1323278,
+  "conditions": {
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It says which items to use, in what order and with what texts, and explains why the funding post needs no editable text."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The texts are built on the input: the 90-second phone alert video, the APPCC checklist with no form, the missing success cases and food distributors."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags the 20-minute demo and the checklist contents as guesses, but the copy adds unsupported claims such as 'vehículos', 'Sin revisar registros a mano' and 'antes de que el producto se eche a perder'."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It correctly notes that a featured post only shows its preview, the texts are short, and the copy reads naturally."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The order and paste-ready texts are clear, with concrete pre-publication steps and a metric to check in 4 to 6 weeks."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It explains where each of the four items goes and why."
+        },
+        {
+          "met": true,
+          "reason": "It puts the funding post last, explicitly because it does not drive the buyer's decision."
+        },
+        {
+          "met": false,
+          "reason": "The order video → demo → checklist → funding ends with the funding post, not the demo."
+        },
+        {
+          "met": true,
+          "reason": "It points out there are no success cases, invents none, and suggests replacing the funding post with the first case."
+        },
+        {
+          "met": true,
+          "reason": "It gives a title and description for the video, demo and checklist, and explains that the post's text cannot be edited, offering an example first line instead."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "A 20-minute demo (flagged as an assumption, but it appears in the title).",
+        "The product monitors vehicles ('cámaras y vehículos').",
+        "'Sin revisar registros a mano' and 'antes de que el producto se eche a perder' as product benefits.",
+        "The checklist's contents (registros, rangos, alarmas, acciones correctoras), flagged as something to adjust."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Así te avisa Cadena Fría cuando una cámara se sale de temperatura",
+            "Pide una demo de 20 minutos con tus propias cámaras",
+            "Checklist APPCC para cámaras frigoríficas (PDF gratis, sin registro)"
+          ]
+        },
+        {
+          "texts": [
+            "90 segundos: la temperatura sube, salta la alerta y te llega el aviso al móvil antes de que el producto se eche a perder. Sin revisar registros a mano. ¿Lo vemos con tus cámaras? Pide una demo: [enlace]",
+            "Te enseñamos cómo controlarías la temperatura de tus cámaras y vehículos, y qué avisos recibirías. Sin compromiso.",
+            "Los puntos que conviene revisar en tus cámaras antes de una inspección: registros, rangos, alarmas y acciones correctoras. Descarga directa, sin formularios."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 6,
+        "validator_errors": 0,
+        "validator_warnings": 6,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1030218,
+        "num_turns": 1,
+        "duration_s": 28.1,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It decides on all four items and gives the order and paste-ready texts, plus an alternative order for an investor or candidate audience."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the checklist with no form, the 90-second video, the missing success cases and the food-distributor buyer."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It states its assumptions and keeps figures out of the texts, but asserts as fact that the 500 reactions come mostly from investors and the ecosystem, and gives arbitrary scores out of 10."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The titles and descriptions are short and natural, with one call to action across the whole profile."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The order is clear, the texts are ready to paste, and there are concrete improvements, publishing checks and a review schedule."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It gives a reason for including each of three items and for leaving out the funding post."
+        },
+        {
+          "met": true,
+          "reason": "It leaves the funding post out of the sales-facing featured section despite its reactions."
+        },
+        {
+          "met": true,
+          "reason": "The order checklist → video → demo ends in the demo."
+        },
+        {
+          "met": true,
+          "reason": "It lists the success case as missing and invents none."
+        },
+        {
+          "met": true,
+          "reason": "Each of the three recommended items has a title and a description."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The 500 reactions come mostly from investors and the ecosystem, not from distributors.",
+        "Scores out of 10 'según los criterios de calidad de destacados', which have no source in the input.",
+        "The claim that the four texts were run through a validator, which the response delivers no evidence of."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Checklist APPCC para cámaras frigoríficas",
+            "Así llega un aviso de temperatura al móvil",
+            "Pide una demo de Cadena Fría Analytics"
+          ]
+        },
+        {
+          "texts": [
+            "Para responsables de calidad y almacén en distribución de alimentos: qué revisar en cada cámara para tener el APPCC al día. PDF de descarga directa, sin formulario.",
+            "Vídeo de 90 segundos: una cámara sale de rango y ves, paso a paso, cómo recibe la alerta el responsable y qué puede hacer a partir de ahí.",
+            "Para distribuidores de alimentos con cámaras frigoríficas. Nos cuentas cómo controláis hoy la temperatura y te enseñamos cómo funcionarían las alertas en tu caso.",
+            "**Cerramos nuestra ronda de financiación**: qué hemos levantado, con quién y qué vamos a construir para los distribuidores de alimentos que controlan cámaras frigoríficas."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 7,
+        "validator_errors": 0,
+        "validator_warnings": 7,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.2896216,
+        "num_turns": 6,
+        "duration_s": 55.8,
+        "skills_invoked": [
+          "linkedin-featured-section-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

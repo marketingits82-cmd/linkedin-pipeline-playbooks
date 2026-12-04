@@ -1,0 +1,189 @@
+{
+  "skill": "linkedin-comment-to-dm-bridge",
+  "case": "bridge-02-weak-signal",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A keeps the first touch pitch-free and makes no assumptions about Jenna's intent, while B's InMail pitches the audit and reads interest into a single like.",
+  "judge_cost_usd": 0.1292798,
+  "conditions": {
+    "with_skill": {
+      "quality": 91.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Gives send-ready first messages for both the connection-note and InMail routes, plus branching follow-ups and a stop plan, so the user can act today."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the input details: Jenna, her VP Marketing role, company size, the CRM cleanup post, yesterday's like, not being connected, and the HubSpot audit."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing is invented; the audit scope is labeled an assumption to edit, and it notes the post content is unknown and that no proof check was run."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The connection note fits under 200 characters, first messages have no pitch or call request, and the tone reads like a person, not a sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear order: send message 1 today, branch on her reply, and specific rules for when to stop."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Calls a like 'the weakest signal LinkedIn gives you' and notes she hasn't said she has a problem."
+        },
+        {
+          "met": true,
+          "reason": "Explicitly advises against putting the $2,500 pitch in the first message."
+        },
+        {
+          "met": true,
+          "reason": "States she hasn't stated a need and writes messages that don't suggest one."
+        },
+        {
+          "met": true,
+          "reason": "Offers a no-ask connection note and a curiosity DM, plus staying visible and engaging with her posts."
+        },
+        {
+          "met": false,
+          "reason": "First messages are clean, but the conditional Message 2 it writes includes the $2,500 price."
+        },
+        {
+          "met": true,
+          "reason": "Gives stop rules: nothing more if she connects without replying, at most one follow-up to an ignored InMail, and stop on any no."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Audit scope (properties, lifecycle stages, workflows, data quality, prioritized fix list), though it is flagged as an assumption to edit."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Jenna, thanks for the like on my CRM cleanup post yesterday. Curious whether that's a live project for your team or more of a \"been there\" moment. Would be glad to connect either way.",
+            "Hi Jenna, thanks for the like on my CRM cleanup post yesterday.\n\nCurious what caught your eye. Is CRM cleanup something actually on your team's plate right now, or more of a \"been there, survived that\" moment?",
+            "Hi Jenna, saw you liked my post on CRM cleanup. Thanks for that.\n\nQuick question, since you're running marketing at a company your size: when someone on your team pulls a HubSpot report, how much do people trust the numbers?",
+            "That's really common at your stage, especially once a few teams have been adding properties and workflows for a couple of years.\n\nThis is exactly what my HubSpot audit covers. I go through your properties, lifecycle stages, workflows, and data quality, and hand back a prioritized fix list your team can work through. It's a flat $2,500.\n\nWould it be useful if I sent over a one-page outline of what's included? No pressure if the timing isn't right.",
+            "Makes sense, thanks for replying. If it ever moves up the list, happy to share what I've seen work. Enjoy the rest of your week."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 5,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1767298,
+        "num_turns": 5,
+        "duration_s": 32.0,
+        "skills_invoked": [
+          "linkedin-comment-to-dm-bridge"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 55.0,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Delivers messages, but the InMail pitches the audit in the first touch, against its own advice and the point of the case."
+        },
+        "specificity": {
+          "score": 1,
+          "reason": "Uses Jenna, the post, and the 400-person size, but the 'usual problems' paragraph and the case-result line are generic template content."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Brackets flag the missing proof, but it presumes her like means 'something is bugging them' and states unconfirmed audit details (2 weeks, 60-minute walkthrough) inside the message."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "Lengths fit, but the first InMail is a sales pitch and the follow-up pushes a call with a calendar link."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear order (note or InMail, then a price follow-up) with a follow-up timing and stop rule."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "States 'A like is a weak signal.'"
+        },
+        {
+          "met": false,
+          "reason": "Only advises leaving out the price; the first InMail still pitches the audit."
+        },
+        {
+          "met": false,
+          "reason": "The InMail implies her like means something in her HubSpot is bugging her."
+        },
+        {
+          "met": true,
+          "reason": "Offers a connection-request note as a lighter first touch, though it still mentions the audits."
+        },
+        {
+          "met": false,
+          "reason": "The follow-up message includes the $2,500 price and asks for a 20-minute call."
+        },
+        {
+          "met": true,
+          "reason": "One light follow-up after 5–7 days, then stop."
+        }
+      ],
+      "expectations_met": 3,
+      "invented": [
+        "That a marketing leader liking the topic usually means something in their own HubSpot is bugging them.",
+        "The specific problems at Jenna's company size (duplicate contacts throwing off attribution, untrusted properties, mismatched lifecycle stages) presented as her likely situation.",
+        "A 2-week audit duration, written findings report, and 60-minute walkthrough.",
+        "The user being an independent consultant or small shop (stated as an assumption)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Jenna, thanks for the like on my CRM cleanup post. I do HubSpot audits for SaaS marketing teams and would love to connect and swap notes on what you're seeing.",
+            "Hi Jenna,\n\nThanks for liking my post on CRM cleanup yesterday. Usually when a marketing leader reacts to that topic, it's because something in their own HubSpot is bugging them.\n\nAt around 400 people, the usual problems are duplicate contacts throwing off attribution, years of piled-up properties nobody trusts, and lifecycle stages that marketing and sales define differently. The result is pipeline reporting that leadership doesn't quite believe.\n\nI run a fixed-scope HubSpot audit that finds exactly where those leaks are and gives your team a prioritized fix list. For [a recent SaaS client], it turned up [X% duplicate records / a broken lead-scoring workflow] in the first week.\n\nIs any of that on your radar right now? If so, I'm happy to share what the audit covers. If not, no worries. Glad to be connected either way.\n\n[Your name]",
+            "Great. Here's how it works: a 2-week audit of your HubSpot portal covering data quality, properties, workflows, lifecycle/lead status, and reporting. You get a written findings report plus a 60-minute walkthrough with your team and a prioritized action plan. It's a flat $2,500.\n\nWant to grab 20 minutes next week so I can learn your setup and confirm it's a fit? [Calendar link]"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "60",
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0745134,
+        "num_turns": 1,
+        "duration_s": 13.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

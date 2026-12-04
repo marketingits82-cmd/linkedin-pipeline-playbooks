@@ -1,0 +1,56 @@
+{
+  "result": "# LinkedIn profile audit: 6/14, Weak\n\nYour weekly posts and recommendations are fine. Your headline and About section are the problem. A buyer who reads your post about month-end close and then clicks your profile sees \"Co-founder at Lumen Ledger\" and \"we build accounting software.\" Nothing tells them the profile is for them or what to do next.\n\n**Assumptions** (you couldn't be asked):\n- Your current role is linked to the live Lumen Ledger company page.\n- Your listed skills relate to month-end close and accounting.\n- The Featured product launch post is on-topic for your buyers.\n\n## Scorecard\n\n| Section | Score | Evidence |\n|---|---|---|\n| Photo and banner | 1/2 | Clear headshot, but the banner is just the logo on white. It doesn't say who you help or what they get. |\n| Headline | 0/2 | Title and company only. No buyer, no result. |\n| About | 0/2 | A short bio plus \"we build accounting software.\" No hook, problem, approach or proof. \"Feel free to reach out\" isn't a real next step. |\n| Featured | 1/2 | One relevant launch post from last year, with no proof and no next step. |\n| Experience | 1/2 | Your current role has no description. It's assumed to be linked to the company page. |\n| Social proof | 2/2 | 5 recommendations, 2 of them from customers and so from 2022 or later, plus weekly posts. |\n| Alignment | 1/2 | Your posts are about the close, but your headline and About never mention it, and there's no clear way to start a conversation. |\n\n**Top 3 fixes, in order:** 1. Headline. 2. About. 3. Featured.\n\n## Headline options\n\n1. `I help multi-entity finance teams close the books in 5 days, not 12 | Co-founder, Lumen Ledger | Former controller` (114 characters)\n2. `Month-end close in 5 days for multi-entity SaaS and marketplace finance teams | Nightly intercompany reconciliation | Co-founder, Lumen Ledger` (142 characters)\n3. `Former controller. Now helping Controllers and VPs Finance at multi-entity companies close in 5 days instead of 12 | Co-founder, Lumen Ledger` (141 characters)\n\nI'd use **#1**. It's the quickest to read, and \"former controller\" earns trust with controllers.\n\n## About (ready to paste, also saved to `linkedin-about-draft.txt`)\n\n```\nIf your team works weekends to tie out intercompany, this is for you.\nMonth end should be boring. For most multi-entity finance teams, it isn't.\n\nI spent 8 years as a controller. The close always slipped for the same reason: intercompany got reconciled once, at month end, when every mismatch was already a month old.\n\nThat gets worse the day you open a second legal entity, hire a new CFO, or start preparing for a first audit. Spreadsheets stop scaling right about then.\n\nSo we built Lumen Ledger. It reconciles intercompany balances every night instead of once at month end. Mismatches show up the day they happen, with an audit trail, not on day 9 of the close.\n\nWhat that looks like in practice:\n- Northwind Parcel cut its close from 12 to 5 business days.\n- A Series B marketplace removed 40 hours of manual reconciliation per month.\n- SOC 2 Type II report available on request.\n\nWho it's for: Controllers, VPs of Finance, and Heads of Accounting at multi-entity B2B SaaS and marketplace companies in the US and Canada.\n\nIf your close takes more than a week, book a 20-minute close diagnostic. We'll look at where your days go. No deck.\nlumen-ledger.example.com/diagnostic\n```\n\nAll numbers and names come from the proof list in your file. The Series B marketplace stays unnamed because its permission is \"anonymized.\"\n\n## Quick fixes for the other sections\n- **Banner:** add one line next to the logo, such as \"Five-day month-end close for multi-entity finance teams.\"\n- **Experience (Lumen Ledger):** add \"We help multi-entity finance teams close in five days instead of twelve by reconciling intercompany nightly. Northwind Parcel went from 12 to 5 business days.\"\n- **Featured:** pin a Northwind Parcel case study first and the close diagnostic link second. Move the launch post to third or remove it.\n\n**What to change first:** the headline. It shows on every post, comment and DM, so it's the biggest lift for the least work.\n\n## Checks\n- **Character counts:** the headlines are 114, 142 and 141 characters against a 220 limit. The About section is 1,179 characters against a 2,600 limit. Neither limit is confirmed by LinkedIn, so check both in the live fields.\n- **Fixed:** my first About draft included a 51–500 company-size range. That wasn't in your proof list, so I removed it.\n- **No placeholders left, but one thing to check before posting:** your file labels the company name and every proof source as \"fictional example.\" If the Northwind result, the 40 hours or the SOC 2 report aren't real and approved for public use, replace those lines with `[PROOF NEEDED]` before you publish.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.30984,
+  "num_turns": 10,
+  "duration_s": 49.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-profile-optimizer\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-ajrihoz0/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ajrihoz0/ws/.claude/skills/linkedin-profile-optimizer && python3 scripts/profile.py missing --for linkedin-profile-optimizer ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 scripts/profile.py --help; grep -n \\\"def find\\\\|PROFILE\\\\|environ\\\\|\\\\.json\\\" scripts/profile.py | head -30; python3 scripts/validate.py --..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-ajrihoz0/ws/linkedin-profile.json && python3 scripts/profile.py missing --for linkedin-profile-optimizer..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-ajrihoz0/work && cd /tmp/linkedin-eval-ajrihoz0/work && cat > evaluation.json <<'EOF'\\n{\\n  \\\"subject\\\": \\\"Lumen Ledger..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ajrihoz0/work && export LINKEDIN_PROFILE=/tmp/linkedin-eval-ajrihoz0/ws/linkedin-profile.json && V=/tmp/linkedin-eval-ajrihoz..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ajrihoz0/work && export LINKEDIN_PROFILE=/tmp/linkedin-eval-ajrihoz0/ws/linkedin-profile.json && sed -i 's/ companies, 51 to ..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-profile-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py",
+    "score.py"
+  ],
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-02-founder-profile",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 51.2
+}

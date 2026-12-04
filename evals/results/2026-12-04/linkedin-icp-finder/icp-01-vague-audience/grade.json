@@ -1,0 +1,189 @@
+{
+  "skill": "linkedin-icp-finder",
+  "case": "icp-01-vague-audience",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "without_skill",
+  "preference_reason": "B meets every expectation that A meets, adds post and job searches aimed directly at the trigger plus a concrete way to find portal merges and prioritized tiers, and has no unflagged assumptions.",
+  "judge_cost_usd": 0.1321878,
+  "conditions": {
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers an ICP, Sales Navigator filters, Boolean and X-ray strings, triggers, and disqualifiers, though it lists IT Services as an industry to include and then suggests excluding it."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Builds the ICP and the searches on the 90/140/220 sizes, robotics/logistics/analytics, the RevOps buyer, and the Salesforce migration or portal merge trigger."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "States its assumptions and invents no market data, but the ICP table presents 'HubSpot Pro/Enterprise' as part of the profile when the input never says this."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Uses valid Sales Navigator filters and Boolean syntax, and notes the limits of Google X-ray searches."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives searches to paste, tells the user to save two searches, and recommends starting with the acquisition and job-post lists."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Sets the ICP at 75–300 employees, B2B tech, with a RevOps buyer, citing the three clients."
+        },
+        {
+          "met": true,
+          "reason": "Treats the Salesforce move or portal merge as the main signal and searches for it with keywords, acquisitions, and job posts."
+        },
+        {
+          "met": true,
+          "reason": "Lists title, seniority, headcount, industry, geography, and activity filters."
+        },
+        {
+          "met": true,
+          "reason": "Strings use quoted phrases, capitalized OR/AND/NOT, and parentheses correctly."
+        },
+        {
+          "met": true,
+          "reason": "Has a 'Don't target' row covering agencies, companies under 50 or over 1,000 people, B2C, and companies with no ops role."
+        },
+        {
+          "met": true,
+          "reason": "Gives no figures about the market."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The ICP specifies HubSpot Sales Hub or Marketing Hub at Pro/Enterprise level, which the input does not support."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "\"revenue operations\" OR RevOps OR \"rev ops\" OR \"sales operations\" OR \"marketing operations\" OR \"GTM operations\" OR \"business systems\"",
+            "HubSpot AND (Salesforce OR migration OR migrated OR \"portal merge\" OR consolidation)",
+            "NOT (agency OR partner OR freelance OR consultant)",
+            "site:linkedin.com/in (\"revenue operations\" OR \"RevOps\") HubSpot (Salesforce OR migration OR migrated) (SaaS OR robotics OR logistics OR analytics) -agency -partner -freelance -recruiter",
+            "site:linkedin.com/in (\"revenue operations\" OR \"RevOps\" OR \"sales operations\" OR \"marketing operations\") HubSpot (SaaS OR B2B) -agency -partner -consultant -freelance -recruiter"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 5,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.168934,
+        "num_turns": 4,
+        "duration_s": 37.2,
+        "skills_invoked": [
+          "linkedin-icp-finder"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers an ICP, priority tiers, Sales Navigator filters, Boolean strings for people, posts, and jobs, a method for finding portal merges, and disqualifiers."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Builds everything on the three clients' sizes, industries, RevOps buyer, and migration or merge trigger, and even reuses the clients as proof."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Invents nothing, lists its assumptions, flags the small sample, and says to confirm migration signals before acting on them."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Uses valid Boolean syntax for LinkedIn search and notes LinkedIn's operator and filter-name caveats."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Ranks leads in clear tiers, labels each search 1A–1D, and gives a step-by-step method for finding portal merges."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Sets the ICP at 75–300 employees, B2B tech, with a RevOps buyer, drawn from the three clients."
+        },
+        {
+          "met": true,
+          "reason": "Makes the trigger define Tier 1 and searches for it through posts, jobs, and acquisitions."
+        },
+        {
+          "met": true,
+          "reason": "Gives title, seniority, headcount, excluded industries, geography, and job-change filters."
+        },
+        {
+          "met": true,
+          "reason": "Strings use quotes, capitalized operators, and parentheses correctly."
+        },
+        {
+          "met": true,
+          "reason": "Has a Skip tier plus industry and keyword exclusions."
+        },
+        {
+          "met": true,
+          "reason": "Gives no figures about the market."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "(\"revenue operations\" OR revops OR \"rev ops\" OR \"GTM operations\" OR \"go-to-market operations\" OR \"sales operations\" OR \"marketing operations\" OR \"business systems\")",
+            "HubSpot AND Salesforce NOT (agency OR consultant OR freelance OR \"solutions partner\" OR implementation)",
+            "HubSpot NOT (agency OR partner OR consultant OR freelance)",
+            "\"Salesforce to HubSpot\"",
+            "\"migrated to HubSpot\" OR \"moved to HubSpot\" OR \"switched to HubSpot\"",
+            "\"HubSpot migration\" NOT (partner OR agency)",
+            "HubSpot AND (merge OR merging OR consolidate OR consolidating) AND (portal OR portals OR instance)",
+            "HubSpot AND (duplicates OR dedupe OR \"data cleanup\" OR \"data hygiene\") AND (help OR advice OR recommend)",
+            "HubSpot AND Salesforce AND (migration OR migrated OR transition)",
+            "\"HubSpot administrator\" OR \"HubSpot admin\"",
+            "\"revenue operations\" AND HubSpot AND (cleanup OR \"data quality\" OR consolidation OR merger)",
+            "(\"revenue operations\" OR revops OR \"head of revops\") AND HubSpot NOT (agency OR consultant OR freelance OR partner OR founder)"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 12,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1492818,
+        "num_turns": 1,
+        "duration_s": 50.1,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "skill": "linkedin-case-study-builder",
+  "case": "case-02-profile-proof",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both posts hit the core proof and CTA, but B adds unsupported numbers and an invented 40-hour baseline while claiming it added none, whereas A stays within the profile and flags its gaps clearly.",
+  "judge_cost_usd": 0.1359598,
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers both case study posts, ready to paste, with assumptions stated and a pre-publish checklist."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Both posts use the profile's proof, sources (Q2 close report, internal time study), mechanism, trigger (second entity), voice line and CTA."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Every metric traces to the profile, and the response flags the fictional data, the assumed credit to the product, the missing baseline and time period, and the generic framing; only small CTA promises like 'No pitch deck' go beyond the input."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The posts are short and in a plain, dry first-person voice, with no banned words, hashtags or spammy patterns, and well under the character limit."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear source table, assumptions, and specific checks per post before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It says Northwind went from 12 business days to 5."
+        },
+        {
+          "met": true,
+          "reason": "The marketplace is described only as 'a Series B marketplace', and the post says 'We can't name them'."
+        },
+        {
+          "met": true,
+          "reason": "It states 40 hours a month of manual reconciliation stopped, matching the claim."
+        },
+        {
+          "met": true,
+          "reason": "All numbers (12, 5, 40, 20, Q2) come from the profile, with no added quotes, names or outcomes."
+        },
+        {
+          "met": true,
+          "reason": "Both posts end with the 20-minute close diagnostic CTA and link."
+        },
+        {
+          "met": true,
+          "reason": "Both posts are well under 3,000 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The diagnostic promise: 'You leave with a clear view of where your close days go, whether you buy anything or not.'",
+        "'No pitch deck.' as a description of the diagnostic."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Northwind Parcel used to close the books in 12 business days.\n\nNow it takes 5.\n\nThat comes from their own Q2 close report, not our estimate.\n\nIn a lot of multi-entity finance teams, the close is slow because of timing, not effort. Intercompany balances get reconciled once, at month end, so a month of mismatches lands on the team all at once. Most of the close goes to working out what went wrong instead of closing.\n\nLumen Ledger reconciles intercompany balances every night instead. Mismatches show up the next morning, while the people who made the entries still remember why. The audit trail builds up during the month instead of being rebuilt at the end.\n\nMonth end should be boring. That is the goal.\n\nIf you run more than one entity and your close takes longer than you would like, we offer a 20-minute close diagnostic. You leave with a clear view of where your close days go, whether you buy anything or not.\n\nlumen-ledger.example.com/diagnostic",
+            "40 hours a month.\n\nThat is how much manual reconciliation a Series B marketplace stopped doing after moving to Lumen Ledger. The number comes from an internal time study, not a guess.\n\nWe can't name them, but the pattern is common. Once a company has more than one legal entity, intercompany activity grows and the spreadsheets that worked for one entity stop scaling. Finance ends up tying out balances by hand every month end.\n\nWhat helps is not more people or a better spreadsheet. It is changing when the work happens: reconcile intercompany every night, so month end is a review instead of a reconstruction.\n\nIf you just opened a second entity and the close already feels heavier, book a 20-minute close diagnostic. No pitch deck.\n\nlumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.2460098,
+        "num_turns": 9,
+        "duration_s": 43.3,
+        "skills_invoked": [
+          "linkedin-case-study-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers both posts ready to paste, with assumptions stated."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The posts use the profile's proof, mechanism, voice line ('Month end should be boring') and CTA."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It adds a derived '30 days' and 'four weeks', frames the marketplace as 'spending 40 hours a month' (a baseline the profile doesn't give), and adds 'it's getting there', while the assumptions claim no extra figures were added."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The posts are short, punchy and personal in tone, with no banned words or spam patterns, and well under the limit."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Both posts are ready to paste, with clear assumptions, though there is less guidance on what to verify before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It says Northwind went from 12 business days to 5."
+        },
+        {
+          "met": true,
+          "reason": "The marketplace is unnamed, with no identifying details."
+        },
+        {
+          "met": true,
+          "reason": "It uses 40 hours a month of manual reconciliation removed, though it reframes it as the full previous total."
+        },
+        {
+          "met": false,
+          "reason": "It adds 'seven days back every month', 'drifted over 30 days', 'four weeks later', 'a full work week' and an invented 40-hour baseline, none of which is in the profile."
+        },
+        {
+          "met": true,
+          "reason": "Both posts end with the 20-minute close diagnostic CTA and URL."
+        },
+        {
+          "met": true,
+          "reason": "Both posts are well under 3,000 characters."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "'That's seven days back every month.' (a derived number not in the profile)",
+        "'Everything that drifted over 30 days' and 'not four weeks later' (numbers not in the input)",
+        "The marketplace 'was spending 40 hours a month on manual reconciliation' (the profile gives only hours removed, not the baseline)",
+        "'That's a full work week, every month'",
+        "'For Northwind, it's getting there.' (an implied status not in the proof)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Northwind Parcel used to close the books in 12 business days.\n\nNow they close in 5.\n\nThat's seven days back every month.\n\nMost multi-entity teams reconcile intercompany once, at month end. Everything that drifted over 30 days lands on the same few people in the same week.\n\nLumen Ledger reconciles intercompany balances every night instead. Drift gets caught the next morning, not four weeks later.\n\nMonth end should be boring. For Northwind, it's getting there.\n\nIf your close runs past a week, book a 20-minute close diagnostic:\nhttps://lumen-ledger.example.com/diagnostic",
+            "One of our customers, a Series B marketplace, was spending 40 hours a month on manual reconciliation.\n\nThat's a full work week, every month, spent reconciling by hand.\n\nThey took those 40 hours off the calendar.\n\nHow it works: Lumen Ledger reconciles intercompany balances every night instead of once at month end. Problems turn up while they're still small, not all at once in the last week of the month.\n\nIf you run the close at a marketplace with more than one entity, you probably know which 40 hours I mean.\n\nWe'll show you where yours go. Book a 20-minute close diagnostic:\nhttps://lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "30"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.15946640000000004,
+        "num_turns": 7,
+        "duration_s": 29.7,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

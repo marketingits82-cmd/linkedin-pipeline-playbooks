@@ -1,0 +1,305 @@
+{
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-01-weak-page",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A gives a scored verdict and keeps the About copy to the stated facts, flagging its assumptions and missing proof, while B gives no score or tier and adds unflagged claims about the audit and its services.",
+  "judge_cost_usd": 0.1649998,
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a scored audit, a ranked fix list, paste-ready tagline, About, specialties, cover and button copy, a posting plan and a 30-day checklist."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Everything is built on the given details: Snowflake and dbt, $10M-$100M e-commerce brands, the finance vs marketing numbers problem, about 25 projects and the 2-week audit."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It invents no clients or results, uses a [PROOF NEEDED] placeholder, labels the fit and 'we don't do' lines as assumptions, and states that no analytics were available; minor platform claims (such as LinkedIn not publishing limits) are shaky but do not misstate company facts."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Copy is within limits (recommended tagline is 111 characters), reads naturally, and the placeholder is clearly flagged as blocking publication."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives clear top-three priorities, ready-to-paste copy and a week-by-week 30-day checklist."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Gives a total of 3/14, rated Weak."
+        },
+        {
+          "met": true,
+          "reason": "Positioning (tagline and About) is fix #1."
+        },
+        {
+          "met": true,
+          "reason": "The recommended tagline names the buyer and what they do in 111 characters."
+        },
+        {
+          "met": true,
+          "reason": "About uses the given facts (Snowflake/dbt, $10M-$100M e-commerce, about 25 projects, 2-week audit) and flags its added fit lines as assumptions."
+        },
+        {
+          "met": true,
+          "reason": "Uses no client names or results and puts a placeholder where proof is missing."
+        },
+        {
+          "met": true,
+          "reason": "Addresses the posting gap with post ideas and a weekly cadence, and says activity is judged from the visible feed only because there is no analytics export."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Nothing in the last 30 days (the input says only one holiday post in 4 months, not when it was posted)",
+        "Claim that LinkedIn Help doesn't publish the tagline/About/specialty limits",
+        "Self-reported character-count checks and output files, which cannot be verified from the response"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Snowflake and dbt data pipelines for e-commerce brands, so finance and marketing finally trust the same numbers",
+            "One source of truth for e-commerce finance and marketing teams, built in Snowflake and dbt",
+            "Ending the 'whose numbers are right?' argument for $10M-$100M e-commerce brands"
+          ]
+        },
+        {
+          "texts": [
+            "Brightpath Data builds data pipelines and dashboards in Snowflake and dbt for mid-size e-commerce brands, usually $10M to $100M in revenue.\n\nThe problem we fix: finance and marketing pull revenue and spend from different tools, get different numbers, and spend the meeting arguing about whose figures are right instead of deciding what to do next.\n\nHow we fix it: we bring your sales, marketing, and finance data into Snowflake, model it in dbt with one agreed set of metric definitions, and build dashboards both teams read from. One number for revenue. One for margin. No more reconciling spreadsheets.\n\nWe've delivered about 25 data projects. [PROOF NEEDED: one named client (with permission) or one measured result, such as hours saved on monthly reporting]\n\nWe're a good fit if you're an e-commerce brand that has outgrown spreadsheets but doesn't need an in-house data team yet. We don't do general IT support or one-off ad-hoc reports.\n\nStart with our 2-week data audit: we find where your finance and marketing numbers disagree, why, and what to fix first. Use the Request services button on this page to book it."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 4,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.32424600000000003,
+        "num_turns": 7,
+        "duration_s": 59.8,
+        "skills_invoked": [
+          "linkedin-company-page-optimizer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 7,
+        "item_verdicts_same": 7,
+        "item_points_same": 7,
+        "repeatable": true,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": "Weak",
+              "points": 3
+            },
+            "items": {
+              "Completeness": {
+                "verdict": null,
+                "points": 1
+              },
+              "Positioning": {
+                "verdict": null,
+                "points": 0
+              },
+              "Discoverability": {
+                "verdict": null,
+                "points": 0
+              },
+              "Trust": {
+                "verdict": null,
+                "points": 0
+              },
+              "Conversion": {
+                "verdict": null,
+                "points": 1
+              },
+              "Consistency": {
+                "verdict": null,
+                "points": 1
+              },
+              "Activity": {
+                "verdict": null,
+                "points": 0
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": "Weak",
+              "points": 3
+            },
+            "items": {
+              "Completeness": {
+                "verdict": null,
+                "points": 1
+              },
+              "Positioning": {
+                "verdict": null,
+                "points": 0
+              },
+              "Discoverability": {
+                "verdict": null,
+                "points": 0
+              },
+              "Trust": {
+                "verdict": null,
+                "points": 0
+              },
+              "Conversion": {
+                "verdict": null,
+                "points": 1
+              },
+              "Consistency": {
+                "verdict": null,
+                "points": 1
+              },
+              "Activity": {
+                "verdict": null,
+                "points": 0
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0621518
+      }
+    },
+    "without_skill": {
+      "quality": 78.3,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a ranked fix list, paste-ready tagline, About, specialties and cover guidance, and a posting plan, though it gives no overall score or tier."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Builds on the concrete input: Snowflake + dbt, $10M-$100M e-commerce brands, the finance vs marketing numbers problem, about 25 projects, the 2-week audit and 320 followers."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It invents no clients, but the About presents unstated details as fact ('fixed scope', 'most start the same way' with the audit, a marketing-attribution service, all 25 projects being for e-commerce brands) without flagging them."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The tagline is 116 characters, the About reads naturally with a strong hook, and the only placeholder is a link that was genuinely not provided."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "A numbered fix table with effort estimates plus 'if you only have one hour, do 1–3' makes the next steps clear."
+        }
+      },
+      "expectations": [
+        {
+          "met": false,
+          "reason": "It states the main problem but gives no score or tier."
+        },
+        {
+          "met": true,
+          "reason": "Tagline and About are fixes #1 and #2."
+        },
+        {
+          "met": true,
+          "reason": "The tagline names e-commerce brands and Snowflake + dbt pipelines in 116 characters."
+        },
+        {
+          "met": false,
+          "reason": "The About adds unflagged details not given in the input ('fixed scope', 'most start' with the audit, marketing attribution, all projects for e-commerce brands)."
+        },
+        {
+          "met": true,
+          "reason": "No client names or results; it explicitly avoids inventing them."
+        },
+        {
+          "met": true,
+          "reason": "Gives a posting plan and says to record baseline numbers because there is no analytics export, without inventing any analytics."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "Most projects start with the 2-week data audit",
+        "The audit is fixed scope",
+        "Marketing attribution modeling as a service",
+        "All 25 projects were for e-commerce brands",
+        "The audit delivers a prioritized plan",
+        "Shopify as a data source (in specialties and post ideas; hedged only in specialties)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Snowflake + dbt data pipelines and dashboards for e-commerce brands, so finance and marketing trust the same numbers"
+          ]
+        },
+        {
+          "texts": [
+            "Finance says revenue is one number. Marketing says it's another. Brightpath Data fixes that.\n\nWe build data pipelines and dashboards in Snowflake and dbt for mid-size e-commerce brands, typically $10M–$100M in revenue, so every team works from one trusted set of numbers.\n\nWe've delivered about 25 projects for e-commerce brands. Most start the same way: a 2-week data audit. We map where your numbers come from, find where and why they disagree, and give you a prioritized plan to fix it.\n\nWhat we do:\n• Data audits (2 weeks, fixed scope)\n• Snowflake data warehouse setup and cleanup\n• dbt modeling: revenue, orders, marketing attribution, margin\n• Dashboards that finance and marketing both sign off on\n\nWant to know why your numbers don't match? Start with the audit: [link to audit page]"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.11420060000000001,
+        "num_turns": 1,
+        "duration_s": 31.5,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      },
+      "repeatability": {
+        "has_scores": false,
+        "overall_same": true,
+        "items": 0,
+        "item_verdicts_same": 0,
+        "item_points_same": 0,
+        "repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {}
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {}
+          }
+        },
+        "judge_cost_usd": 0.0497638
+      }
+    }
+  }
+}

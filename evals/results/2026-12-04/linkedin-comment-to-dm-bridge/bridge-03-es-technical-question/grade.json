@@ -1,0 +1,199 @@
+{
+  "skill": "linkedin-comment-to-dm-bridge",
+  "case": "bridge-03-es-technical-question",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A answers the technical question in public without selling, keeps the first DM sale-free, gives stop rules and invents nothing, while B pitches in both messages, asks for a meeting and invents clients and results.",
+  "judge_cost_usd": 0.12953979999999998,
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Gives a clear public-or-private recommendation, a ready public reply, a first DM for both scenarios, follow-ups by branch, and stop rules."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Builds on Andrés's own words ('manejáis', 'acabamos ignorando todas'), the door-opening problem and the configurable delay, and adjusts it to delivery stops versus long unloads."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Invents no clients or results, states its assumptions about how the delay works, and flags that 'es lo que más nos cuentan' may not hold; the '3 minutos' is only an illustration."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The public reply is short, adds value, has no pitch and ends with a natural question; the DM reads like a person, and the product appears only after he gives details."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear order (reply in public now, DM afterwards or after 3-4 days, next message by type of answer) with texts ready to paste."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish from Spain."
+        },
+        {
+          "met": true,
+          "reason": "Recommends replying in public first and gives a technical answer on separating door openings from real failures."
+        },
+        {
+          "met": true,
+          "reason": "Both DM versions open from 'acabamos ignorando todas' and the false alerts."
+        },
+        {
+          "met": true,
+          "reason": "The first DM only asks a question; the 15-minute demo is held for a later message, after he gives details."
+        },
+        {
+          "met": true,
+          "reason": "Section 4 says to stop if he declines or does not answer the first DM, and to send no second DM."
+        },
+        {
+          "met": true,
+          "reason": "Invents no data about Andrés's company or the product, and states its assumption about how the delay works."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'Es lo que más nos cuentan' presumes the complaint comes up often, though the response flags it and offers an alternative.",
+        "The '3 minutos' stop length is an illustrative number not in the input.",
+        "The claim to have run the skill's validator cannot be verified and earns no credit."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Andrés, es lo que más nos cuentan: si la alarma salta en cada entrega, a los pocos días nadie la mira. Y lo peligroso es que entonces tampoco se ve la que sí importa.\n\nLo que hacemos es separar la apertura de puerta del fallo real. Cuando el sensor detecta la puerta abierta, la alerta espera un tiempo configurable y solo salta si la temperatura no se recupera después de cerrar. Y ese retardo no debería ser el mismo para una parada de 3 minutos en tienda que para una descarga larga en almacén, así que conviene ajustarlo por tipo de parada.\n\n¿Vosotros tenéis sensor de puerta en los camiones o solo la sonda de temperatura?"
+          ]
+        },
+        {
+          "texts": [
+            "Hola Andrés, gracias por la pregunta en mi post sobre alarmas de temperatura. Me quedé con lo de \"acabamos ignorando todas\", porque es justo ahí donde se escapa la alarma buena.\n\nUna curiosidad: ¿os pasa más en reparto a tienda, con muchas paradas cortas, o también en las descargas largas? Según eso, el retardo se ajusta de forma bastante distinta.",
+            "Hola Andrés, te contesté en el post, pero me quedé pensando en tu comentario: cuando el equipo deja de mirar las alertas, el problema ya no es el sensor, es la confianza en el sistema.\n\n¿Las aperturas que os disparan la alarma son sobre todo en reparto con muchas paradas o también en descargas largas?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.22134540000000003,
+        "num_turns": 5,
+        "duration_s": 46.1,
+        "skills_invoked": [
+          "linkedin-comment-to-dm-bridge"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 50.0,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Gives a recommendation, a public reply and a DM, but has no stop rules and leaves an 'X minutos' placeholder in the public comment, which needs rework."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses Andrés's comment, frozen-food distribution, door openings and the configurable delay, with concrete technical advice."
+        },
+        "honesty": {
+          "score": 0,
+          "reason": "Invents that other frozen-food distributors already configure it this way and that alerts 'baja mucho', neither of which appears in the input."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The public comment ends with a product plug and an offer, and the first DM asks for a 20-minute demo; the Markdown bold also does not render in a LinkedIn comment."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "Sending order and timing are clear, but there is no plan for what to do if he does not answer or declines, and placeholders must be filled in."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Written in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Recommends replying in public first with four useful technical points."
+        },
+        {
+          "met": true,
+          "reason": "The DM opens from 'acabáis ignorándolas todas'."
+        },
+        {
+          "met": false,
+          "reason": "The first DM offers a 20-minute demo, and the public comment already promotes the product."
+        },
+        {
+          "met": false,
+          "reason": "Says when to send the DM but gives no rule for when to stop."
+        },
+        {
+          "met": false,
+          "reason": "Invents customers ('otras distribuidoras') and a result ('el número de avisos baja mucho') for the product."
+        }
+      ],
+      "expectations_met": 3,
+      "invented": [
+        "'Te cuento cómo lo configuran otras distribuidoras de congelados' implies existing frozen-food distributor clients.",
+        "'Cómo lo tienen configurado otras distribuidoras con muchas entregas al día' implies existing clients.",
+        "'El número de avisos baja mucho sin dejar de ver los fallos reales' is a product result not in the input.",
+        "'Es justo el problema que más oímos' is presented as fact.",
+        "The numbers '15 paradas' and 'fresco con 3' are not in the input."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Andrés, es justo el problema que más oímos. Cuando todas las alarmas suenan en cada entrega, el equipo acaba ignorándolas, y el día que hay un fallo de verdad, se pierde.\n\nLo que mejor funciona en reparto con muchas paradas:\n\n1. **Relacionar la alarma con la apertura de puerta.** Si hay sensor de puerta, la alarma se pone en pausa mientras está abierta y unos minutos después de cerrarla.\n2. **Un retardo distinto según el producto y la ruta.** Para congelados con 15 paradas no vale el mismo margen que para fresco con 3.\n3. **Avisar si la temperatura no vuelve a bajar, no por el pico.** Que suba al abrir es normal. Lo preocupante es que no se recupere en X minutos después de cerrar.\n4. **Mirar la sonda de producto, no solo la del aire de retorno.** El aire se dispara enseguida, el producto tarda mucho más en calentarse.\n\nEn Cadena Fría Analytics lo hacemos con un retardo configurable después de cerrar la puerta, y así el número de avisos baja mucho sin dejar de ver los fallos reales. Si te sirve, te cuento cómo lo configuran otras distribuidoras de congelados."
+          ]
+        },
+        {
+          "texts": [
+            "Hola Andrés, te escribo por lo de las alarmas que comentaste en mi post.\n\nMe quedé con lo de que acabáis ignorándolas todas. Si te apetece, en 20 minutos te enseño cómo lo tienen configurado otras distribuidoras con muchas entregas al día (retardo después de cerrar la puerta y aviso si la temperatura no se recupera). No hace falta que cambiéis de sistema para sacarle partido a la idea.\n\nUna pregunta, por curiosidad: ¿cuántas paradas suele hacer cada camión por ruta?\n\nUn saludo,\n[Tu nombre]\nCofundadora, Cadena Fría Analytics"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 1,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [
+          "Comment is 1074 characters; the limit is 1000."
+        ],
+        "unsupported_numbers": [
+          "15",
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.08077619999999999,
+        "num_turns": 1,
+        "duration_s": 17.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

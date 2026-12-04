@@ -1,0 +1,51 @@
+{
+  "result": "Here's the post. It passes the skill's checks.\n\n---\n\nA 12-day close is not a people problem.\n\nIt's a timing problem.\n\nHere's how it usually goes once a company opens a second entity:\n\nIntercompany transactions pile up all month.\nNobody reconciles them until the close starts.\nThen the team spends a week chasing mismatches that are three weeks old.\n\nSame people. Same skills. Wrong schedule.\n\nYou can't fix that by asking the team to work harder.\nThey're already working the weekend.\n\nWhat changes the number is when you reconcile.\n\nNorthwind Parcel cut its close from 12 business days to 5.\n\nThe change: intercompany gets reconciled every night instead of once at month end.\n\nA mismatch found the next morning takes minutes to explain.\nThe same mismatch found at month end takes an afternoon, two Slack threads, and a guess.\n\nMonth end should be boring.\n\nIf yours isn't, look at the calendar before you look at the team.\n\nControllers: which day of your close hurts the most?\n\n---\n\n**Two other opening lines you could use:**\n- **Contrarian:** \"Your finance team isn't slow. Your close calendar is.\"\n- **Result:** \"Northwind Parcel used to close in 12 business days. Now it's 5. The fix wasn't the finance team.\"\n\n**Who it's for:** Controllers and VPs of Finance at Series A–B companies with more than one legal entity, especially ones that just opened a second entity. It asks them to comment about where their close hurts, which gives you a reason to follow up in DMs.\n\n**Assumptions I made:**\n- **\"Most growing companies take 12 days\" is not stated as a fact.** Nothing in your proof list backs it as an industry figure. I used 12 days as the problem and Northwind's 12 → 5 as the real result instead. If you have a source for the industry number, it would make a stronger opening line.\n- **The ending is a question, not your diagnostic link.** Sales links in the post tend to hurt reach and feel like a pitch. You could put \"Book a 20-minute close diagnostic\" in the first comment, or send it to people who reply.\n- **Some details are examples, not data:** \"three weeks old\", \"minutes to explain\", \"an afternoon, two Slack threads, and a guess\" and \"working the weekend\". They come from your own voice sample and describe the process in general. They aren't client numbers.\n- **I left out the 40-hour marketplace result and SOC 2.** The post sticks to one idea.\n- **Your profile marks the company and proof as \"fictional example\".** I treated them as your real details as you asked, but don't post the Northwind claim until you've swapped in a real customer you have permission to name.\n\n**Checks:** passed. The post is 923 characters (limit 3,000) and has no banned phrases, placeholders or numbers that aren't in your proof list. Both other opening lines also passed. The checker didn't test where LinkedIn's \"See more\" cut-off falls. To make it find your profile, I had to point it at the file directly.\n\nDrafts are saved in `drafts/` (`post.txt`, `hook1.txt`, `hook2.txt`).",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.231551,
+  "num_turns": 9,
+  "duration_s": 38.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-content-engine\", \"args\": \"month-end close takes 12 days at most growing companies, and it's not the finance team's fault. Profile in linkedi..."
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-5wlxagqw/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-5wlxagqw/ws/.claude/skills/linkedin-content-engine && python3 scripts/profile.py missing --for linkedin-content-engine --json..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-5wlxagqw/ws/.claude/skills/linkedin-content-engine && python3 scripts/profile.py --help; ls scripts; sed -n 1,60p scripts/pro..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-5wlxagqw/ws/linkedin-profile.json && python3 scripts/profile.py missing --for linkedin-content-engine --..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-5wlxagqw/ws/drafts && cd /tmp/linkedin-eval-5wlxagqw/ws/drafts && cat > post.txt <<'EOF'\\nA 12-day close is not a peopl..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-5wlxagqw/ws/drafts && sed -i 's/The same mismatch found 25 days later/The same mismatch found at month end/' post.txt && prin..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-content-engine"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-content-engine",
+  "case": "post-01-profile-idea",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 39.7
+}

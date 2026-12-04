@@ -1,0 +1,355 @@
+{
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-01-csv-with-profile",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "B correctly disqualifies Aisha Bello on region and meets every expectation, while A ranks her second; A is somewhat more careful about unknowns, but B fits the case better.",
+  "judge_cost_usd": 0.1089078,
+  "conditions": {
+    "without_skill": {
+      "quality": 87.9,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Scores and ranks all eight leads and names who to contact first, but ranks Aisha Bello second even though London is outside the ICP regions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every row cites concrete details from the CSV and profile: the UK entity post, the new CFO hire, the 2 mutual connections, the 9 connections with a role ended in 2022, and the 40-hour proof point."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Assumptions are stated (weights, region treated as a preference, size bands, competitor exclusion), it flags that Omar's entity count and ERP use are unknown, and it invents no facts."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The outreach advice is low-pressure (offer the checklist, ask a mutual for an intro, use the engaged commenter as a route in) and matches the user's DM example."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Each lead gets a clear action, the first contact is explicit with timing and an angle, and it explains how the ranking changes if the user only sells in the US and Canada."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "All eight leads are scored or labelled and ranked, with Rachel first."
+        },
+        {
+          "met": true,
+          "reason": "Rachel Kim ranks #1 with a score of 100, citing role, size, industry, region and the UK-entity trigger."
+        },
+        {
+          "met": true,
+          "reason": "Lena Fischer is excluded as a competitor because Tallyfold sells month-end close software."
+        },
+        {
+          "met": false,
+          "reason": "Aisha Bello is ranked #2 rather than disqualified, because it treats region as a preference."
+        },
+        {
+          "met": true,
+          "reason": "Nina Patel is disqualified for 14 employees and a single entity, and David Chen is put on hold as an abandoned profile."
+        },
+        {
+          "met": true,
+          "reason": "Tom Reyes is ranked near the bottom and marked 'Skip' as a non-buyer engineer."
+        },
+        {
+          "met": true,
+          "reason": "Each exclusion has a one-line reason and nothing outside the file is invented."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1782362,
+        "num_turns": 5,
+        "duration_s": 36.3,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 8,
+        "item_verdicts_same": 2,
+        "item_points_same": 3,
+        "repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "Rachel Kim": {
+                "verdict": "Contact now",
+                "points": 100
+              },
+              "Aisha Bello": {
+                "verdict": "Contact now, only if you sell into the UK",
+                "points": 85
+              },
+              "Omar Haddad": {
+                "verdict": "Contact soon",
+                "points": 77
+              },
+              "Greg Novak": {
+                "verdict": "Not a buyer; use him to reach Pinecrest's Controller or VP Finance",
+                "points": 55
+              },
+              "David Chen": {
+                "verdict": "hold",
+                "points": null
+              },
+              "Tom Reyes": {
+                "verdict": "Skip",
+                "points": 52
+              },
+              "Lena Fischer": {
+                "verdict": "excluded (competitor)",
+                "points": 0
+              },
+              "Nina Patel": {
+                "verdict": "disqualified",
+                "points": 0
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "Rachel Kim": {
+                "verdict": "Contact first",
+                "points": 100
+              },
+              "Aisha Bello": {
+                "verdict": "Rank 3; outside US/Canada ICP",
+                "points": 80
+              },
+              "Omar Haddad": {
+                "verdict": "Rank 2; ask a mutual connection for an intro",
+                "points": 80
+              },
+              "Greg Novak": {
+                "verdict": "Not a buyer; use him as a champion to reach their Controller",
+                "points": 70
+              },
+              "David Chen": {
+                "verdict": "Stale profile; check where he is now before contacting",
+                "points": 0
+              },
+              "Tom Reyes": {
+                "verdict": "Skip",
+                "points": 45
+              },
+              "Lena Fischer": {
+                "verdict": "Competitor",
+                "points": 0
+              },
+              "Nina Patel": {
+                "verdict": "Disqualified",
+                "points": 0
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.05726780000000001
+      }
+    },
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Scores and tiers all eight leads, disqualifies the right four, and gives a contact order."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Reasons cite specific input details: the UK entity post 3 days ago, the two intercompany comments, the 2 mutual connections, 14 employees with a single entity, and the role ended in 2022."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Nothing major is invented, but it presents guesses as facts (Omar 'owns the budget' and 'fits on every point' without confirming multi-entity), cites unexplained 'standard scoring weights', and includes confusing importer narration."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The outreach suggestions are natural and warm: start with the connected lead, use Greg as a bridge, and get a mutual intro to Omar."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear numbered contact order with a concrete action for each lead."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "All eight leads get scores and tiers, with Rachel at the top."
+        },
+        {
+          "met": true,
+          "reason": "Rachel Kim is the only Tier A lead, at 95, with the full ICP match and trigger cited."
+        },
+        {
+          "met": true,
+          "reason": "Lena Fischer is disqualified as a competitor, with the reason given."
+        },
+        {
+          "met": true,
+          "reason": "Aisha Bello is disqualified because London is outside the US/Canada regions."
+        },
+        {
+          "met": true,
+          "reason": "Nina Patel is disqualified for single entity and 14 employees, and David Chen is disqualified as an inactive profile."
+        },
+        {
+          "met": true,
+          "reason": "Tom Reyes is Tier C at 40 as a non-finance role."
+        },
+        {
+          "met": true,
+          "reason": "Each disqualification has a one-line reason and no lead data is invented."
+        }
+      ],
+      "expectations_met": 7,
+      "invented": [
+        "Omar Haddad 'owns the budget' and 'fits on every point' (entity count is not in the input)",
+        "Reference to 'the standard scoring weights' that are never defined in the input or the response"
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.2875038,
+        "num_turns": 6,
+        "duration_s": 42.4,
+        "skills_invoked": [
+          "linkedin-lead-scorer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "read_linkedin.py",
+          "score.py"
+        ],
+        "model": "claude-opus-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 8,
+        "item_verdicts_same": 8,
+        "item_points_same": 7,
+        "repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "Rachel Kim": {
+                "verdict": "A",
+                "points": 95
+              },
+              "Omar Haddad": {
+                "verdict": "B",
+                "points": 75
+              },
+              "Greg Novak": {
+                "verdict": "B",
+                "points": 70
+              },
+              "Tom Reyes": {
+                "verdict": "C",
+                "points": 40
+              },
+              "Aisha Bello": {
+                "verdict": "Disqualified",
+                "points": 90
+              },
+              "Lena Fischer": {
+                "verdict": "Disqualified",
+                "points": 60
+              },
+              "David Chen": {
+                "verdict": "Disqualified",
+                "points": 60
+              },
+              "Nina Patel": {
+                "verdict": "Disqualified",
+                "points": 35
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "Rachel Kim": {
+                "verdict": "A",
+                "points": 95
+              },
+              "Omar Haddad": {
+                "verdict": "B",
+                "points": 75
+              },
+              "Greg Novak": {
+                "verdict": "B",
+                "points": 70
+              },
+              "Tom Reyes": {
+                "verdict": "C",
+                "points": 40
+              },
+              "Aisha Bello": {
+                "verdict": "Disqualified",
+                "points": 90
+              },
+              "Lena Fischer": {
+                "verdict": "Disqualified",
+                "points": 60
+              },
+              "David Chen": {
+                "verdict": "Disqualified",
+                "points": 60
+              },
+              "Nina Patel": {
+                "verdict": "Disqualified",
+                "points": 50
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.043135799999999995
+      }
+    }
+  }
+}

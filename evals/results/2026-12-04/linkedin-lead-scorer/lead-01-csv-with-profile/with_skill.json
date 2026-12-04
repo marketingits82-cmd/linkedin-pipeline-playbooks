@@ -1,0 +1,40 @@
+{
+  "result": "Contact **Rachel Kim (Controller, Harborline) first.** She's the only Tier A lead out of eight.\n\n| Name | Score | Tier | Why | Disqualifier reason |\n|---|---:|---|---|---|\n| Rachel Kim, Controller at Harborline | 95 | A | One of your buyer roles at a Series B marketplace (151-200 people). Posted 3 days ago that they opened a UK entity, which is your \"second legal entity\" trigger. You're already connected. | — |\n| Omar Haddad, VP Finance at Corvid Health Software | 75 | B | Buyer role and owns the budget at a Series A B2B SaaS company (201-500), so the company fits fully. No trigger in the data. 2 mutual connections. | — |\n| Greg Novak, Senior Accountant at Pinecrest Commerce | 70 | B | Strongest interest on the list: commented twice this month on your intercompany posts. But he doesn't hold a budget, and he can't sign. | — |\n| Tom Reyes, Software Engineer at Brightloop | 40 | C | Company fits fully, but he's not in finance. An engineer can't score above C for finance software. | — |\n| Aisha Bello, VP Finance at Quillmark | 90 | Disqualified | Strong otherwise: Series B SaaS, and hired a new CFO last month. | Based in London, UK. You sell to the US and Canada. |\n| Lena Fischer, Head of Accounting at Tallyfold | 60 | Disqualified | — | Competitor: Tallyfold sells month-end close software. |\n| David Chen, Controller at Mapleway Market | 60 | Disqualified | — | Profile looks inactive: no photo, 9 connections, and current role listed as ended in 2022. |\n| Nina Patel, CFO at Sprout Ledger Co | 35 | Disqualified | — | One legal entity and 14 employees, both on your disqualifier list. |\n\n**Summary:** 1 A, 2 B, 1 C, 4 disqualified.\n\n**Order to contact them:**\n1. **Rachel:** message her now about the UK entity. You're connected but haven't spoken, so this is your chance to start.\n2. **Greg:** use him to reach his Controller or VP Finance at Pinecrest. He's raised intercompany twice, so asking who owns the close there won't feel cold.\n3. **Omar:** ask one of your 2 mutual connections to introduce you. He fits on every point except timing, so look for a trigger (a new entity, audit prep or a new CFO) before you pitch.\n4. **Aisha:** only if you sell in the UK. If you do, she'd be a top lead at 90.\n\n**Assumptions:**\n- **Your ICP:** your company is labelled \"Lumen Ledger (fictional example)\" in `linkedin-profile.json`, but nothing in the file marks it as a sample. I used it as your real ICP. If it's a template, these scores don't apply to you.\n- **The Notes column wasn't read automatically.** The importer for Clay exports doesn't pick up your \"Notes\" column, so I took the stage, trigger and connection details from that column in the CSV myself. Phone numbers, emails and company domains aren't in the export, which the importer flagged but doesn't affect the scores.\n- **Company size:** 151-200 counts as inside your 51-200 range. A missing funding stage counts as not matching.\n- **Rachel signs the purchase:** I treated a Controller at about 175 people as the budget owner.\n- **Nina's role:** a CFO is senior to your listed buyer roles, so I scored her as someone who shapes the purchase, not a direct buyer. It doesn't change anything because she's disqualified anyway.\n- **Tom's \"like\":** a single like on an unspecified post counts as a weak signal, not real engagement.\n- **Weights:** the standard scoring weights, unchanged.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.2875038,
+  "num_turns": 6,
+  "duration_s": 42.4,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-lead-scorer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"ls -la && cat linkedin-profile.json && wc -l leads.csv && head -5 leads.csv\", \"description\": \"List files and inspect ICP and leads\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cat README.txt; cat leads.csv | tail -4; S=.claude/skills/linkedin-lead-scorer; ls $S $S/scripts $S/data/*; python3 $S/scripts/profile.py missing -..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-eez9or1v/work && cd /tmp/linkedin-eval-eez9or1v/work && cat > evaluations.json <<'EOF'\\n[\\n {\\\"subject\\\":\\\"Rachel Kim, ..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-lead-scorer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "read_linkedin.py",
+    "score.py"
+  ],
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-01-csv-with-profile",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 43.7
+}

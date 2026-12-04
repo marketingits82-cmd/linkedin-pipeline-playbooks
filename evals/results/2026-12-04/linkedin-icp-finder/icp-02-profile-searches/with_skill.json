@@ -1,0 +1,38 @@
+{
+  "result": "I've turned your ICP into Sales Navigator filters and search strings you can paste. The full version is in **`icp-sales-navigator-search.md`**.\n\n## Sales Navigator: Lead search\n- **Current job title** (paste as is):\n```\n(\"Controller\" OR \"Corporate Controller\" OR \"Financial Controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President of Finance\" OR \"Vice President, Finance\" OR \"Head of Accounting\" OR \"Director of Accounting\" OR \"Accounting Director\") NOT (\"Assistant\" OR \"Project\" OR \"Cost\" OR \"Quality\" OR \"Plant\" OR \"Air Traffic\" OR \"Intern\" OR \"Sales\")\n```\n- **Function:** Finance, Accounting.\n- **Seniority:** Manager, Director, VP.\n- **Geography:** US, Canada.\n- **Headcount:** 51–200, 201–500.\n- **Industry:** Software Development; Technology, Information and Internet; Online and Mail Order Retail.\n- **Keywords** (optional; fewer results, but they're more likely to have more than one legal entity):\n```\n(\"intercompany\" OR \"inter-company\" OR \"multi-entity\" OR \"consolidation\" OR \"consolidations\" OR \"subsidiaries\" OR \"month-end close\" OR \"NetSuite OneWorld\" OR \"Sage Intacct\")\n```\n- **Separate new-CFO list:** search CFO titles with the \"Changed jobs in past 90 days\" filter, then reach out to the Controller who reports to that CFO.\n\n## Sales Navigator: Account search\nUse the same headcount, industry and headquarters location filters, plus:\n- Annual revenue of $10M–$100M\n- Headcount growth of 10% or more\n- Finance department headcount of 3 or more\n- Recent activities: Funding events (past 12 months) and Senior leadership changes (past 3 months)\n\n## X-ray strings (Google)\n**Tight:**\n```\nsite:linkedin.com/in/ (\"Controller\" OR \"VP Finance\" OR \"Head of Accounting\") (\"SaaS\" OR \"marketplace\") (\"intercompany\" OR \"multi-entity\" OR \"consolidation\") -\"Assistant Controller\" -\"Project Controller\" -intern -jobs\n```\n**Broader:**\n```\nsite:linkedin.com/in/ (\"Controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Head of Accounting\" OR \"Director of Accounting\") (\"SaaS\" OR \"software\" OR \"marketplace\" OR \"e-commerce\") (\"NetSuite\" OR \"Sage Intacct\" OR \"month-end close\" OR \"consolidation\") -\"Assistant Controller\" -\"Project Controller\" -intern\n```\n**Trigger posts:**\n```\nsite:linkedin.com/posts (\"second entity\" OR \"new entity\" OR \"new subsidiary\" OR \"first audit\" OR \"intercompany\") (\"controller\" OR \"close\" OR \"finance team\")\n```\n\n## Signals to watch for timing\n- A new CFO joins.\n- The company expands into another country or opens a new entity.\n- Job posts for audit preparation, such as SEC reporting or technical accounting roles.\n- A Series A or B funding round in the last 12 months.\n- The company is hiring in finance.\n\n## Assumptions\n- **Director of Accounting:** I added this title. Many companies this size use it instead of \"Head of Accounting.\"\n- **Assistant Controller:** I left this out to keep the list tight.\n- **CFOs:** I kept them in a separate list tied to the new-CFO signal, since your file names only Controller, VP Finance and Head of Accounting.\n- **Funding stage:** Sales Navigator can't filter by stage. I used revenue of $10M–$100M plus recent funding to approximate Series A/B. For an exact list, build it in Crunchbase or a similar tool and upload it to Sales Navigator.\n- **Extra filters:** The 10% headcount growth and 3+ finance staff are my own choices, not from your file. Remove them if the list comes out too small.\n- **Disqualifiers:**\n  - Companies under 20 employees are already excluded by the headcount filter.\n  - The keyword string covers single-entity companies only partly. It favours profiles that mention intercompany or consolidation work.\n  - No filter can detect an in-house ERP. You'll have to check each company by hand, for example by reading their finance job posts.\n- **Location:** The X-ray strings don't include a country, because profiles list a city, not \"United States.\" Filter by location after you get results.\n- **Your file:** The company name and proof points in `linkedin-profile.json` are labeled \"fictional example.\" I treated the ICP fields as your real targeting.\n\nI didn't change your profile file. If you want, I can add Director of Accounting to the roles and save the CFO signal and the \"multi-entity required\" rule into the ICP section, but only once you say yes.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.301338,
+  "num_turns": 6,
+  "duration_s": 66.0,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-icp-finder\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-ikpxvyj_/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ikpxvyj_/ws/.claude/skills/linkedin-icp-finder && python3 -I scripts/profile.py missing --for linkedin-icp-finder --json; pyt..."
+    },
+    {
+      "tool": "Write",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-ikpxvyj_/ws/icp-sales-navigator-search.md\", \"content\": \"# ICP to Sales Navigator and Boolean Search\\n\\nSource: `linkedin-profi..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-icp-finder"
+  ],
+  "scripts_run": [
+    "profile.py"
+  ],
+  "skill": "linkedin-icp-finder",
+  "case": "icp-02-profile-searches",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 67.2
+}

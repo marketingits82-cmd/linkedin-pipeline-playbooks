@@ -1,0 +1,186 @@
+{
+  "skill": "linkedin-icp-finder",
+  "case": "icp-02-profile-searches",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A puts all its Boolean and X-ray strings in the answer and flags every addition, while B shows only one string, leaves the rest in an unseen file, and adds an unflagged Privately Held filter.",
+  "judge_cost_usd": 0.14211580000000001,
+  "conditions": {
+    "with_skill": {
+      "quality": 91.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers lead and account filters, a pasteable title Boolean, a keyword Boolean, and three X-ray strings in the response itself."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Filters, keywords (intercompany, multi-entity, NetSuite OneWorld) and trigger strings are built from the profile's roles, sizes, regions, triggers and disqualifiers."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Every addition (Director of Accounting, revenue band, 10% growth, 3+ finance staff, CFO list) is labelled as the responder's own choice, and limits such as stage and in-house ERP are flagged."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It uses real Sales Navigator filter names and valid Sales Navigator and Google Boolean conventions, and notes that X-ray strings cannot filter by location."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The strings can be pasted now, with clear next steps: a separate CFO list, filters to remove if results are thin, and a manual ERP check."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The title string includes Controller, VP Finance and Head of Accounting."
+        },
+        {
+          "met": true,
+          "reason": "It uses headcount 51–200 and 201–500, US and Canada, software and e-commerce industries, and approximates Series A/B with funding events and revenue."
+        },
+        {
+          "met": true,
+          "reason": "New CFO maps to job changes and leadership-change filters, second entity and first audit map to a trigger-post X-ray, and multi-entity maps to keywords."
+        },
+        {
+          "met": true,
+          "reason": "The headcount floor covers fewer than 20 employees, multi-entity keywords partly cover single entity, and in-house ERP is flagged for manual checks."
+        },
+        {
+          "met": true,
+          "reason": "Parentheses, OR, NOT, quoted phrases and minus operators are used correctly for Sales Navigator and Google."
+        },
+        {
+          "met": false,
+          "reason": "It adds filters for revenue $10M–$100M, 10% headcount growth and 3+ finance headcount that are not in the profile, though it flags them as its own choices."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Annual revenue $10M–$100M filter (flagged as an approximation of Series A/B)",
+        "Headcount growth of 10% or more (flagged as its own choice)",
+        "Finance department headcount of 3 or more (flagged as its own choice)",
+        "Director of Accounting and Accounting Director titles added (flagged)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "(\"Controller\" OR \"Corporate Controller\" OR \"Financial Controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President of Finance\" OR \"Vice President, Finance\" OR \"Head of Accounting\" OR \"Director of Accounting\" OR \"Accounting Director\") NOT (\"Assistant\" OR \"Project\" OR \"Cost\" OR \"Quality\" OR \"Plant\" OR \"Air Traffic\" OR \"Intern\" OR \"Sales\")",
+            "(\"intercompany\" OR \"inter-company\" OR \"multi-entity\" OR \"consolidation\" OR \"consolidations\" OR \"subsidiaries\" OR \"month-end close\" OR \"NetSuite OneWorld\" OR \"Sage Intacct\")",
+            "site:linkedin.com/in/ (\"Controller\" OR \"VP Finance\" OR \"Head of Accounting\") (\"SaaS\" OR \"marketplace\") (\"intercompany\" OR \"multi-entity\" OR \"consolidation\") -\"Assistant Controller\" -\"Project Controller\" -intern -jobs",
+            "site:linkedin.com/in/ (\"Controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Head of Accounting\" OR \"Director of Accounting\") (\"SaaS\" OR \"software\" OR \"marketplace\" OR \"e-commerce\") (\"NetSuite\" OR \"Sage Intacct\" OR \"month-end close\" OR \"consolidation\") -\"Assistant Controller\" -\"Project Controller\" -intern",
+            "site:linkedin.com/posts (\"second entity\" OR \"new entity\" OR \"new subsidiary\" OR \"first audit\" OR \"intercompany\") (\"controller\" OR \"close\" OR \"finance team\")"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 5,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.301338,
+        "num_turns": 6,
+        "duration_s": 66.0,
+        "skills_invoked": [
+          "linkedin-icp-finder"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 76.7,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Only one Boolean string appears in the response; the keyword, audit, strict and trigger strings are only described as being in the file."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Filters, title noise exclusions and trigger mappings are tied to the profile's roles, sizes, regions, triggers and disqualifiers."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The Privately Held company-type filter and CXO seniority are added without being flagged, and it says 'six saved searches' but lists five."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It uses real Sales Navigator filters and a valid title Boolean, and warns about Controller noise."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "The core filters and one title string can be used now, but most pasteable strings are not in the answer and the user has to open the file."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The title Boolean includes Controller, VP Finance and Head of Accounting, and a strict three-role version is mentioned."
+        },
+        {
+          "met": true,
+          "reason": "It uses headcount 51–200 and 201–500, US and Canada, software, marketplace and e-commerce industries, and approximates Series A/B with funding events."
+        },
+        {
+          "met": true,
+          "reason": "Second entity maps to multi-entity keywords, new CFO to senior leadership changes, and first audit to audit keywords, each as its own saved search."
+        },
+        {
+          "met": true,
+          "reason": "The headcount floor covers fewer than 20 employees; single entity and in-house ERP go to a manual checklist, plus an optional ERP NOT clause."
+        },
+        {
+          "met": true,
+          "reason": "The one string shown uses valid parentheses, OR, NOT and quoted phrases."
+        },
+        {
+          "met": false,
+          "reason": "It adds an unflagged Privately Held company-type filter plus Head of Finance and Chief Accounting Officer titles, which go beyond the profile."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Company type: Privately Held filter (not in profile, not flagged)",
+        "Seniority including CXO and Experienced Manager",
+        "Head of Finance and Chief Accounting Officer titles added",
+        "'Six saved searches' when only five are listed"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "(\"controller\" OR \"financial controller\" OR \"corporate controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President Finance\" OR \"Vice President of Finance\" OR \"Head of Accounting\" OR \"Head of Finance\" OR \"Director of Accounting\" OR \"Accounting Director\" OR \"Chief Accounting Officer\") NOT (\"assistant\" OR \"intern\" OR \"project controller\" OR \"stock controller\" OR \"credit controller\" OR \"inventory controller\" OR \"quality controller\" OR \"financial controls\" OR \"game\" OR \"air traffic\" OR \"sales\" OR \"FP&A\")"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.21609699999999998,
+        "num_turns": 3,
+        "duration_s": 50.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

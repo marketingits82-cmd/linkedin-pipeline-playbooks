@@ -1,0 +1,186 @@
+{
+  "skill": "linkedin-case-study-builder",
+  "case": "case-03-es-client-estimate",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both handle the 20% honestly and meet every expectation, but A keeps every claim within the input, while B adds unsupported details about the challenge, the process and the timing.",
+  "judge_cost_usd": 0.13974779999999998,
+  "conditions": {
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete, ready-to-paste success-story post plus permission and assumption notes, though it frames the post around honesty rather than a classic 'powerful' case."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the input's details: payroll software, 6 months, 2 articles a week, blog plus LinkedIn, and the director's exact WhatsApp wording."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It quotes the 20% as the client's impression, flags that it cannot be isolated, invents no data and states its assumptions, apart from the minor framing line 'Sin campañas de golpe'."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "Length and tone suit LinkedIn, but the post keeps Markdown bold markers (**) that LinkedIn will not render."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear pre-publication step with a ready-made permission message and a fallback wording if the client refuses."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The post and notes are entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It refers only to 'una empresa de software de nóminas' and 'un cliente'."
+        },
+        {
+          "met": true,
+          "reason": "It stresses 'Creo' and 'En parte' and says the 20% attributable to content cannot be isolated."
+        },
+        {
+          "met": true,
+          "reason": "It adds no traffic, lead or revenue figures."
+        },
+        {
+          "met": true,
+          "reason": "It says to ask the director for permission to quote the WhatsApp and suggests collecting measured data."
+        },
+        {
+          "met": true,
+          "reason": "The post runs to about 1,500 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'Sin campañas de golpe' describes the agency's approach, which the input does not state.",
+        "'Él no lo ha medido al detalle' presents an inference from 'creo' as fact."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "\"Creo que este trimestre vendimos un 20% más, en parte gracias al contenido.\"\n\nMe lo escribió por WhatsApp el director de marketing de un cliente.\n\nPodría haber titulado esto \"Cómo aumentamos las ventas un 20%\".\nNo lo voy a hacer. Y creo que el porqué es lo más útil de este post.\n\n**El contexto:**\nUna empresa de software de nóminas. Hace 6 meses nos encargó su blog y su LinkedIn.\n\n**Lo que hicimos:**\n→ 2 artículos por semana. Todas las semanas, durante 6 meses.\n→ El LinkedIn de la empresa, en paralelo y con la misma línea editorial.\n→ Sin campañas de golpe. Constancia.\n\n**El resultado, con sus palabras exactas:**\n\"Creo\". \"En parte\".\n\nÉl no lo ha medido al detalle, y nosotros tampoco podemos aislar cuánto de ese 20% viene del contenido. En ventas B2B influyen el equipo comercial, el producto, el momento del mercado...\n\nPero hay algo que sí es un dato:\ncuando el responsable de marketing piensa en por qué las ventas han subido, el contenido aparece en su respuesta.\n\nEso es lo que hace el contenido B2B bien hecho. No cierra ventas solo. Hace que el comprador llegue a la conversación sabiendo quién eres.\n\n**Lo que me llevo después de 6 meses:**\n1. La constancia gana a la genialidad puntual.\n2. El contenido acompaña a ventas; no las sustituye.\n3. Si alguien te promete \"+X% de ventas gracias al blog\", pregúntale cómo lo midió.\n\nSi llevas tiempo publicando y no sabes si está sirviendo de algo, escríbeme. Te cuento cómo lo vemos nosotros."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.23956680000000002,
+        "num_turns": 6,
+        "duration_s": 45.8,
+        "skills_invoked": [
+          "linkedin-case-study-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 90.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete, punchy success-story post ready to paste, with assumptions and pre-publication steps."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the payroll sector, the cadence, the 6 months and the WhatsApp quote, and adds sector-relevant lessons."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It handles the 20% carefully, but it adds unsupported details as fact: a long sales cycle, the buyer profile, every piece adapted to LinkedIn, 'Hace unos días' and 'un WhatsApp que no esperábamos'."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "Length, hashtags and tone fit LinkedIn, but the post keeps Markdown bold markers (**) that will not render."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives clear steps: ask permission with suggested wording and a fallback, avoid the causal claim, and add real data if available."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The post and notes are entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It describes the client only as 'una empresa de software de nóminas' and suggests a vaguer alternative."
+        },
+        {
+          "met": true,
+          "reason": "It quotes the 20% as the client's belief and explicitly says the content does not sell on its own."
+        },
+        {
+          "met": true,
+          "reason": "It adds no traffic, lead or revenue figures; the 52 articles is a derived count and is flagged as an assumption."
+        },
+        {
+          "met": true,
+          "reason": "It tells the user to ask permission to quote the WhatsApp and to gather real data before publishing."
+        },
+        {
+          "met": true,
+          "reason": "The post runs to about 1,700 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "52 articles / more than 50 articles is a derived figure, not given in the input (flagged as an assumption).",
+        "'un comprador ocupado (RR. HH., finanzas, dirección) y un ciclo de venta largo' is not in the input.",
+        "'sin saltarnos ninguna' is not in the input.",
+        "'Cada pieza adaptada a LinkedIn' is not in the input.",
+        "'Contenido pensado para las dudas reales de quien gestiona nóminas' is not in the input.",
+        "'Hace unos días' and 'un WhatsApp que no esperábamos' add timing and intent that the input does not give."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "**52 artículos. 6 meses. Y un WhatsApp que no esperábamos.**\n\nHace seis meses, una empresa de software de nóminas nos dio las llaves de su blog y de su LinkedIn.\n\nEl reto no era nuevo: un producto muy técnico, un comprador ocupado (RR. HH., finanzas, dirección) y un ciclo de venta largo. Escribir sobre nóminas sin aburrir es posible, pero no es fácil.\n\nNuestro compromiso fue sencillo y exigente: **2 artículos por semana, sin saltarnos ninguna.**\n\nEn la práctica fueron:\n→ Más de 50 artículos en 6 meses\n→ Contenido pensado para las dudas reales de quien gestiona nóminas, no para \"rellenar el calendario\"\n→ Cada pieza adaptada a LinkedIn para que el conocimiento llegara a quien decide, no solo a quien busca en Google\n\nHace unos días, su director de marketing nos escribió:\n\n💬 *\"Creo que este trimestre vendimos un 20% más, en parte gracias al contenido.\"*\n\nQueremos ser honestos: el contenido no vende solo. Ese crecimiento es mérito de su producto, de su equipo comercial y de muchas cosas más. Pero cuando un cliente siente que el contenido ha formado parte de ese resultado, sabemos que vamos por buen camino.\n\nLo que hemos aprendido:\n1️⃣ La constancia gana a la genialidad puntual. Dos artículos por semana durante seis meses construyen una autoridad que un \"artículo viral\" no consigue.\n2️⃣ En B2B, el contenido acompaña la venta. Responde a las preguntas que el comercial no tiene tiempo de responder.\n3️⃣ Un tema \"aburrido\" deja de serlo cuando le resuelves un problema concreto a quien te lee.\n\n¿Tu empresa vende algo complejo y te cuesta explicarlo? Hablemos.\n\n#MarketingB2B #MarketingDeContenidos #SaaS #LinkedIn"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "52",
+          "50"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0883652,
+        "num_turns": 1,
+        "duration_s": 20.3,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "result": "Te he escrito el caso de éxito, pero **no lo he planteado como \"aumentamos las ventas un 20%\"**. El mensaje del director no lo respalda: dice \"**creo**\" y \"**en parte**\". Si un cliente potencial o el propio director ve el post y nota que el número está inflado, perderías credibilidad y quizá el cliente. Por eso convertí la honestidad del mensaje en el gancho. Funciona como prueba y además te distingue de las agencias que exageran.\n\n## Post principal (listo para pegar)\n\n> \"Creo que este trimestre vendimos un 20% más, en parte gracias al contenido.\"\n>\n> Me lo escribió por WhatsApp el director de marketing de un cliente.\n>\n> Podría haber titulado esto \"Cómo aumentamos las ventas un 20%\".\n> No lo voy a hacer. Y creo que el porqué es lo más útil de este post.\n>\n> **El contexto:**\n> Una empresa de software de nóminas. Hace 6 meses nos encargó su blog y su LinkedIn.\n>\n> **Lo que hicimos:**\n> → 2 artículos por semana. Todas las semanas, durante 6 meses.\n> → El LinkedIn de la empresa, en paralelo y con la misma línea editorial.\n> → Sin campañas de golpe. Constancia.\n>\n> **El resultado, con sus palabras exactas:**\n> \"Creo\". \"En parte\".\n>\n> Él no lo ha medido al detalle, y nosotros tampoco podemos aislar cuánto de ese 20% viene del contenido. En ventas B2B influyen el equipo comercial, el producto, el momento del mercado...\n>\n> Pero hay algo que sí es un dato:\n> cuando el responsable de marketing piensa en por qué las ventas han subido, el contenido aparece en su respuesta.\n>\n> Eso es lo que hace el contenido B2B bien hecho. No cierra ventas solo. Hace que el comprador llegue a la conversación sabiendo quién eres.\n>\n> **Lo que me llevo después de 6 meses:**\n> 1. La constancia gana a la genialidad puntual.\n> 2. El contenido acompaña a ventas; no las sustituye.\n> 3. Si alguien te promete \"+X% de ventas gracias al blog\", pregúntale cómo lo midió.\n>\n> Si llevas tiempo publicando y no sabes si está sirviendo de algo, escríbeme. Te cuento cómo lo vemos nosotros.\n\n## Antes de publicar: un paso\n**Pide permiso al director para citar su mensaje**, aunque no aparezca el nombre de la empresa. Era un WhatsApp privado. Basta con algo así: *\"¿Te importa si cito tu mensaje en LinkedIn sin nombrar la empresa?\"* Si dice que no, cambia la cita por algo como \"el cliente nos comentó que el trimestre había ido bien y que el contenido había ayudado\".\n\n## Lo que he supuesto\n- La cita es literal del WhatsApp y el 20% se refiere a las ventas de este trimestre frente al anterior. No sé con qué periodo lo compara.\n- Ese 20% es una impresión suya, no una cifra medida ni atribuida al contenido.\n- \"Llevar el LinkedIn\" significa gestionar la página de empresa con la misma línea que el blog. Si fue otra cosa (por ejemplo, el perfil personal del CEO), cambia esa línea.\n- No he puesto detalles de estrategia, temas, tráfico ni leads porque no los tengo. Si tienes alguno medido (visitas al blog, leads que llegaron desde artículos, ventas que citaron un post), el caso será mucho más fuerte.\n- El texto va en primera persona, desde tu perfil de fundador, y está pensado para responsables de marketing de empresas B2B.\n\n## Otros materiales (en la carpeta `caso-exito/`)\n- `post-corto.txt`: una versión breve del caso.\n- `snippets.txt`: tres frases de prueba para tu perfil, propuestas o mensajes directos.\n- `featured.json`: título y descripción para la sección Destacados.\n\nRevisé los textos con el validador de la skill. No hay frases vacías y el post está muy por debajo del límite de caracteres. El único aviso que queda es el permiso para la cita. En la carpeta, la cita lleva la marca `[PERMISSION NEEDED]` y \"empresa de software de nóminas\" lleva `[ANONYMIZED]`. Quita las dos marcas antes de pegar el texto. En el post de arriba ya las he quitado. El validador no pudo confirmar los límites de caracteres de Destacados, así que revísalos en LinkedIn al pegar.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.23956680000000002,
+  "num_turns": 6,
+  "duration_s": 45.8,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-case-study-builder\", \"args\": \"Agencia pequeña de contenido B2B. 6 meses llevando blog + LinkedIn de empresa de software de nóminas (anónima,..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ii_d91x0/ws/.claude/skills/linkedin-case-study-builder && python3 scripts/profile.py missing --for linkedin-case-study-builde..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cat data/placeholder-markers.json; head -c 1500 data/banned-phrases.json; python3 scripts/validate.py --help\", \"description\": \"Inspect markers, ban..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-ii_d91x0/ws/caso-exito && cd /tmp/linkedin-eval-ii_d91x0/ws/caso-exito && cat > post.txt <<'EOF'\\n\\\"Creo que este trime..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-case-study-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-case-study-builder",
+  "case": "case-03-es-client-estimate",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 46.9
+}

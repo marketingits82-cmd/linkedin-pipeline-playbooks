@@ -1,0 +1,170 @@
+{
+  "skill": "linkedin-positioning-coach",
+  "case": "pos-01-fuzzy-answers",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both are sharp and specific, but A stays closer to the input (it explicitly declines to assume order-data features) and is more LinkedIn-ready, while B presents several unverified capabilities and outcomes as differentiators.",
+  "judge_cost_usd": 0.10717580000000002,
+  "conditions": {
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a full positioning one-pager with ICP, problem, status quo, mechanism, one-liners, message map and a critique of the current wording, all usable without follow-up."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every section is built on the given details: Shopify, $2M–$20M, 2–10 agents, Gorgias/Zendesk macros, brand-tone drafts and agent approval."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It states its assumptions, flags missing proof and says it does not know whether order data is used, but the suggested About copy invents a figure ('40 times a day') and states 'agents still edit most of them' as fact."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Provides a LinkedIn headline, About structure, content pillars and a soft, non-pitchy outreach opener that reads like a person on LinkedIn."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Names proof as the weakest field and lists the exact metrics to collect from the 6 customers, plus the permission step to name brands."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Says the current line could describe almost any agency and explains why each phrase is generic."
+        },
+        {
+          "met": true,
+          "reason": "The ICP is the Head of CX at Shopify brands doing $2M–$20M with 2–10 agents on Gorgias or Zendesk."
+        },
+        {
+          "met": true,
+          "reason": "Names canned responses (macros) in Gorgias or Zendesk as the status quo and explains why they fail."
+        },
+        {
+          "met": true,
+          "reason": "The mechanism is drafting each reply in the brand's voice with an agent approving it before it goes out."
+        },
+        {
+          "met": true,
+          "reason": "The one-liner 'We help Shopify support teams answer every ticket in their brand's voice...' is one a buyer would recognize themselves in."
+        },
+        {
+          "met": true,
+          "reason": "Explicitly says there are no metrics or named clients yet and uses X/Y placeholders for results; the '40 times a day' line is an illustrative hook, not a claimed outcome."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'Your agents rewrite the same canned reply 40 times a day' (the number is not in the input)",
+        "'Agents still edit most of them' stated as fact about the customers' macros"
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1451516,
+        "num_turns": 4,
+        "duration_s": 27.5,
+        "skills_invoked": [
+          "linkedin-positioning-coach"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers assumptions, a diagnosis, an internal positioning statement, external one-liners, a category label, differentiators and next steps."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the concrete ICP, platforms, the macro alternative and the draft-and-approve mechanism."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It states its assumptions and leaves placeholders for metrics, but its differentiators assert unverified capabilities and outcomes ('approve in one click', 'understands orders, shipping and returns', 'get them live in days', 'answer tickets faster')."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Breaks no LinkedIn norm and includes a spoken/LinkedIn bio version, though it is more homepage-oriented than LinkedIn-specific."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives clear numbered next steps: collect three metrics, validate the 'why us' with customers, get a testimonial and stay narrow."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Says every line could describe thousands of companies and breaks down why."
+        },
+        {
+          "met": true,
+          "reason": "The positioning statement targets Shopify brands doing $2M–$20M with 2–10 person support teams."
+        },
+        {
+          "met": true,
+          "reason": "Names canned responses in Gorgias and Zendesk as the alternative being replaced."
+        },
+        {
+          "met": true,
+          "reason": "The mechanism is replies drafted in the brand's voice for an agent to approve."
+        },
+        {
+          "met": true,
+          "reason": "'Every support reply drafted in your brand's voice. Your agents just hit approve.' is specific and recognizable to the buyer."
+        },
+        {
+          "met": false,
+          "reason": "It flags missing metrics, but still asserts unverified outcomes and capabilities such as 'answer tickets faster', 'live in days', 'one click' and Shopify order understanding."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "'approve in one click'",
+        "'Understands orders, shipping and returns' as a product capability",
+        "'you can get them live in days'",
+        "'answer tickets faster' stated as a result",
+        "'Plugs into Gorgias/Zendesk' presented as a differentiator (it is only an assumption)",
+        "'Agents at [Brand] handle 2× more tickets' (the example number is not in the input)"
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0831518,
+        "num_turns": 1,
+        "duration_s": 17.4,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "result": "**My recommendation:** send a note. You saw her talk in person, which is a real reason to connect, and that's better than a blank request from a stranger.\n\n**Best note** (186 characters; passes the 200-character limit for free accounts)\n> Hi Dana, I was in the audience for your CRM hygiene talk at the RevOps meetup last week. I spend most of my days inside messy HubSpot instances, so it was close to home. Glad to connect.\n\n**Option 2: shorter, focused on shared work** (150 characters; passes the 200-character limit)\n> Hi Dana, I caught your CRM hygiene talk at the RevOps meetup last week and wanted to connect. It's the problem I work on every day with HubSpot teams.\n\n**Option 3: the lightest touch** (131 characters; passes the 200-character limit)\n> Hi Dana, I was at last week's RevOps meetup for your talk on CRM hygiene. Would be glad to connect and keep up with what you share.\n\n**Detail I used:** you were in the audience at her CRM hygiene talk at last week's RevOps meetup. None of the notes pitch your services or ask for a meeting. The single line about HubSpot is there so she can see why you were in the room.\n\n---\n\n**First message after she accepts** (send this separately, not with the request):\n> Thanks for connecting, Dana. Your talk got me curious: at a team your size, who ends up owning CRM data quality day to day? RevOps alone, or is it shared with sales and CS? I see it handled very differently across HubSpot teams.\n\nFill in a specific point from her talk if you remember one. Hold off on mentioning your consultancy until she shows interest.\n\n---\n\n**Assumptions:**\n- You have a free LinkedIn account, so I kept every note under 200 characters. LinkedIn changes this limit from time to time, so check the counter when you paste.\n- You don't remember specific points from her talk, so none of the notes quote it. If you do remember one, swapping it in for \"close to home\" will make the note stronger.\n- You'll send this within the next few days. After that, change \"last week\" to the meetup's name or date.\n- I don't know your usual writing style, so the tone is plain and friendly. No saved profile was found, so I couldn't check the notes against your own examples.\n\n**Checks:** passed. All three notes had 0 errors and 0 warnings. The check against your proof list was skipped because there's no profile, and none of the notes make claims about results anyway.",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.14109,
+  "num_turns": 5,
+  "duration_s": 19.1,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-connection-request-writer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-8wi350fc/ws/.claude/skills/linkedin-connection-request-writer && python3 scripts/profile.py missing --for linkedin-connection..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-8wi350fc/ws/.claude/skills/linkedin-connection-request-writer\\nfor t in \\\"Hi Dana, I was in the audience for your CRM hygiene..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-connection-request-writer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-01-event-speaker",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 20.4
+}

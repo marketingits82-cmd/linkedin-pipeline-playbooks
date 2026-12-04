@@ -1,0 +1,175 @@
+{
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-03-es-premium-article",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both meet every expectation, but A's main note avoids describing the product and adds useful alternatives and a follow-up message, so it is slightly better.",
+  "judge_cost_usd": 0.0958318,
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It gives a ready-to-paste main note, two alternatives under 300 characters, and an optional follow-up message to send separately."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The notes name her article on fresh-food shrink and in-store cold chain, and tie it to the sender's work monitoring cold rooms and trucks."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It invents no article data, states its assumptions (she read the article, no prior contact, informal 'tú') and flags the missing concrete detail."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The notes are within the limit, contain no pitch or meeting request, and keep the product talk for after she accepts."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear recommendation, alternatives for specific situations, and a next step if she accepts."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Everything is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "The three notes are roughly 252, 220 and 154 characters, all under 300."
+        },
+        {
+          "met": true,
+          "reason": "Each note mentions reducing fresh-food shrink by reviewing the in-store cold chain."
+        },
+        {
+          "met": true,
+          "reason": "No note explains the product or asks for a meeting; the main note only mentions working on the same problem."
+        },
+        {
+          "met": true,
+          "reason": "It quotes no figures and says so explicitly."
+        },
+        {
+          "met": true,
+          "reason": "The tone is natural and professional."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "Hola Marta, leí tu artículo sobre cómo redujisteis la merma de frescos revisando la cadena de frío en tienda. Trabajo en ese mismo problema desde la monitorización de temperatura en cámaras y camiones, y me gustaría seguir lo que publicas. ¿Conectamos?",
+            "Hola Marta, vi tu artículo sobre la merma de frescos y la cadena de frío en tienda. Es justo el tema al que dedico el día a día como cofundadora de Cadena Fría Analytics. Me encantaría conectar y seguir lo que compartes.",
+            "Hola Marta, leí tu artículo sobre la merma de frescos y la cadena de frío en tienda. Me dedico a ese mismo problema y me gustaría seguir lo que compartes."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.17749160000000003,
+        "num_turns": 6,
+        "duration_s": 28.5,
+        "skills_invoked": [
+          "linkedin-connection-request-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers one ready-to-paste note at 292 characters, which is under the limit."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The note names the article, its topic, the company and what the company does."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It invents nothing, states its assumptions and suggests adding a real detail from the article."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It is under 300 characters with no meeting request; it briefly describes what the company does but does not pitch it."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It can be pasted as is, and it includes exact edits for formal 'usted' and notes the remaining character margin."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "The note is 292 characters, under 300."
+        },
+        {
+          "met": true,
+          "reason": "It mentions reducing fresh-food shrink by reviewing the in-store cold chain."
+        },
+        {
+          "met": true,
+          "reason": "It does not ask for a meeting; describing the company's activity identifies the sender rather than selling."
+        },
+        {
+          "met": true,
+          "reason": "It gives no figures and says it has not invented any."
+        },
+        {
+          "met": true,
+          "reason": "It reads natural and professional."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "Hola Marta: leí tu artículo sobre cómo redujisteis la merma de frescos revisando la cadena de frío en tienda. Es justo el problema en el que trabajo: soy cofundadora de Cadena Fría Analytics, monitorizamos la temperatura de cámaras y camiones. Me encantaría conectar y seguir lo que publicas."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0943476,
+        "num_turns": 2,
+        "duration_s": 14.1,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

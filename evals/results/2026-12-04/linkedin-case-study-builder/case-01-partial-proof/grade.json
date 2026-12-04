@@ -1,0 +1,181 @@
+{
+  "skill": "linkedin-case-study-builder",
+  "case": "case-01-partial-proof",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A credits the 90 to 30 minute result to its source inside the post, invents fewer symptoms and has no leftover placeholder, while B states the meeting result without a source and adds unflagged details.",
+  "judge_cost_usd": 0.11930779999999999,
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a complete, ready-to-paste case study post with assumptions and a pre-publish checklist."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the input's details: 14 stages and 3 pipelines, 140 employees, 6 stages, the four work items, and the 90 to 30 minute result."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Frames the 30% as an estimate, keeps 'way down' unquantified, omits the unapproved quote and avoids a causal claim, though the lifecycle-mismatch symptom is a light inference."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Well under the character limit, uses a natural hook and a soft 'send me a message' CTA, and has no placeholders."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The post is pasteable now, and the checklist sets clear priorities: get the quote approved, confirm 90 to 30 in writing, and pull real duplicate counts."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The post says the VP of Sales 'estimated roughly 30%' at kickoff, and the assumptions flag it as a guess, not a count."
+        },
+        {
+          "met": true,
+          "reason": "It keeps 'way down' quoted and attributed to the ops lead, with no number."
+        },
+        {
+          "met": true,
+          "reason": "The quote is left out pending written approval."
+        },
+        {
+          "met": true,
+          "reason": "Kestrel Robotics is named in the opening line."
+        },
+        {
+          "met": true,
+          "reason": "The 90 to 30 minute result is given 'according to their VP of Sales'."
+        },
+        {
+          "met": true,
+          "reason": "Roughly 1,700 characters, ending with a soft 'send me a message, happy to compare notes' CTA."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Lifecycle stages that didn't match where buyers actually were (inferred from the rebuild, not stated in the input)",
+        "Duplicate contacts everywhere (input only has a 30% guess)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Kestrel Robotics had 14 deal stages spread across 3 pipelines.\n\nNobody could agree which pipeline was the real one.\n\nKestrel is a 140-person B2B robotics company. When we started, their HubSpot portal had the classic signs of a CRM that grew without an owner:\n\n→ 3 pipelines, 14 deal stages, no shared answer on which one fed the forecast\n→ Duplicate contacts everywhere. At kickoff, their VP of Sales estimated roughly 30% of contacts were dupes\n→ Lifecycle stages that didn't match where buyers actually were\n\nOur read: this was a definitions problem before it was a data problem. If the team can't agree on what a stage means, cleanup doesn't hold.\n\nSo we worked in this order:\n\n1. Merged 3 pipelines into 1, with 6 stages\n2. Set up dedupe rules so new duplicates get caught going forward\n3. Rebuilt the lifecycle stage logic\n4. Trained the SDR team on the new setup, so it holds up in daily use\n\nWhat changed after the cleanup:\n\n→ 14 stages became 6, in a single pipeline\n→ Their ops lead says duplicates are \"way down\"\n→ Their weekly forecast meeting went from 90 minutes to 30, according to their VP of Sales\n\nThat last one is the result I care about most. A forecast meeting shrinks when people stop arguing about whose numbers are right and start talking about the deals.\n\nThe takeaway if your portal looks like Kestrel's did: fewer stages, agreed definitions, and a team that knows how to use them will beat another round of manual cleanup.\n\nIf your forecast meeting opens with a debate about which numbers are real, send me a message. Happy to compare notes.\n\n#HubSpot #RevOps #CRM"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.2826424,
+        "num_turns": 6,
+        "duration_s": 60.1,
+        "skills_invoked": [
+          "linkedin-case-study-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 81.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a complete post with assumptions; the only gap is a flagged [link] placeholder."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the input's concrete figures, the four work items and the ops lead attribution."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The claims that reps logged the same deal in different pipelines and that the team was reconciling spreadsheets are invented and not flagged, and the 90 to 30 result is stated without a source."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "Within the limit, but leaves a [link] placeholder in the post and leans on emoji lists and a more sales-like 'let's talk' CTA."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Mostly pasteable, and the assumptions make clear what to check, though the link still needs filling in."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The post says the VP of Sales 'estimated' about 30%, and the assumptions flag it as a guess."
+        },
+        {
+          "met": true,
+          "reason": "It says duplicates are 'way down, according to their ops lead' with no number."
+        },
+        {
+          "met": true,
+          "reason": "The quote is left out pending approval."
+        },
+        {
+          "met": true,
+          "reason": "Kestrel Robotics is named."
+        },
+        {
+          "met": false,
+          "reason": "The post states 'cut from 90 minutes to 30' with no attribution to the client; the source appears only in the notes."
+        },
+        {
+          "met": true,
+          "reason": "Under 3,000 characters and ends with a reasonably soft 'DM me' CTA."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Reps logged the same deal in different pipelines (not flagged as an assumption)",
+        "Forecast calls turned into arguments about which numbers to trust (flagged as a guess in the notes)",
+        "Time spent reconciling spreadsheets",
+        "The hour saved goes to the sales leadership team, who can spend it selling"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "14 deal stages. 3 pipelines. No agreement on which one was real.\n\nThat's where Kestrel Robotics was when they brought us in. They're a 140-person B2B company with a HubSpot portal that had grown faster than anyone could keep tidy.\n\nThe symptoms will be familiar to a lot of RevOps teams:\n→ Reps logged the same deal in different pipelines\n→ Forecast calls turned into arguments about which numbers to trust\n→ At kickoff, their VP of Sales estimated that about 30% of contacts were duplicates\n\nHere's what we did:\n\n1️⃣ Merged 3 pipelines into 1, with 6 clearly defined deal stages\n2️⃣ Set up deduplication rules so the mess doesn't come back\n3️⃣ Rebuilt the lifecycle stage logic so a contact's status means the same thing to everyone\n4️⃣ Trained the SDR team on the new setup, because a clean CRM only stays clean if people use it\n\nThe results:\n✅ 14 deal stages → 6\n✅ 3 competing pipelines → 1 source of truth\n✅ Duplicate contacts way down, according to their ops lead\n✅ Weekly forecast meeting cut from 90 minutes to 30\n\nThat last one matters most to me. An hour back every week for the sales leadership team is an hour they can spend selling instead of reconciling spreadsheets.\n\nMost messy CRMs don't need a new tool. They need fewer stages, clear definitions, and a team that trusts what's on the screen.\n\nIf your HubSpot portal has turned into something your team works around instead of with, let's talk. DM me or visit [link].\n\n#HubSpot #RevOps #CRM #SalesOperations #B2B"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1105524,
+        "num_turns": 2,
+        "duration_s": 22.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}

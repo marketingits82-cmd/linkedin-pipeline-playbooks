@@ -1,0 +1,48 @@
+{
+  "result": "Your profile scores **2 out of 14 (Weak)**. Right now it describes a RevOps generalist. Nothing on it says you clean up HubSpot portals for B2B SaaS companies, and the free portal review doesn't appear anywhere. A visitor who might hire you sees no reason to get in touch.\n\n**Assumptions I made:**\n- Your role isn't linked to a Northbeam Ops company page.\n- Your monthly posts are about RevOps or HubSpot.\n- You have no client results or testimonials you can publish yet.\n- You can't share client names.\n\n## Scorecard\n\n| Section | Score | Evidence |\n|---|---|---|\n| Photo and banner | 1/2 | The headshot is good, but the banner is LinkedIn's default blue with no message. |\n| Headline | 0/2 | It's a list of keywords plus \"Passionate about growth.\" It doesn't say who you help or what result they get. |\n| About | 0/2 | It's three lines of buzzwords. There's no hook, no problem, no proof, and \"Let's connect!\" isn't a real next step. |\n| Featured | 0/2 | It's empty. |\n| Experience | 0/2 | \"Consulting services. HubSpot. CRM.\" is a keyword list with no client type, outcome or proof. |\n| Social proof | 1/2 | You post monthly, but your only two recommendations are from colleagues in 2021, more than three years ago. |\n| Alignment | 0/2 | No section names your buyer or your offer, and there's no visible way to start a conversation. |\n\n**Top 3 fixes:** 1. Headline 2. About 3. Featured\n\n## Headline: pick one\n\n1. `I clean up messy HubSpot portals for B2B SaaS companies (50–300 people) | 40+ portals cleaned | Founder, Northbeam Ops` (118 characters)\n2. `Helping B2B SaaS teams trust their HubSpot data again | Portal cleanup for 50–300 person companies | Founder, Northbeam Ops` (123 characters)\n3. `HubSpot portal cleanup for B2B SaaS companies (50–300 employees) | Ex-RevOps Manager | 40+ portals fixed | Free portal review ↓` (127 characters)\n\nI'd choose **#1**. It's the plainest, and it fits the most proof into the part people see in search results and comments.\n\n## About (draft)\n\n```\nIf your team exports HubSpot to a spreadsheet before every pipeline review, your portal is the problem, not your people.\n\nI fix that. Northbeam Ops cleans up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees.\n\nIt usually looks like this:\n→ Duplicate contacts and companies nobody trusts\n→ Deal stages that mean different things to sales and marketing\n→ Hundreds of properties, workflows, and reports no one owns\n→ A board deck built by hand because the dashboards are wrong\n\nI spent 6 years as a RevOps Manager at two B2B SaaS companies, living inside portals like these. Now I clean them up for a living.\n\nHow we work:\n1. Audit: we map what's in your portal and what's broken.\n2. Clean up: we merge, archive, and rebuild data, pipelines, and properties.\n3. Hand over: your team gets a portal they can keep clean, with documentation.\n\nSo far we've cleaned up more than 40 HubSpot portals.\n[PROOF NEEDED] one client result, e.g. a before/after number or a named client quote you have permission to use\n\nWant to know how messy yours really is?\nBook a free 30-minute portal review. I'll look at your portal with you and tell you the three things I'd fix first. No pitch deck.\n[DETAIL NEEDED] booking link, or \"send me a message with the word REVIEW\"\n```\n\nThe four problems in the list and the three working steps are my guesses at your typical engagement. Change any that don't match your real work. If you have no client result to share yet, delete the `[PROOF NEEDED]` line; \"40+ portals\" can carry the proof on its own.\n\n## Other sections\n\n- **Banner:** Replace the default with one line of text: \"HubSpot portal cleanup for B2B SaaS · 40+ portals cleaned · Free 30-min portal review.\"\n- **Experience (Northbeam Ops):** Link the role to a Northbeam Ops company page, and create the page first if there isn't one. Then use this description: \"We clean up messy HubSpot portals for B2B SaaS companies with 50–300 employees, so sales and marketing can trust their data again. 40+ portals cleaned so far. Start with a free 30-minute portal review: [link].\"\n- **Experience (past roles):** Swap duty bullets like \"Managed CRM\" for what changed because of your work, such as what you rebuilt and what got better. Add numbers only if you know them.\n- **Featured:** Pin up to three items, in this order:\n  1. Your booking link for the portal review.\n  2. A before/after story about one portal cleanup. It can be anonymized.\n  3. A checklist such as \"10 signs your HubSpot portal needs a cleanup.\"\n- **Recommendations:** Ask 3 to 5 of your 40+ portal clients for a recommendation. Ask each one to name the problem you fixed. Client recommendations will do far more for you than old ones from colleagues.\n- **Posting:** Move from monthly to weekly if you can. Write about portal problems you've seen, so the people who read your posts are the same people who book reviews.\n\n**Change first:** the headline and the first two lines of the About. Every comment you leave and every connection request you send shows your headline, so it brings the biggest lift for the least work.\n\n## Checks\n\n- **Lengths:** the headlines are 118, 123 and 127 characters, and the About is 1,267. All are within LinkedIn's limits of 220 and 2,600. The validator says those limits haven't been confirmed by LinkedIn, so check that nothing gets cut off when you paste.\n- **Blocking:** the About has two placeholders left. Add the booking link before you publish. Add a client result or delete that line.\n- **Not checked:** I couldn't check your claims against a saved business profile because you don't have one set up. The \"40+ portals\" and \"6 years\" figures come straight from your message.\n\nFiles are in `linkedin-audit/`:\n- about.txt\n- evaluation.json",
+  "model": "claude-opus-5-5",
+  "cost_usd": 0.2914368,
+  "num_turns": 8,
+  "duration_s": 50.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-profile-optimizer\", \"args\": \"Audit and rewrite profile for Northbeam Ops consultancy (HubSpot portal cleanup for B2B SaaS 50-300 employees, ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-xqrc_s08/ws/.claude/skills/linkedin-profile-optimizer && python3 scripts/profile.py missing --for linkedin-profile-optimizer ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-xqrc_s08/ws && mkdir -p linkedin-audit && cat > linkedin-audit/evaluation.json <<'EOF'\\n{\\n  \\\"subject\\\": \\\"Founder, Northbea..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cat > linkedin-audit/about.txt <<'EOF'\\nIf your team exports HubSpot to a spreadsheet before every pipeline review, your portal is the problem, not..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-xqrc_s08/ws/.claude/skills/linkedin-profile-optimizer && head -c 1500 data/placeholder-markers.json\", \"description\": \"Check p..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-xqrc_s08/ws && sed -i 's/\\\\[PROOF NEEDED: \\\\(.*\\\\)\\\\]/[PROOF NEEDED] \\\\1/; s/\\\\[DETAIL NEEDED: \\\\(.*\\\\)\\\\]/[DETAIL NEEDED] \\\\..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-profile-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-01-generic-consultant",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 51.7
+}

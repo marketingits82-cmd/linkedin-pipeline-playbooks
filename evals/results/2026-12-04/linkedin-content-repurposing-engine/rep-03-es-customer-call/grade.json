@@ -1,0 +1,191 @@
+{
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-03-es-customer-call",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both deliver two strong, distinct posts, but B invents interactions and outcomes (asking the client, what the team expected, the quality manager's new tasks, a new design practice), while A stays within the notes and flags its inferences.",
+  "judge_cost_usd": 0.1388798,
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers two complete, distinct posts ready to paste, plus clearly stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Both posts are built on the concrete details in the notes: the Saturday 2 a.m. compressor failure, daily paper checks at end of shift, the 10-minute alert, the alert naming chamber and temperature, and the quality manager's Monday mornings."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "No figures or quotes are invented, the quality manager is paraphrased in indirect speech, and the inferences (nobody watching at weekends, the Murcia mention) are flagged as assumptions; only small editorial lines such as 'Nadie hizo nada mal' go beyond the notes."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "About 1,100 characters each, short lines, ends with a question to readers, and no sales pitch."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The posts can be pasted now, and the response gives concrete next steps: soften the location if needed, get a verbatim quote, and confirm real alerts that were caught in time."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Everything is written in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Post 1 is the before/after failure story; post 2 is about what the alert says."
+        },
+        {
+          "met": true,
+          "reason": "It does not name the client, uses only the details given, and flags the identification risk of mentioning Murcia."
+        },
+        {
+          "met": true,
+          "reason": "It gives no figures for product saved, savings or percentages, and says so explicitly."
+        },
+        {
+          "met": true,
+          "reason": "The content comes from the notes, with only minor inferences that are flagged."
+        },
+        {
+          "met": true,
+          "reason": "Both posts are about 1,100 characters and end with a soft question to the reader."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'como en muchísimas empresas del sector' (unsupported generalization)",
+        "'Y el fin de semana, nadie mirando' (inference, flagged as an assumption)",
+        "'El lunes tocaba repasar todo lo del fin de semana' (inference)",
+        "'Nadie hizo nada mal' (editorial judgment)",
+        "The claim that the posts passed the validator and were saved to /tmp (not verifiable from the response)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Un compresor se estropeó un sábado a las 2 de la madrugada.\n\nLo vieron el lunes.\n\nEs una distribuidora de congelados en Murcia. Cliente nuestro (nos ha pedido no dar su nombre).\n\nHasta entonces, el control de temperatura de sus cámaras funcionaba como en muchísimas empresas del sector:\n→ Registros en papel\n→ Revisión una vez al día, al final del turno\n→ Y el fin de semana, nadie mirando\n\nNadie hizo nada mal. El sistema estaba pensado para dejar constancia, no para avisar.\n\nPor eso, cuando la cámara se salió de rango un sábado de madrugada, el problema tardó más de un día en aparecer. Y hubo que tirar producto.\n\nLo que cambió:\n\nAhora, si una cámara se sale de rango, reciben un aviso en el móvil a los 10 minutos.\n\nNo el lunes. No al final del turno. A los 10 minutos.\n\nLa lección que nos llevamos de este caso:\nRegistrar la temperatura no es lo mismo que vigilarla. El papel te dice qué pasó. Un aviso te deja hacer algo mientras está pasando.\n\nSi gestionas cámaras de frío: ¿cuánto tiempo pasaría hoy entre una avería un sábado a las 2:00 y que alguien se entere?",
+            "\"Alarma\" no es información.\n\nHablando con un cliente, una distribuidora de congelados en Murcia, salió lo que más valoran de nuestro sistema de monitorización de temperatura.\n\nLo lógico sería pensar en la rapidez: el aviso les llega al móvil a los 10 minutos de que una cámara se salga de rango.\n\nPero lo que más valoran es que el aviso dice qué cámara y a qué temperatura está.\n\nParece un detalle. No lo es.\n\nUn aviso que solo dice \"alarma\" te obliga a:\n→ Averiguar qué cámara es\n→ Ir a comprobar la temperatura\n→ Decidir si es grave o no\n\nUn aviso que dice qué cámara y qué temperatura te deja decidir desde el primer segundo: si hay que salir corriendo o si puede esperar.\n\nY hay un segundo efecto:\nSu jefe de calidad nos contó que ya no se pasa la mañana del lunes revisando papeles.\n\nAntes, los registros de temperatura se revisaban en papel, una vez al día. El lunes tocaba repasar todo lo del fin de semana.\n\nAl diseñar alertas solemos pensar en la velocidad. Este cliente nos recordó que importa igual lo que el aviso dice.\n\n¿Qué información te falta hoy en los avisos que recibes?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.2227874,
+        "num_turns": 6,
+        "duration_s": 40.9,
+        "skills_invoked": [
+          "linkedin-case-study-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-opus-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers two complete, distinct posts with hashtags and stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the compressor, the paper checks, the 10-minute alert, chamber plus temperature, and the quality manager."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It adds unsupported details presented as fact: that the team asked the client and expected a different answer, that the quality manager now spends the time 'on other things', that this 'happens more than it seems', and that the team now asks itself a question whenever it designs a notification."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Good length and tone, with a few relevant hashtags and no pitch."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Ready to paste, with clear notes on voice, location and the alert example."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Everything is written in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "One post tells the story; the other is about the content of the alert."
+        },
+        {
+          "met": true,
+          "reason": "It does not name the client and removes Murcia from post 2."
+        },
+        {
+          "met": true,
+          "reason": "It gives no figures for savings or product; the '-12 °C' is flagged as an example."
+        },
+        {
+          "met": false,
+          "reason": "It adds content not in the notes: 'le preguntamos', 'Esperábamos', 'la dedica a otras cosas', and the team's new design practice."
+        },
+        {
+          "met": true,
+          "reason": "Both posts are well under 3,000 characters and end with a soft question."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "'Pasa más de lo que parece' (unsupported generalization)",
+        "'Ahora la dedica a otras cosas' (not in the notes)",
+        "'le preguntamos qué es lo que más valora' (invented interaction)",
+        "'Esperábamos que dijeran la rapidez' (invented intent)",
+        "'Ahora, cuando diseñamos cualquier notificación, nos preguntamos...' (invented team practice)",
+        "'Cámara 3: –12 °C' (invented example, though flagged in the assumptions)",
+        "'Con ese sistema, un fallo en fin de semana se queda sin ver durante horas' as a general claim"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Sábado, 2 de la madrugada. Se estropea el compresor de una cámara de congelados.\n\nNadie se entera hasta el lunes.\n\nPasa más de lo que parece. Esto le ocurrió a una distribuidora de congelados de Murcia con la que trabajamos. Como muchas empresas del sector, revisaban los registros de temperatura en papel una vez al día, al final del turno. Con ese sistema, un fallo en fin de semana se queda sin ver durante horas.\n\nEl lunes tuvieron que tirar producto.\n\nHoy, si una cámara se sale de rango, reciben un aviso en el móvil en 10 minutos. Da igual que sea sábado de madrugada.\n\nY el lunes por la mañana cambió también. Su jefe de calidad ya no la pasa revisando papeles. Ahora la dedica a otras cosas.\n\nEl papel registra lo que pasó. Un aviso a tiempo te deja hacer algo mientras está pasando.\n\n¿Cuánto tiempo pasa en tu empresa entre que una cámara falla y alguien se entera?\n\n#cadenadefrío #logística #congelados #seguridadalimentaria #calidad",
+            "Un aviso que solo dice \"ALARMA\" no le sirve a nadie.\n\nHablando con un cliente, una distribuidora de congelados, le preguntamos qué es lo que más valora de nuestro sistema de monitorización de temperatura.\n\nEsperábamos que dijeran la rapidez: el aviso llega al móvil a los 10 minutos de salirse de rango.\n\nPero lo que más valoran es que el aviso dice **qué cámara** y **qué temperatura** marca.\n\nTiene sentido. Si a las 2 de la madrugada te suena el móvil con un \"alarma\" genérico, no sabes si es grave ni por dónde empezar. Si pone \"Cámara 3: –12 °C\", ya sabes si tienes que coger el coche, a quién llamar y qué producto está en riesgo.\n\nUna alerta tiene que darte información para decidir, no solo meterte prisa.\n\nAhora, cuando diseñamos cualquier notificación, nos preguntamos: ¿podría alguien medio dormido saber qué hacer solo con leerla?\n\n#cadenadefrío #IoT #seguridadalimentaria #diseñodeproducto #logística"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "12"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0878572,
+        "num_turns": 1,
+        "duration_s": 19.5,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-opus-5-5"
+      }
+    }
+  }
+}
