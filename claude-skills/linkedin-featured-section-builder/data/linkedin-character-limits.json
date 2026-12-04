@@ -1,0 +1,135 @@
+{
+  "last_verified": "2026-12-04",
+  "notes": "Mirror of linkedin-character-limits.md. Field ids match the ID column of the Markdown tables. max is null when no reliable working value exists; scripts must skip the length check for those fields.",
+  "fields": {
+    "post": {
+      "label": "Feed post",
+      "max": 3000,
+      "unit": "characters",
+      "status": "confirmed",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a528176/",
+      "note": "Use only the space the idea needs."
+    },
+    "article": {
+      "label": "Article",
+      "max": 125000,
+      "unit": "characters",
+      "status": "confirmed",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a522483/differences-between-posting-updates-and-publishing?lang=en",
+      "note": "Structure long articles with clear sections."
+    },
+    "connection_note_basic": {
+      "label": "Basic connection note",
+      "max": 200,
+      "unit": "characters",
+      "status": "confirmed",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a563153/personalize-invitations-to-connect?lang=en",
+      "note": "Safest default when the account type is unknown."
+    },
+    "connection_note_premium": {
+      "label": "Premium connection note",
+      "max": 300,
+      "unit": "characters",
+      "status": "confirmed",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6239760",
+      "note": "Only on documented Premium surfaces. Use only if the user confirms the live counter shows it."
+    },
+    "inmail_subject": {
+      "label": "InMail subject",
+      "max": 200,
+      "unit": "characters",
+      "status": "confirmed",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a546814/purchasing-and-sending-an-inmail?lang=en",
+      "note": ""
+    },
+    "inmail_body": {
+      "label": "InMail body",
+      "max": 2000,
+      "unit": "characters",
+      "status": "confirmed",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a546814/purchasing-and-sending-an-inmail?lang=en",
+      "note": ""
+    },
+    "profile_headline": {
+      "label": "Personal profile headline",
+      "max": 220,
+      "unit": "characters",
+      "status": "to_verify",
+      "source": null,
+      "note": "Working limit. Confirm in the live field."
+    },
+    "profile_about": {
+      "label": "Personal profile About section",
+      "max": 2600,
+      "unit": "characters",
+      "status": "to_verify",
+      "source": null,
+      "note": "Working limit. Confirm in the live field."
+    },
+    "comment": {
+      "label": "Comment",
+      "max": 1000,
+      "unit": "characters",
+      "status": "to_verify",
+      "source": null,
+      "note": "Working limit. Confirm in the live field."
+    },
+    "company_page_tagline": {
+      "label": "Page tagline",
+      "max": 120,
+      "unit": "characters",
+      "status": "to_verify",
+      "source": "https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/creating-your-tagline",
+      "note": "LinkedIn Learning, not LinkedIn Help. LinkedIn Help does not publish this limit."
+    },
+    "company_page_description": {
+      "label": "Page description (About overview)",
+      "max": 2000,
+      "unit": "characters",
+      "status": "to_verify",
+      "source": "https://www.linkedin.com/learning/growing-your-business-with-linkedin-pages-22873022/about-overview-and-company-description",
+      "note": "LinkedIn Learning, not LinkedIn Help. LinkedIn Help does not publish this limit."
+    },
+    "company_page_specialties": {
+      "label": "Page specialties",
+      "max": 20,
+      "unit": "items",
+      "status": "to_verify",
+      "source": null,
+      "note": "Widely reported count. No official source."
+    },
+    "company_page_specialty": {
+      "label": "One Page specialty",
+      "max": null,
+      "unit": "characters",
+      "status": "to_verify",
+      "source": null,
+      "note": "Not documented. Third-party sources conflict."
+    },
+    "company_page_cta_button": {
+      "label": "Page call-to-action button",
+      "max": null,
+      "unit": "choice",
+      "options": ["Visit website", "Contact us", "Learn more", "Sign up", "Register", "Give", "Volunteer", "Request demo", "Buy now", "Request services"],
+      "status": "confirmed",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a5970273",
+      "note": "Label chosen from a list, not free text. LinkedIn Help does not say the list is exhaustive."
+    },
+    "featured_title": {
+      "label": "Featured item title",
+      "max": null,
+      "unit": "characters",
+      "status": "to_verify",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a550399",
+      "note": "LinkedIn Help confirms the field exists but states no limit."
+    },
+    "featured_description": {
+      "label": "Featured item description",
+      "max": null,
+      "unit": "characters",
+      "status": "to_verify",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a550399",
+      "note": "LinkedIn Help confirms the field exists but states no limit."
+    }
+  }
+}

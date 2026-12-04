@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rubric.schema.json",
+  "title": "Scoring rubric",
+  "description": "A rubric turns judgment into repeatable scores. Claude picks one level per criterion and writes the evidence; score.py does the arithmetic, the tier, and the order of fixes. Each criterion uses either max_points (level points are absolute) or weight (level points are multiplied by the weight). Validated with schema_lite.py plus semantic checks in score.py.",
+  "type": "object",
+  "required": ["id", "name", "version", "criteria", "tiers"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"$ref": "#/$defs/identifier"},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "description": {"type": "string"},
+    "source_skill": {"description": "The skill whose method this rubric encodes.", "type": "string"},
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/criterion"}
+    },
+    "tiers": {
+      "description": "Named ranges on the percentage of the maximum score. The tier with the highest min_percent that the score reaches wins. One tier must have min_percent 0.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "min_percent"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "min_percent": {"type": "number", "minimum": 0, "maximum": 100},
+          "meaning": {"description": "What the user should do with an item in this tier.", "type": "string"}
+        }
+      }
+    },
+    "hard_disqualifiers": {
+      "description": "Conditions that force the disqualified tier whatever the score. Claude reports them with evidence in the evaluation.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "descriptor"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/identifier"},
+          "descriptor": {"type": "string", "minLength": 1},
+          "example": {"type": "string"}
+        }
+      }
+    },
+    "disqualified_tier": {
+      "description": "Tier name forced by a hard disqualifier. Defaults to the tier with the lowest min_percent.",
+      "type": "string",
+      "minLength": 1
+    },
+    "gates": {
+      "description": "Caps that stop a strong criterion from compensating a weak one. If a criterion scores at or below max_level_points, the result can be no better than the given tier.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["criterion", "max_level_points", "tier"],
+        "additionalProperties": false,
+        "properties": {
+          "criterion": {"$ref": "#/$defs/identifier"},
+          "max_level_points": {"type": "number", "minimum": 0},
+          "tier": {"type": "string", "minLength": 1},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "fix_priority": {
+      "description": "Criterion ids in the order fixes should be suggested when two fixes would gain the same points.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/identifier"},
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "criterion": {
+      "type": "object",
+      "required": ["id", "name", "levels"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/identifier"},
+        "name": {"type": "string", "minLength": 1},
+        "description": {"type": "string"},
+        "max_points": {"type": "number", "minimum": 0},
+        "weight": {"type": "number", "minimum": 0},
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["points", "descriptor", "example"],
+            "additionalProperties": false,
+            "properties": {
+              "points": {"type": "number", "minimum": 0},
+              "descriptor": {"description": "What must be observably true to earn this level.", "type": "string", "minLength": 1},
+              "example": {"type": "string", "minLength": 1},
+              "when_no_data": {"description": "True for a level to use when the data for this criterion is not available.", "type": "boolean"}
+            }
+          }
+        }
+      },
+      "oneOf": [
+        {"required": ["max_points"]},
+        {"required": ["weight"]}
+      ]
+    }
+  }
+}

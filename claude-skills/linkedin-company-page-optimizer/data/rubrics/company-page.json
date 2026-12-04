@@ -1,0 +1,176 @@
+{
+  "id": "company-page",
+  "name": "LinkedIn Company Page audit",
+  "version": 1,
+  "source_skill": "linkedin-company-page-optimizer",
+  "description": "Seven areas scored 0, 1, or 2, for a total out of 14. Every descriptor names something a reviewer can see on the page or in its analytics. The activity thresholds are this rubric's working standard, not LinkedIn benchmarks.",
+  "criteria": [
+    {
+      "id": "completeness",
+      "name": "Completeness",
+      "description": "Logo, cover image, website, industry, size, location, description, specialties, and CTA button.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "Three or more of these are missing or clearly out of date: logo, cover image, website, industry, company size, location, About description, specialties, CTA button.",
+          "example": "Default grey cover, no website link, no specialties, and the About field is empty."
+        },
+        {
+          "points": 1,
+          "descriptor": "One or two of the listed fields are missing or out of date; everything else is filled in.",
+          "example": "All fields present except specialties, and the cover image still announces a webinar from last year."
+        },
+        {
+          "points": 2,
+          "descriptor": "Every listed field is filled in, and nothing visible contradicts the current company (old name, old offer, wrong size, dead link).",
+          "example": "Logo, current cover, working website, industry, size, location, About, five specialties, and a Visit website button that loads."
+        }
+      ]
+    },
+    {
+      "id": "positioning",
+      "name": "Positioning",
+      "description": "What the tagline and the first lines of About say before any click.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The tagline and the first two lines of About do not name a buyer or a problem; they describe the company in general terms (mission, history, adjectives).",
+          "example": "Tagline: \"Innovative solutions for a changing world.\" About opens with the founding year."
+        },
+        {
+          "points": 1,
+          "descriptor": "The tagline or the first two lines name the buyer or the problem, but not both, or they give no outcome or difference.",
+          "example": "Tagline: \"Accounting software for growing companies.\" The buyer is vague and no outcome is stated."
+        },
+        {
+          "points": 2,
+          "descriptor": "The tagline and the first two lines of About together name the buyer, the problem, the outcome, and one concrete difference in the approach.",
+          "example": "Tagline: \"Close the books in five days, not twelve, for multi-entity finance teams.\" About line two explains nightly intercompany reconciliation."
+        }
+      ]
+    },
+    {
+      "id": "discoverability",
+      "name": "Discoverability",
+      "description": "Whether the terms a buyer would search for appear in the fields LinkedIn shows and indexes.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The main category term a buyer would search for (for example \"month-end close software\") does not appear in the tagline, About, or specialties.",
+          "example": "A close-software page whose specialties are \"Excellence, Teamwork, Innovation\"."
+        },
+        {
+          "points": 1,
+          "descriptor": "The main category term appears in one of tagline, About, or specialties, but specialties are missing, generic, or repeat the company name.",
+          "example": "About mentions \"financial close\" once; specialties are empty."
+        },
+        {
+          "points": 2,
+          "descriptor": "The main category term appears naturally in the tagline or the first lines of About, and specialties list at least three accurate buyer search terms without keyword stuffing.",
+          "example": "Specialties: month-end close, intercompany reconciliation, audit readiness, multi-entity accounting."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "name": "Trust",
+      "description": "Whether claims on the page are backed by specific, checkable proof.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The page makes claims (leading, best, trusted by many) with no named customer, number, certification, or link that supports them.",
+          "example": "\"The leading platform trusted by finance teams everywhere.\" Nothing else."
+        },
+        {
+          "points": 1,
+          "descriptor": "At least one specific proof point appears (a named customer, a number with its context, a certification), but unsupported superlatives remain next to it.",
+          "example": "Mentions SOC 2 Type II, but also calls itself \"world-class\" and \"the best in the industry\"."
+        },
+        {
+          "points": 2,
+          "descriptor": "Every claim on the page is backed by a specific proof point the user can verify, and there are no unsupported superlatives.",
+          "example": "\"Northwind Parcel cut its close from 12 to 5 business days\" with a link to the case study, plus SOC 2 Type II."
+        }
+      ]
+    },
+    {
+      "id": "conversion",
+      "name": "Conversion",
+      "description": "Whether the right visitor has one clear next step.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "No call to action anywhere on the page, or the CTA button and About point to different, competing actions.",
+          "example": "CTA button says Follow; About ends with \"contact us, see our blog, or join our newsletter\"."
+        },
+        {
+          "points": 1,
+          "descriptor": "There is one next step, but it is generic (Learn more, Visit website) or does not match what this visitor would want next.",
+          "example": "Visit website button to the home page; About ends with \"Learn more on our site.\""
+        },
+        {
+          "points": 2,
+          "descriptor": "One specific next step that fits the buyer's intent, stated in About and matched by the CTA button or link.",
+          "example": "About ends with \"Book a 20-minute close diagnostic\" and the Visit website button opens the diagnostic page."
+        }
+      ]
+    },
+    {
+      "id": "consistency",
+      "name": "Consistency",
+      "description": "Whether the company page, founder profiles, website, and posts tell the same story.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The company page and the website or founder profiles describe a different buyer, offer, or category.",
+          "example": "The page says \"HR software\"; the website and the founder's headline sell month-end close."
+        },
+        {
+          "points": 1,
+          "descriptor": "Same buyer and offer across sources, but the wording, main outcome, or proof differs enough that a visitor could be unsure.",
+          "example": "The page promises a five-day close; the founder's headline says \"helping CFOs scale\"."
+        },
+        {
+          "points": 2,
+          "descriptor": "The company page, the website, and the founders' headlines name the same buyer, offer, and main outcome.",
+          "example": "All three lead with closing the books in five days for multi-entity finance teams."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "name": "Activity",
+      "description": "Use the analytics thresholds when the page analytics are available (posts per week and engagement rate over the last 90 days). Without analytics, use the visible-feed version of the same level and say so in the evidence. Engagement rate is reactions, comments, reposts, and clicks divided by impressions.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "With analytics: fewer than two posts a month on average over the last 90 days. Without analytics: no post visible in the last 30 days.",
+          "example": "Last post is a holiday greeting from four months ago."
+        },
+        {
+          "points": 1,
+          "descriptor": "With analytics: at least two posts a month, but under one a week or an engagement rate under 2 percent. Without analytics: at least one post in the last 30 days, but most posts are announcements or reshares that show no expertise or proof.",
+          "example": "Three posts last month: a hiring post, an event photo, and a reshare."
+        },
+        {
+          "points": 2,
+          "descriptor": "With analytics: at least one post a week on average and an engagement rate of 2 percent or more. Without analytics: at least four posts in the last 30 days, and at least two of them show expertise, proof, or a point of view.",
+          "example": "Weekly posts that include a close checklist, a customer result, and an opinion on audit prep."
+        }
+      ]
+    }
+  ],
+  "tiers": [
+    {"name": "Strong", "min_percent": 78, "meaning": "11 to 14 points. Maintain it and fix the remaining gaps."},
+    {"name": "Needs work", "min_percent": 50, "meaning": "7 to 10 points. Fix the top three gaps before running campaigns to the page."},
+    {"name": "Weak", "min_percent": 0, "meaning": "0 to 6 points. Rewrite the conversion layer first."}
+  ],
+  "fix_priority": ["positioning", "conversion", "trust", "completeness", "discoverability", "consistency", "activity"]
+}
