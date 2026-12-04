@@ -141,7 +141,7 @@ Cada script:
 
 ### B-30. Script validador
 
-**Depende de:** A-02, A-03, A-04, B-10, B-31. También B-10: la comprobación contra el perfil lee el JSON del perfil según `profile.schema.json`, sin depender de B-11, que se hace en paralelo.
+**Depende de:** A-02, A-03, A-04, B-10, B-31. La comprobación contra el perfil lee el JSON del perfil según `profile.schema.json`, sin depender de B-11, que se hace en paralelo.
 **Archivos:** nuevo `shared/scripts/validate.py`, `shared/tests/test_validate.py`, fixtures en `shared/tests/fixtures/validate/`.
 
 **Hacer:**
