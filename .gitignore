@@ -1,0 +1,6 @@
+# The user's profile holds private data and never belongs in the repository.
+linkedin-profile.json
+
+# Python
+__pycache__/
+*.pyc

@@ -8,8 +8,18 @@ Contributions that make a playbook clearer, safer, more accurate, or easier to u
 - `prompts/` contains standalone prompt packs.
 - `templates/` contains copy-and-adapt structures.
 - `references/` contains source-linked, time-sensitive reference material.
+- `shared/` is the single source for scripts and data that skills use. See [shared/README.md](shared/README.md).
+- `tools/` contains repository tools, such as the shared-file sync and the repository checks.
+- `plan/` contains the improvement plan and the status of its tickets.
 
 Do not add a README inside every skill folder. Keep the skill's operating instructions in `SKILL.md`. Add a supporting file only when the skill explicitly references it and Claude should load it conditionally.
+
+## Shared code
+
+1. Edit scripts and data in `shared/` (or the JSON files in `references/`), never the copies inside a skill's `scripts/` or `data/` folder.
+2. List the files a skill uses in `shared/manifest.d/<skill>.json`.
+3. Run `python3 tools/sync_shared.py` and commit the copies with your change.
+4. Before pushing, run `python3 tools/check_repo.py`, `python3 tools/sync_shared.py --check`, and the tests in `shared/tests` and `tools/tests`.
 
 ## Skill requirements
 
