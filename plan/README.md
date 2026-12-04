@@ -94,9 +94,18 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 | C-63 | hecho | Notas validadas contra 200 caracteres salvo confirmación de 300; DMs, InMail y respuestas públicas validados (frases vacías, presión de venta, huecos) |
 | C-64 | hecho | Posts validados contra 3.000 caracteres; el case study builder avisa de cifras y clientes fuera de `proof` y ofrece guardar pruebas nuevas. Mejores posts por tasa de interacción si el usuario da analíticas; lector pendiente de B-41 |
 | C-65 | hecho | Requisitos (`python3` 3.9+), instalación con `scripts/` y `data/`, perfil (`init`, `check`, orden de búsqueda, privacidad), primera auditoría y cada script con un ejemplo ejecutable. Recorrido de persona nueva hecho en un `HOME` vacío |
-| D-50 | pendiente | |
+| D-50 | hecho | `evals/`: 39 casos ficticios (3 por skill, uno en español), cada uno con y sin skills en sesiones `claude -p` aisladas; juez ciego más validador, cifras sin respaldo y repetibilidad. Resultados del 2026-12-04: 84,3 sin skills y 95,9 con ellas. Sin mejora clara: about writer, DM writer y content engine. Featured no repite la misma nota. Coste aproximado: 24 USD en ejecuciones y juez |
 | D-51 | pendiente | Necesita B-41 |
 | D-52 | pendiente | Opcional |
+
+### Propuestas tras D-50 (pendientes de decisión del usuario)
+
+Salen de los resultados de `evals/` y no son tickets todavía:
+
+- Afinar los descriptores de nivel de `featured-asset.json`: en las dos repeticiones, uno o dos elementos cambiaron entre Improve y Keep.
+- `linkedin-dm-writer`: cuando se pide una plantilla para envíos masivos, avisar del riesgo y proponer segmentar, en lugar de añadir una cadencia automática (caso `dm-02`).
+- `linkedin-about-section-writer`: marcar como suposición cualquier detalle biográfico que no esté en el perfil (caso `about-02`).
+- `linkedin-content-repurposing-engine`: en notas de una llamada con un cliente se activó el case study builder (caso `rep-03`); revisar las descripciones si se quiere separar mejor.
 
 ## Bloques
 
@@ -122,7 +131,7 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 | 4 | B-25 | **Hecho** |
 | 5 | C-60, C-61, C-62, C-63, C-64 | **Hecho** |
 | 6 | C-65 | **Hecho** |
-| 7 | D-50, D-51, D-52 | D-52 es opcional |
+| 7 | D-50, D-51, D-52 | D-50 **hecho**. D-51 espera B-41; D-52 es opcional y necesita páginas de competidores |
 | Bloqueado | B-41 | Necesita un export real de analíticas (ver decisiones) |
 
 Dependencias principales:
