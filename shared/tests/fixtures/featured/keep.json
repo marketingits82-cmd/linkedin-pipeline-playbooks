@@ -1,0 +1,40 @@
+{
+  "description": "Relevant, proven, clear case study with one next step. Expected Keep.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Case study PDF: Northwind Parcel (fictional) close in five days",
+    "criteria": {
+      "icp_relevance": {
+        "level": 2,
+        "evidence": "Written for multi-entity finance teams and the month-end close problem."
+      },
+      "clarity": {
+        "level": 2,
+        "evidence": "Title \"How Northwind Parcel closes in 5 days\"; description says it is a two-page PDF for Controllers."
+      },
+      "evidence": {
+        "level": 2,
+        "evidence": "Cites the 12 to 5 business day result, listed in the profile proof with public permission."
+      },
+      "freshness": {
+        "level": 1,
+        "evidence": "Accurate, but published 14 months ago and still shows the previous logo."
+      },
+      "next_step": {
+        "level": 2,
+        "evidence": "Ends with \"Book a 20-minute close diagnostic\", the user's CTA."
+      }
+    },
+    "rubric": "featured-asset"
+  },
+  "expected": {
+    "total": 9,
+    "max_total": 10,
+    "percent": 90.0,
+    "tier": "Keep",
+    "tier_reason": "score",
+    "top_fixes": [
+      "freshness"
+    ]
+  }
+}

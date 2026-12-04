@@ -1,0 +1,157 @@
+{
+  "id": "featured-asset",
+  "name": "LinkedIn Featured asset review",
+  "version": 1,
+  "source_skill": "linkedin-featured-section-builder",
+  "description": "Scores one candidate Featured item on five criteria, 0 to 2 each, for a total out of 10, and turns the score into Keep, Improve, or Remove. Engagement (reactions, comments, views) is deliberately not a criterion: high engagement never compensates for low ICP relevance. The gates enforce this: an item with no ICP relevance is Remove and an item with partial relevance can be no better than Improve, whatever its other scores. Missing (an asset the sequence needs but does not have) is decided when building the sequence, not by this score.",
+  "criteria": [
+    {
+      "id": "icp_relevance",
+      "name": "ICP relevance",
+      "description": "Would the ideal buyer care about this item?",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The topic or audience is not the user's ICP or the problem the offer solves.",
+          "example": "A viral post about the founder's marathon, for a profile that sells close software to Controllers."
+        },
+        {
+          "points": 1,
+          "descriptor": "Related to the user's field, but aimed at a broader or adjacent audience, or touches the buyer's problem only in passing.",
+          "example": "A general post on finance careers that mentions month-end close once."
+        },
+        {
+          "points": 2,
+          "descriptor": "Built for the ICP: names the buyer's role or situation and the problem the offer solves.",
+          "example": "\"The five-day close checklist for multi-entity finance teams.\""
+        }
+      ]
+    },
+    {
+      "id": "clarity",
+      "name": "Clarity before the click",
+      "description": "What the visitor knows from the title, description, and thumbnail alone.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The title and description do not say what the item is or what the visitor gets; vague labels such as \"Learn more\" or \"Check this out\", or an auto-generated title.",
+          "example": "Title: \"Check this out!\" with the default link preview."
+        },
+        {
+          "points": 1,
+          "descriptor": "The title says what the item is, but not who it is for or what the visitor gets from it.",
+          "example": "Title: \"Our webinar recording.\""
+        },
+        {
+          "points": 2,
+          "descriptor": "The title and description together say what the item is, who it is for, and what the visitor gets, so the click matches the expectation.",
+          "example": "Title: \"Close checklist for multi-entity teams.\" Description: \"The 23 steps we use to close in five days. PDF, no sign-up.\""
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "Evidence strength",
+      "description": "How well the item supports its claims with checkable proof. Check claims against the proof list in the user's profile when there is one.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "Makes claims or promises with no proof, or uses a customer name, quote, or number that is unverified or lacks permission.",
+          "example": "\"We help companies save thousands of hours\" with no source."
+        },
+        {
+          "points": 1,
+          "descriptor": "Shows expertise through a method, framework, or point of view, but no verified result, customer, or number.",
+          "example": "A clear explanation of how nightly reconciliation works, with no customer outcome."
+        },
+        {
+          "points": 2,
+          "descriptor": "Contains at least one verified, permissioned proof point: a named or anonymized customer result, a number with its context, or a certification.",
+          "example": "Case study: Northwind Parcel (fictional) cut its close from 12 to 5 business days, with permission to name them."
+        }
+      ]
+    },
+    {
+      "id": "freshness",
+      "name": "Freshness",
+      "description": "Whether the content still reflects the current offer, numbers, and dates.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "Refers to an old offer, product name, price, role, or number that is no longer true.",
+          "example": "A launch post for a product that has since been renamed."
+        },
+        {
+          "points": 1,
+          "descriptor": "Still accurate, but older than 12 months, or shows dated details (old branding, year-specific references) that make it look stale.",
+          "example": "An accurate guide published two years ago with the previous logo."
+        },
+        {
+          "points": 2,
+          "descriptor": "Published or reviewed in the last 12 months, and everything in it matches the current offer and numbers.",
+          "example": "A case study updated last quarter with current figures."
+        }
+      ]
+    },
+    {
+      "id": "next_step",
+      "name": "Next-step value",
+      "description": "Whether the item moves the right visitor toward a conversation.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "No next step after the item, or the next step leads away from the user's offer.",
+          "example": "A reshared industry article that ends on the publisher's site."
+        },
+        {
+          "points": 1,
+          "descriptor": "Offers a next step, but a generic or high-friction one (follow, sign up for everything, book a sales demo cold).",
+          "example": "A post that ends with \"Follow me for more.\""
+        },
+        {
+          "points": 2,
+          "descriptor": "Ends with one specific, low-friction next step that fits the user's CTA.",
+          "example": "The checklist ends with \"Want us to run it on your last close? Book a 20-minute diagnostic.\""
+        }
+      ]
+    }
+  ],
+  "tiers": [
+    {"name": "Keep", "min_percent": 80, "meaning": "8 to 10 points with full ICP relevance. Accurate, current, useful, and aligned: keep it as is."},
+    {"name": "Improve", "min_percent": 50, "meaning": "5 to 7 points, or partial ICP relevance. Strategically useful, but fix the title, description, proof, format, or destination first."},
+    {"name": "Remove", "min_percent": 0, "meaning": "0 to 4 points, no ICP relevance, or a broken or expired item. Take it out of Featured."}
+  ],
+  "hard_disqualifiers": [
+    {
+      "id": "broken_destination",
+      "descriptor": "The link or file does not open, or a logged-out visitor cannot see it.",
+      "example": "The Featured link returns a page-not-found error."
+    },
+    {
+      "id": "expired_offer",
+      "descriptor": "Promotes an offer, event, or deadline that has passed.",
+      "example": "Registration for a webinar that took place last spring."
+    }
+  ],
+  "disqualified_tier": "Remove",
+  "gates": [
+    {
+      "criterion": "icp_relevance",
+      "max_level_points": 0,
+      "tier": "Remove",
+      "reason": "no ICP relevance; engagement does not compensate"
+    },
+    {
+      "criterion": "icp_relevance",
+      "max_level_points": 1,
+      "tier": "Improve",
+      "reason": "only partial ICP relevance; it cannot be Keep"
+    }
+  ],
+  "fix_priority": ["icp_relevance", "evidence", "clarity", "next_step", "freshness"]
+}

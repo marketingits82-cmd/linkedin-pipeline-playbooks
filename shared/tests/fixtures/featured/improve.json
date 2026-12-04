@@ -1,0 +1,42 @@
+{
+  "description": "Relevant checklist with a vague title and no verified result. Expected Improve.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Link: month-end close checklist (fictional)",
+    "criteria": {
+      "icp_relevance": {
+        "level": 2,
+        "evidence": "A close checklist for multi-entity teams, the ICP's exact problem."
+      },
+      "clarity": {
+        "level": 0,
+        "evidence": "Title is \"Check this out!\" with the default link preview."
+      },
+      "evidence": {
+        "level": 1,
+        "evidence": "Explains the 23-step method; no customer result or number."
+      },
+      "freshness": {
+        "level": 2,
+        "evidence": "Updated two months ago; matches the current offer."
+      },
+      "next_step": {
+        "level": 1,
+        "evidence": "Ends with \"Follow me for more\"."
+      }
+    },
+    "rubric": "featured-asset"
+  },
+  "expected": {
+    "total": 6,
+    "max_total": 10,
+    "percent": 60.0,
+    "tier": "Improve",
+    "tier_reason": "score",
+    "top_fixes": [
+      "clarity",
+      "evidence",
+      "next_step"
+    ]
+  }
+}

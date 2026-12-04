@@ -1,0 +1,42 @@
+{
+  "description": "Viral post with high engagement but off-ICP. Its 60 percent score would be Improve; the relevance gate makes it Remove.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Post: the founder's marathon story (fictional, 4,000 reactions)",
+    "criteria": {
+      "icp_relevance": {
+        "level": 0,
+        "evidence": "About running a marathon; nothing about finance teams or the close. High engagement is not a criterion."
+      },
+      "clarity": {
+        "level": 2,
+        "evidence": "The first line and image make clear it is a personal story about finishing a marathon."
+      },
+      "evidence": {
+        "level": 1,
+        "evidence": "Shares a point of view on discipline; no proof related to the offer."
+      },
+      "freshness": {
+        "level": 2,
+        "evidence": "Posted last month."
+      },
+      "next_step": {
+        "level": 1,
+        "evidence": "Ends with \"Follow for more stories\"."
+      }
+    },
+    "rubric": "featured-asset"
+  },
+  "expected": {
+    "total": 6,
+    "max_total": 10,
+    "percent": 60.0,
+    "tier": "Remove",
+    "tier_reason": "gate: no ICP relevance; engagement does not compensate",
+    "top_fixes": [
+      "icp_relevance",
+      "evidence",
+      "next_step"
+    ]
+  }
+}
