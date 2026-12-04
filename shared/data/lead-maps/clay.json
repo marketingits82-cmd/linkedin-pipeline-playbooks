@@ -1,0 +1,18 @@
+{
+  "name": "Clay table export (example)",
+  "note": "Example map. Clay column names are whatever the table uses; edit the lists to match your file.",
+  "columns": {
+    "full_name": ["Full Name", "Name"],
+    "first_name": ["First Name"],
+    "last_name": ["Last Name"],
+    "title": ["Job Title", "Title"],
+    "company": ["Company Name", "Company"],
+    "profile_url": ["LinkedIn Profile", "LinkedIn URL", "Person LinkedIn URL"],
+    "email": ["Work Email", "Email"],
+    "company_size": ["Company Size", "Employee Count"],
+    "industry": ["Industry"],
+    "location": ["Location"],
+    "company_domain": ["Company Domain", "Domain", "Website"]
+  },
+  "required": ["title", "company"]
+}

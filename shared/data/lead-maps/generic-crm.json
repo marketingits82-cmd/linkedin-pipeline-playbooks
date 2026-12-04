@@ -1,0 +1,18 @@
+{
+  "name": "Generic CRM contact export (example)",
+  "note": "Example map for a typical CRM contact export. Edit the lists to match your file.",
+  "columns": {
+    "first_name": ["First Name", "Firstname"],
+    "last_name": ["Last Name", "Lastname"],
+    "full_name": ["Full Name", "Contact Name"],
+    "title": ["Job Title", "Title"],
+    "company": ["Company Name", "Company", "Account Name"],
+    "email": ["Email", "Email Address"],
+    "profile_url": ["LinkedIn URL", "LinkedIn Profile"],
+    "company_size": ["Number of Employees", "Employees"],
+    "industry": ["Industry"],
+    "location": ["City", "Country/Region", "Country"],
+    "notes": ["Notes", "Lead Status"]
+  },
+  "required": ["company"]
+}
