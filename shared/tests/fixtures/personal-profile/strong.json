@@ -1,0 +1,49 @@
+{
+  "description": "Buyer-first headline, complete About, proof in Featured. Expected Strong.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Avery Chen (fictional), founder of Lumen Ledger (fictional example), strong version",
+    "criteria": {
+      "photo_banner": {
+        "level": 2,
+        "evidence": "Recent headshot; banner states the five-day close for multi-entity teams."
+      },
+      "headline": {
+        "level": 2,
+        "evidence": "\"I help multi-entity finance teams close in five days, not twelve | Founder, Lumen Ledger\"."
+      },
+      "about": {
+        "level": 2,
+        "evidence": "First two lines name the reader and the weekend close problem; approach, the Northwind Parcel (fictional) result, and a diagnostic link follow."
+      },
+      "featured": {
+        "level": 2,
+        "evidence": "Case study with the verified 12 to 5 day result, then a checklist ending with the diagnostic call."
+      },
+      "experience": {
+        "level": 1,
+        "evidence": "Linked to the company page, but the description has no proof point."
+      },
+      "social_proof": {
+        "level": 1,
+        "evidence": "Posted this month and has relevant skills, but no recommendation from the last three years."
+      },
+      "alignment": {
+        "level": 2,
+        "evidence": "Every section names the same buyer and offer; About and Featured point to the diagnostic call."
+      }
+    },
+    "rubric": "personal-profile"
+  },
+  "expected": {
+    "total": 12,
+    "max_total": 14,
+    "percent": 85.7,
+    "tier": "Strong",
+    "tier_reason": "score",
+    "top_fixes": [
+      "experience",
+      "social_proof"
+    ]
+  }
+}

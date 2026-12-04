@@ -1,0 +1,50 @@
+{
+  "description": "Clear basics, but every section stops halfway. Expected Okay.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Avery Chen (fictional), founder of Lumen Ledger (fictional example), medium version",
+    "criteria": {
+      "photo_banner": {
+        "level": 2,
+        "evidence": "Recent headshot; banner says \"Five-day close for multi-entity finance teams\"."
+      },
+      "headline": {
+        "level": 1,
+        "evidence": "\"Founder at Lumen Ledger. Helping finance teams.\" names the buyer but no result."
+      },
+      "about": {
+        "level": 1,
+        "evidence": "First person, names the problem and approach; no proof and no next step."
+      },
+      "featured": {
+        "level": 1,
+        "evidence": "One relevant opinion post; no proof asset or next step."
+      },
+      "experience": {
+        "level": 1,
+        "evidence": "Linked to the company page; description is a list of duties."
+      },
+      "social_proof": {
+        "level": 1,
+        "evidence": "Posts weekly; no recommendations."
+      },
+      "alignment": {
+        "level": 1,
+        "evidence": "Consistent audience and offer, but no link or invitation to message."
+      }
+    },
+    "rubric": "personal-profile"
+  },
+  "expected": {
+    "total": 8,
+    "max_total": 14,
+    "percent": 57.1,
+    "tier": "Okay",
+    "tier_reason": "score",
+    "top_fixes": [
+      "headline",
+      "about",
+      "featured"
+    ]
+  }
+}

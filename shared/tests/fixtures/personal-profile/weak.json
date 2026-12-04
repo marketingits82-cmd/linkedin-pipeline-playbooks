@@ -1,0 +1,50 @@
+{
+  "description": "Title-only headline, third-person About, no Featured. Expected Weak.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Avery Chen (fictional), founder of Lumen Ledger (fictional example), weak version",
+    "criteria": {
+      "photo_banner": {
+        "level": 1,
+        "evidence": "Clear headshot; default blue banner."
+      },
+      "headline": {
+        "level": 0,
+        "evidence": "\"CEO at Lumen Ledger | SaaS | Finance | Innovation\": title plus keywords."
+      },
+      "about": {
+        "level": 0,
+        "evidence": "Third-person biography listing past employers; no problem, proof, or next step."
+      },
+      "featured": {
+        "level": 0,
+        "evidence": "No Featured section."
+      },
+      "experience": {
+        "level": 1,
+        "evidence": "Current role links to the company page; description is \"Responsible for strategy and fundraising\"."
+      },
+      "social_proof": {
+        "level": 1,
+        "evidence": "Posts most weeks; newest recommendation is from 2020."
+      },
+      "alignment": {
+        "level": 0,
+        "evidence": "Headline says SaaS leadership, posts are about fundraising, About never names the offer; no contact link."
+      }
+    },
+    "rubric": "personal-profile"
+  },
+  "expected": {
+    "total": 3,
+    "max_total": 14,
+    "percent": 21.4,
+    "tier": "Weak",
+    "tier_reason": "score",
+    "top_fixes": [
+      "headline",
+      "about",
+      "featured"
+    ]
+  }
+}
