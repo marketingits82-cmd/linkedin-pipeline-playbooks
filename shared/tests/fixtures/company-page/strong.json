@@ -1,0 +1,48 @@
+{
+  "description": "Strong page: clear buyer, proof, one next step, weekly posts. Expected Strong.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Lumen Ledger (fictional example) company page, strong version",
+    "criteria": {
+      "completeness": {
+        "level": 2,
+        "evidence": "All nine fields present and current; cover shows the five-day close promise."
+      },
+      "positioning": {
+        "level": 2,
+        "evidence": "Tagline names multi-entity finance teams, the five-day close, and nightly reconciliation as the difference."
+      },
+      "discoverability": {
+        "level": 2,
+        "evidence": "\"Month-end close\" is in the tagline; specialties: month-end close, intercompany reconciliation, audit readiness, multi-entity accounting."
+      },
+      "trust": {
+        "level": 2,
+        "evidence": "Cites the Northwind Parcel (fictional) 12 to 5 day result with a case study link and SOC 2 Type II; no superlatives."
+      },
+      "conversion": {
+        "level": 2,
+        "evidence": "About ends with \"Book a 20-minute close diagnostic\"; the button opens the diagnostic page."
+      },
+      "consistency": {
+        "level": 1,
+        "evidence": "Website and page match; one founder headline still describes the previous product."
+      },
+      "activity": {
+        "level": 2,
+        "evidence": "Analytics: 14 posts in 90 days, engagement rate 3.1 percent; posts include a checklist and a customer result."
+      }
+    },
+    "rubric": "company-page"
+  },
+  "expected": {
+    "total": 13,
+    "max_total": 14,
+    "percent": 92.9,
+    "tier": "Strong",
+    "tier_reason": "score",
+    "top_fixes": [
+      "consistency"
+    ]
+  }
+}

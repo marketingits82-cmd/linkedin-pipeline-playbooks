@@ -1,0 +1,50 @@
+{
+  "description": "Weak page: generic tagline, no proof, no next step, stale feed. Expected Weak.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Lumen Ledger (fictional example) company page, weak version",
+    "criteria": {
+      "completeness": {
+        "level": 1,
+        "evidence": "Logo, website, industry, size, location, and About are present; specialties are empty and the cover is a default image."
+      },
+      "positioning": {
+        "level": 0,
+        "evidence": "Tagline reads \"Innovative solutions for modern finance\"; About opens with the founding year and the mission."
+      },
+      "discoverability": {
+        "level": 0,
+        "evidence": "\"Month-end close\" does not appear in the tagline, About, or specialties."
+      },
+      "trust": {
+        "level": 0,
+        "evidence": "About calls the product \"the leading platform\"; no customer, number, or certification anywhere."
+      },
+      "conversion": {
+        "level": 0,
+        "evidence": "CTA button is Follow; About ends with three links: blog, newsletter, contact form."
+      },
+      "consistency": {
+        "level": 1,
+        "evidence": "Website and page both sell close software, but the founder headline says \"helping CFOs scale\"."
+      },
+      "activity": {
+        "level": 0,
+        "evidence": "No analytics shared. Last visible post is a holiday greeting from four months ago."
+      }
+    },
+    "rubric": "company-page"
+  },
+  "expected": {
+    "total": 2,
+    "max_total": 14,
+    "percent": 14.3,
+    "tier": "Weak",
+    "tier_reason": "score",
+    "top_fixes": [
+      "positioning",
+      "conversion",
+      "trust"
+    ]
+  }
+}

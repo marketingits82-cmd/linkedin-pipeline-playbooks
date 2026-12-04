@@ -1,0 +1,50 @@
+{
+  "description": "Middle page: every field filled in, but vague positioning and generic CTA. Expected Needs work.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Lumen Ledger (fictional example) company page, medium version",
+    "criteria": {
+      "completeness": {
+        "level": 2,
+        "evidence": "All nine fields present and current; the Visit website button loads."
+      },
+      "positioning": {
+        "level": 1,
+        "evidence": "Tagline \"Close software for finance teams\" names the buyer but gives no outcome or difference."
+      },
+      "discoverability": {
+        "level": 1,
+        "evidence": "\"Month-end close\" is in About; specialties are \"Lumen Ledger, Finance, Software\"."
+      },
+      "trust": {
+        "level": 1,
+        "evidence": "Mentions SOC 2 Type II, but also says \"world-class\" with nothing behind it."
+      },
+      "conversion": {
+        "level": 1,
+        "evidence": "Visit website button goes to the home page; About ends with \"Learn more on our site\"."
+      },
+      "consistency": {
+        "level": 1,
+        "evidence": "Same offer everywhere, but the page promises \"faster closes\" and the website promises five days."
+      },
+      "activity": {
+        "level": 1,
+        "evidence": "Analytics: 9 posts in 90 days (three a month), engagement rate 1.4 percent."
+      }
+    },
+    "rubric": "company-page"
+  },
+  "expected": {
+    "total": 8,
+    "max_total": 14,
+    "percent": 57.1,
+    "tier": "Needs work",
+    "tier_reason": "score",
+    "top_fixes": [
+      "positioning",
+      "conversion",
+      "trust"
+    ]
+  }
+}
