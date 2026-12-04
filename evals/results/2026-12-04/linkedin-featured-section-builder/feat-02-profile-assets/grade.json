@@ -345,5 +345,6 @@
         "judge_cost_usd": 0.0548758
       }
     }
-  }
+  },
+  "judge_model": "claude-opus-5-5"
 }

@@ -1,6 +1,6 @@
 # Eval Results, 2026-12-04
 
-Model: claude-opus-5-5. Claude Code 2.1.336. 39 cases, 94 runs.
+Answers: claude-opus-5-5. Judge: claude-opus-5-5. Claude Code 2.1.336. 39 cases, 94 runs.
 
 Quality is 0 to 100 (see [the rubric](../../rubric.md)). Validator errors exclude placeholders. Repeatable counts the repeat cases where both runs gave the same verdicts and points.
 

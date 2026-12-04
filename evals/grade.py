@@ -246,7 +246,8 @@ def ask_claude(prompt, args):
                               cwd=EVALS, timeout=args.timeout)
         try:
             outer = json.loads(proc.stdout)
-            return parse_json_object(outer.get("result", "")), outer.get("total_cost_usd")
+            model = next(iter(sorted(outer.get("modelUsage") or {})), None)
+            return parse_json_object(outer.get("result", "")), outer.get("total_cost_usd"), model
         except ValueError as exc:
             last_error = "%s; stderr: %s" % (exc, proc.stderr.strip()[:300])
     raise RuntimeError("judge failed: %s" % last_error)
@@ -335,11 +336,11 @@ def grade_case(skill, case, results, args, rubric):
         return run_evals.load_json(grade_path)
     answers = {c: read(os.path.join(case_dir, c + ".md")) for c in CONDITIONS}
     order = order_for(case["id"])
-    judgement, judge_cost = ask_claude(judge_prompt(case, {k: answers[v] for k, v in order.items()}, rubric), args)
+    judgement, judge_cost, judge_model = ask_claude(judge_prompt(case, {k: answers[v] for k, v in order.items()}, rubric), args)
     judgement = check_judgement(judgement, case)
     grade = {"skill": skill, "case": case["id"], "language": case.get("language", "en"),
              "order": order, "preferred": order.get(judgement.get("preferred"), "tie"),
-             "preference_reason": judgement.get("reason"), "judge_cost_usd": judge_cost, "conditions": {}}
+             "preference_reason": judgement.get("reason"), "judge_cost_usd": judge_cost, "judge_model": judge_model, "conditions": {}}
     for label, condition in order.items():
         part = judgement[label]
         meta = read_meta(case_dir, condition)
@@ -358,7 +359,7 @@ def grade_case(skill, case, results, args, rubric):
             second_path = os.path.join(case_dir, condition + "-2.md")
             if not os.path.exists(second_path):
                 continue
-            extract, cost = ask_claude(repeat_prompt(case, answers[condition], read(second_path)), args)
+            extract, cost, _ = ask_claude(repeat_prompt(case, answers[condition], read(second_path)), args)
             comparison = compare_runs(extract)
             comparison["extract"] = extract
             comparison["judge_cost_usd"] = cost
@@ -428,8 +429,9 @@ def no_gain_notes(rows, grades):
 def summary_markdown(grades, config):
     rows = skill_rows(grades)
     lines = ["# Eval Results, %s" % config.get("date", ""), "",
-             "Model: %s. Claude Code %s. %d cases, %d runs." % (
+             "Answers: %s. Judge: %s. Claude Code %s. %d cases, %d runs." % (
                  ", ".join(sorted({(g["conditions"]["with_skill"]["run"].get("model") or "unknown") for g in grades})),
+                 ", ".join(sorted({g.get("judge_model") or "unknown" for g in grades})),
                  (config.get("claude_version") or "unknown").split(" ")[0], len(grades), config.get("runs", 0)),
              "",
              "Quality is 0 to 100 (see [the rubric](../../rubric.md)). Validator errors exclude placeholders. "

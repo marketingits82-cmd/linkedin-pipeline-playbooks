@@ -178,5 +178,6 @@
         "model": "claude-opus-5-5"
       }
     }
-  }
+  },
+  "judge_model": "claude-opus-5-5"
 }

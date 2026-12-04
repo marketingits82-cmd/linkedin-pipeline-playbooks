@@ -215,18 +215,22 @@ class GraderTest(unittest.TestCase):
 
 
 class SavedResultsTest(unittest.TestCase):
-    def test_latest_results_cover_every_case(self):
-        latest = grade.latest_results()
-        if latest is None:
+    def test_every_results_folder_covers_every_case(self):
+        base = os.path.join(EVALS, "results")
+        folders = sorted(d for d in os.listdir(base) if os.path.isdir(os.path.join(base, d))) if os.path.isdir(base) else []
+        if not folders:
             self.skipTest("no saved results")
-        self.assertTrue(os.path.isfile(os.path.join(latest, "summary.md")))
-        for skill, case in run_evals.load_cases():
-            case_dir = os.path.join(latest, skill, case["id"])
-            with self.subTest(case=case["id"]):
-                for name in run_evals.run_names(case):
-                    self.assertTrue(os.path.isfile(os.path.join(case_dir, name + ".md")), name)
-                saved = run_evals.load_json(os.path.join(case_dir, "grade.json"))
-                self.assertEqual(sorted(saved["conditions"]), sorted(run_evals.CONDITIONS))
+        for folder in folders:
+            results = os.path.join(base, folder)
+            with self.subTest(folder=folder):
+                self.assertTrue(os.path.isfile(os.path.join(results, "summary.md")))
+            for skill, case in run_evals.load_cases():
+                case_dir = os.path.join(results, skill, case["id"])
+                with self.subTest(folder=folder, case=case["id"]):
+                    for name in run_evals.run_names(case):
+                        self.assertTrue(os.path.isfile(os.path.join(case_dir, name + ".md")), name)
+                    saved = run_evals.load_json(os.path.join(case_dir, "grade.json"))
+                    self.assertEqual(sorted(saved["conditions"]), sorted(run_evals.CONDITIONS))
 
 
 if __name__ == "__main__":
