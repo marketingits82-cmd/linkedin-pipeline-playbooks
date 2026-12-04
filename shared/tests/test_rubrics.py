@@ -205,8 +205,9 @@ class RepeatabilityTest(unittest.TestCase):
                 second = score.score_batch(rubric, copy.deepcopy(evaluations), weights)
                 self.assertEqual(json.dumps(first, sort_keys=True), json.dumps(second, sort_keys=True))
                 self.assertEqual(first["count"], len(evaluations))
-                totals = [(r["disqualified"], -r["total"]) for r in first["results"]]
-                self.assertEqual(totals, sorted(totals))
+                best_first = list(reversed(score.tier_rank(rubric)))
+                keys = [(r["disqualified"], best_first.index(r["tier"]), -r["total"]) for r in first["results"]]
+                self.assertEqual(keys, sorted(keys))
 
 
 if __name__ == "__main__":

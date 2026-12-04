@@ -23,7 +23,9 @@ An evaluation:
 "level" is the points value of one of the criterion's levels. Every
 criterion needs a level and non-empty evidence. "rubric" and
 "disqualifiers" are optional. --input may also hold a list of evaluations
-(batch mode); results come back sorted, disqualified last.
+(batch mode); results come back sorted by tier (best first, disqualified
+last), then by total, then in input order. Sorting by tier first keeps an
+item capped by a gate below the items of the tier above it.
 
 A weights file changes the relative weight of criteria for one user and is
 recorded in the output:
@@ -290,7 +292,8 @@ def score_batch(rubric, evaluations, weights):
             problems.append("evaluation %d%s: %s" % (index, " (%s)" % label if label else "", exc))
     if problems:
         raise InputError("\n".join(problems))
-    results.sort(key=lambda r: (r["disqualified"], -r["total"], r["input_index"]))
+    best_first = list(reversed(tier_rank(rubric)))
+    results.sort(key=lambda r: (r["disqualified"], best_first.index(r["tier"]), -r["total"], r["input_index"]))
     summary = {name: 0 for name in reversed(tier_rank(rubric))}
     for position, result in enumerate(results, 1):
         result["rank"] = position

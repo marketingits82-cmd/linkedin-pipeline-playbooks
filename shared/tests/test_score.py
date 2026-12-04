@@ -152,6 +152,13 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual([r["rank"] for r in result["results"]], [1, 2, 3, 4])
         self.assertEqual(result["summary"], {"A": 2, "B": 0, "C": 2})
 
+    def test_batch_sorts_by_tier_before_total(self):
+        gated = evaluation(fit=0, timing=30, access=20, clarity=2, subject="Gated to C (fictional)")
+        lower = evaluation(fit=20, timing=15, access=10, clarity=1, subject="Plain B (fictional)")
+        result = self.run_score([gated, lower])
+        self.assertEqual([(r["subject"], r["tier"], r["total"]) for r in result["results"]],
+                         [("Plain B (fictional)", "B", 50), ("Gated to C (fictional)", "C", 60)])
+
     def test_batch_reports_every_bad_evaluation(self):
         bad = evaluation(subject="Bad one")
         bad["criteria"]["fit"]["evidence"] = ""
