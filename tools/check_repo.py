@@ -11,6 +11,9 @@ Checks:
   markers    references/placeholder-markers.md and .json agree, and skills
              use only canonical markers
 
+Recorded eval outputs in evals/results/ are skipped, except summary.md:
+they are kept exactly as the model wrote them.
+
 Usage:
     python3 tools/check_repo.py
 
@@ -27,6 +30,9 @@ import sys
 TEXT_EXTENSIONS = {".md", ".json", ".py", ".yml", ".yaml", ".csv", ".txt", ".toml", ".cfg"}
 TEXT_NAMES = {"LICENSE", "NOTICE", ".gitignore"}
 SKIP_DIRS = {".git", "__pycache__", "node_modules"}
+# Recorded eval outputs are kept exactly as the model wrote them, so the
+# style rules do not apply to them. The summary in each folder is checked.
+RECORDED_OUTPUT = "evals/results/"
 DASHES = {chr(0x2013): "en dash", chr(0x2014): "em dash"}
 # Built from parts so this file does not flag itself.
 UNFINISHED = "TO" + "DO"
@@ -287,8 +293,12 @@ def check_markers(root, files):
     return problems
 
 
+def is_recorded_output(rel):
+    return rel.startswith(RECORDED_OUTPUT) and os.path.basename(rel) != "summary.md"
+
+
 def run_checks(root):
-    files = list(walk_files(root))
+    files = [rel for rel in walk_files(root) if not is_recorded_output(rel)]
     problems = []
     problems += check_links(root, files)
     problems += check_unfinished(root, files)

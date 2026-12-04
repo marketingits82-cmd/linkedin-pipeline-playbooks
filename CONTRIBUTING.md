@@ -10,6 +10,7 @@ Contributions that make a playbook clearer, safer, more accurate, or easier to u
 - `references/` contains source-linked, time-sensitive reference material.
 - `shared/` is the single source for scripts and data that skills use. See [shared/README.md](shared/README.md).
 - `tools/` contains repository tools, such as the shared-file sync and the repository checks.
+- `evals/` contains the eval cases, runner, grader, and saved results. See [evals/README.md](evals/README.md).
 - `plan/` contains the improvement plan and the status of its tickets.
 
 Do not add a README inside every skill folder. Keep the skill's operating instructions in `SKILL.md`. Add a supporting file only when the skill explicitly references it and Claude should load it conditionally.
@@ -51,7 +52,7 @@ Every skill must:
 1. Confirm every local link resolves from its current folder.
 2. Search for unfinished placeholders such as `TODO`.
 3. Verify every claim, quote, example, and metric.
-4. Test the skill with at least three realistic requests.
+4. Test the skill with at least three realistic requests. For a skill change, rerun its evals (see [evals/README.md](evals/README.md)) and compare with the last saved results.
 5. Confirm the skill does not duplicate an existing workflow.
 6. Summarize what changed and which use case it improves.
 

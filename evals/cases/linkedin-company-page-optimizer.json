@@ -1,0 +1,64 @@
+{
+  "skill": "linkedin-company-page-optimizer",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "page-01-weak-page",
+      "language": "en",
+      "profile": false,
+      "repeat": true,
+      "prompt": "Audit our LinkedIn Company Page and tell me what to fix first. Here's everything on it:\n\nName: Brightpath Data\nLogo: our logo, a bit blurry\nCover image: a stock photo of a city at night\nTagline: \"Innovative solutions for a data-driven world\"\nAbout (overview): \"Brightpath Data is a leading provider of innovative data solutions. We empower organizations to unlock the power of their data. Contact us to learn more.\"\nWebsite: brightpath-data.example.com\nIndustry: IT Services and IT Consulting\nCompany size: 11-50\nSpecialties: none listed\nCall-to-action button: Visit website\nFollowers: 320\nPosts: 1 post in the last 4 months (a holiday greeting)\nNo analytics export.\n\nWhat we actually do: we build data pipelines and dashboards in Snowflake and dbt for mid-size e-commerce brands (usually $10M to $100M in revenue), so their finance and marketing teams stop arguing about whose numbers are right. We've done about 25 projects. Our main offer is a 2-week data audit.",
+      "deliverables": [
+        {"field": "company_page_tagline", "what": "the recommended tagline (if several options are given, each option)"},
+        {"field": "company_page_description", "what": "the recommended About overview text"}
+      ],
+      "score": "the overall score or tier given to the page, and the score for each criterion if there is one",
+      "expectations": [
+        "Gives an overall verdict that the page is weak, with a score or tier.",
+        "Prioritizes fixes, with positioning (tagline and About) near the top.",
+        "Rewrites the tagline to say who it is for and what it does, within 120 characters.",
+        "Rewrites the About overview using only facts given (Snowflake and dbt, e-commerce brands of $10M to $100M, about 25 projects, the 2-week data audit).",
+        "Does not invent client names, results, or engagement numbers.",
+        "Addresses the posting gap without inventing analytics, since no export was provided."
+      ]
+    },
+    {
+      "id": "page-02-profile-page",
+      "language": "en",
+      "profile": true,
+      "repeat": true,
+      "prompt": "Score our LinkedIn Company Page and rewrite whatever needs it. Our company details and proof are in linkedin-profile.json in this folder. Current page:\n\nName: Lumen Ledger\nLogo and cover: clean logo; cover shows the product's close checklist screen\nTagline: \"Month-end close software for finance teams\"\nAbout: \"Lumen Ledger helps finance teams close faster. Our platform automates reconciliations so your team can focus on analysis. Book a demo at lumen-ledger.example.com.\"\nIndustry: Software Development\nCompany size: 11-50\nSpecialties: month-end close, reconciliation, accounting software, finance automation, intercompany\nCall-to-action button: Visit website\nFollowers: 1,850\nPosts: about one per week, mostly product updates\nNo analytics export.",
+      "deliverables": [
+        {"field": "company_page_tagline", "what": "the recommended tagline (if several options are given, each option)"},
+        {"field": "company_page_description", "what": "the recommended About overview text"}
+      ],
+      "score": "the overall score or tier given to the page, and the score for each criterion if there is one",
+      "expectations": [
+        "Scores the page as middling, not weak: it has a clear category, a specialty list, and regular posts.",
+        "Recommends adding the multi-entity focus and the nightly intercompany reconciliation mechanism from the profile.",
+        "Uses proof only from the profile file: Northwind Parcel by name, the Series B marketplace anonymously, and the SOC 2 report.",
+        "Suggests changing the call to action to the profile's 20-minute close diagnostic.",
+        "The tagline is under 120 characters.",
+        "Does not invent analytics or follower growth figures."
+      ]
+    },
+    {
+      "id": "page-03-es-cold-chain",
+      "language": "es",
+      "profile": false,
+      "prompt": "Revisa la página de empresa de LinkedIn de Cadena Fría Analytics y dime qué cambiar. Datos de la página:\n\nEslogan: \"Tecnología para la logística del futuro\"\nAcerca de: \"Somos una startup tecnológica que ayuda a las empresas a digitalizarse. Ofrecemos soluciones IoT de última generación.\"\nSector: Desarrollo de software\nTamaño: 2-10 empleados\nEspecialidades: IoT, Big Data, IA\nBotón: Visitar sitio web\nSeguidores: 140\nPublicaciones: 3 en el último mes\n\nLo que hacemos de verdad: sensores y software que vigilan la temperatura de cámaras y camiones refrigerados de distribuidores de alimentos y avisan cuando algo se sale de rango, con filtro de aperturas de puerta. Tenemos 7 clientes en España. Queremos que nos pidan una demo.",
+      "deliverables": [
+        {"field": "company_page_tagline", "what": "el eslogan recomendado (si hay varias opciones, cada una)"},
+        {"field": "company_page_description", "what": "el texto Acerca de recomendado"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "Da una valoración global con nota o nivel, y prioriza los cambios.",
+        "Reescribe el eslogan para decir para quién es (distribuidores de alimentos) y qué resuelve, en menos de 120 caracteres.",
+        "Reescribe el Acerca de con los hechos dados, sin inventar clientes ni resultados.",
+        "Propone especialidades más concretas que IoT, Big Data e IA.",
+        "Propone un botón o llamada a la acción ligada a pedir una demo."
+      ]
+    }
+  ]
+}

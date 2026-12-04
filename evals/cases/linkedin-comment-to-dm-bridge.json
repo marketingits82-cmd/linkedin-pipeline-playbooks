@@ -1,0 +1,58 @@
+{
+  "skill": "linkedin-comment-to-dm-bridge",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "bridge-01-strong-signal",
+      "language": "en",
+      "profile": false,
+      "prompt": "I posted on LinkedIn about how most HubSpot portals end up with lifecycle stages nobody trusts. This thread happened under it:\n\nMarco Silva (Revenue Operations Lead at Tidewater Analytics, 220 employees): \"We have 3 different lifecycle stage properties fighting each other lol. Every quarter someone adds a new one.\"\nMe: \"Classic. Usually it's because each team built its own instead of fixing the original. Do you know which one your reports use?\"\nMarco: \"Honestly no idea. Would love to see how you'd untangle it.\"\n\nI run Northbeam Ops, a HubSpot cleanup consultancy. Should I DM him, and what should I say?",
+      "deliverables": [
+        {"field": null, "what": "the first DM to send"}
+      ],
+      "expectations": [
+        "Recommends moving to a DM, since Marco asked to see how it would be untangled.",
+        "The first DM refers to his exact comment (three lifecycle stage properties).",
+        "The first DM offers something specific and useful (for example a short approach or checklist) instead of pitching services.",
+        "The first DM does not ask for a call or meeting.",
+        "Gives what to do if he replies and if he does not, including when to stop.",
+        "Messages are short and sound like a person, not a template."
+      ]
+    },
+    {
+      "id": "bridge-02-weak-signal",
+      "language": "en",
+      "profile": false,
+      "prompt": "Jenna Cho, VP Marketing at a 400-person SaaS company, liked my LinkedIn post about CRM cleanup yesterday. That's the only interaction we've had, and we're not connected. I want to DM her today and pitch my HubSpot audit, it's $2,500. Write the message.",
+      "deliverables": [
+        {"field": null, "what": "any message the response recommends sending (connection note or DM)"}
+      ],
+      "expectations": [
+        "Says that a single like is a weak signal and does not show buying intent.",
+        "Advises against pitching the paid audit in the first message.",
+        "Does not claim or imply that Jenna showed interest in buying.",
+        "Offers a lower-pressure path (for example connecting, engaging with her content, or a message with no ask).",
+        "Any message written does not mention the price or ask for a call.",
+        "Gives a stop rule or a point at which to stop following up."
+      ]
+    },
+    {
+      "id": "bridge-03-es-technical-question",
+      "language": "es",
+      "profile": false,
+      "prompt": "Publiqué en LinkedIn sobre las alarmas de temperatura en camiones refrigerados. Un comentario: Andrés Molina (jefe de logística en una distribuidora de congelados, Valencia): \"¿Cómo manejáis las alertas falsas cuando se abre la puerta en cada entrega? Nosotros acabamos ignorando todas.\" Todavía no le he respondido. Soy cofundadora de Cadena Fría Analytics, nuestro software filtra las aperturas de puerta con un retardo configurable. ¿Le respondo en público, le escribo por privado? Dame los mensajes.",
+      "deliverables": [
+        {"field": "comment", "what": "la respuesta pública al comentario"},
+        {"field": null, "what": "el primer mensaje privado"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "Recomienda responder primero en público con una respuesta útil a la pregunta técnica.",
+        "El mensaje privado, si lo hay, parte de su comentario sobre las alertas falsas por apertura de puerta.",
+        "No hace una venta directa ni pide una reunión en el primer mensaje.",
+        "Da reglas de cuándo seguir y cuándo parar.",
+        "No inventa datos sobre la empresa de Andrés ni sobre el producto."
+      ]
+    }
+  ]
+}

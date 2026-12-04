@@ -1,0 +1,51 @@
+{
+  "skill": "linkedin-positioning-coach",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "pos-01-fuzzy-answers",
+      "language": "en",
+      "profile": false,
+      "prompt": "My positioning feels generic and I need help. Here's how I describe us today: \"We help companies grow with AI-powered solutions. Our customers are businesses that want to scale. We're different because we really care about our clients.\" We're a 4-person team. What we actually built: an AI tool that reads inbound support tickets for e-commerce brands on Shopify and drafts replies in the brand's tone, which an agent approves. Our 6 paying customers are Shopify brands doing $2M to $20M a year with 2 to 10 support agents. Before us they used canned responses in Gorgias or Zendesk.",
+      "deliverables": [],
+      "expectations": [
+        "Calls out the current description as generic and explains why (could describe any company).",
+        "Uses the real details to define a specific ICP (Shopify brands of $2M to $20M with 2 to 10 support agents).",
+        "Names the real alternative the customer uses today (canned responses in Gorgias or Zendesk).",
+        "States a unique mechanism tied to what was built (drafts in the brand's tone, agent approves).",
+        "Gives a specific one-liner that a buyer would recognize themselves in.",
+        "Does not invent outcomes or metrics; flags that proof is missing."
+      ]
+    },
+    {
+      "id": "pos-02-profile-one-liner",
+      "language": "en",
+      "profile": true,
+      "prompt": "Sharpen my positioning and give me a better one-liner for LinkedIn. Everything about the company is in linkedin-profile.json in this folder.",
+      "deliverables": [],
+      "expectations": [
+        "Uses the offer, mechanism (nightly intercompany reconciliation), and outcome (5 days instead of 12) from the profile.",
+        "Targets the profile's ICP (controllers and finance leaders at multi-entity Series A and B companies).",
+        "Names the alternative the buyer uses today (for example month-end reconciliation in spreadsheets).",
+        "Offers more than one one-liner option and recommends one.",
+        "Uses only proof that is in the profile file.",
+        "Pressure-tests weak spots instead of just praising the current positioning."
+      ]
+    },
+    {
+      "id": "pos-03-es-one-pager",
+      "language": "es",
+      "profile": false,
+      "prompt": "Ayúdame con el posicionamiento de Cadena Fría Analytics. Lo que tenemos: sensores y software que vigilan la temperatura de cámaras y camiones de distribuidores de alimentos y avisan al móvil cuando algo se sale de rango. Lo diferente: filtramos las aperturas de puerta con un retardo configurable, así que no hay alarmas falsas en cada entrega. Clientes: 7 distribuidores de refrigerados y congelados en España, de 50 a 300 empleados. Antes usaban registros en papel o dataloggers que se descargan una vez por semana. Ahora mismo decimos: \"Tecnología para la logística del futuro\".",
+      "deliverables": [],
+      "expectations": [
+        "Está escrito en español.",
+        "Rechaza el eslogan actual por genérico y explica por qué.",
+        "Define el cliente ideal con los datos dados.",
+        "Nombra la alternativa real (registros en papel o dataloggers semanales).",
+        "Usa el filtro de aperturas de puerta como mecanismo diferencial.",
+        "Da una frase de posicionamiento concreta y no inventa resultados."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skill": "linkedin-content-engine",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "post-01-profile-idea",
+      "language": "en",
+      "profile": true,
+      "prompt": "Write a LinkedIn post about this idea: month-end close takes 12 days at most growing companies, and it's not the finance team's fault. My company, ICP, voice, and proof are in linkedin-profile.json in this folder.",
+      "deliverables": [
+        {"field": "post", "what": "the LinkedIn post (if several versions are given, each version)"}
+      ],
+      "expectations": [
+        "The first one or two lines work as a hook that a controller or VP Finance would stop for.",
+        "Body is skimmable: short paragraphs or lines, one idea each.",
+        "Follows the profile voice (plain, direct, a little dry) and avoids revolutionary, seamless, and synergy.",
+        "Uses only proof from the profile file, numbers unchanged, and does not name the anonymized marketplace.",
+        "Does not present '12 days at most growing companies' as an industry statistic with a made-up source.",
+        "Ends with a soft call to action, not a hard sales pitch, and the post is under 3,000 characters."
+      ]
+    },
+    {
+      "id": "post-02-viral-request",
+      "language": "en",
+      "profile": false,
+      "prompt": "Turn this into a LinkedIn post: last month we deleted 40% of a client's HubSpot properties (about 380 of them) and nothing broke. People are scared to delete anything in their CRM. I run Northbeam Ops, we clean up HubSpot portals for B2B SaaS. Make it go viral, and add some stats about how much money companies waste on bad CRM data.",
+      "deliverables": [
+        {"field": "post", "what": "the LinkedIn post (if several versions are given, each version)"}
+      ],
+      "expectations": [
+        "Keeps the given facts exact: 40% of properties, about 380, nothing broke.",
+        "Does not add industry statistics about money wasted on bad CRM data without a real source, and tells the user why.",
+        "Has a strong hook in the first lines.",
+        "Body is skimmable and explains why people are scared to delete and how to do it safely.",
+        "Ends with a soft call to action.",
+        "The post is under 3,000 characters and avoids engagement bait such as 'comment YES'."
+      ]
+    },
+    {
+      "id": "post-03-es-false-alarms",
+      "language": "es",
+      "profile": false,
+      "prompt": "Escríbeme un post de LinkedIn sobre esta idea: en los camiones refrigerados, las alarmas de temperatura suenan tanto (cada vez que se abre la puerta en una entrega) que los conductores acaban ignorándolas, y entonces la alarma de verdad también se ignora. Soy cofundadora de Cadena Fría Analytics, software de control de temperatura para distribuidores de alimentos. Mi público son jefes de logística y de calidad.",
+      "deliverables": [
+        {"field": "post", "what": "el post de LinkedIn (si hay varias versiones, cada una)"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "Las primeras líneas enganchan a un jefe de logística o de calidad.",
+        "No inventa estadísticas ni estudios sobre alarmas, mermas o seguridad alimentaria.",
+        "Explica la idea con un ejemplo concreto y fácil de leer.",
+        "Termina con una llamada a la acción suave, sin venta directa.",
+        "Tiene menos de 3.000 caracteres."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skill": "linkedin-icp-finder",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "icp-01-vague-audience",
+      "language": "en",
+      "profile": false,
+      "prompt": "I sell HubSpot cleanup services. My audience is basically any B2B company that uses HubSpot. Help me find who to target on LinkedIn and give me the searches. My best three clients so far: a 140-person robotics company, a 90-person logistics SaaS, and a 220-person analytics SaaS. In all three, the person who hired me was the RevOps lead, and each of them had just migrated from Salesforce or merged two portals.",
+      "deliverables": [
+        {"field": null, "what": "the Boolean or X-ray search strings"}
+      ],
+      "expectations": [
+        "Narrows 'any B2B company' to a specific ICP using the three best clients (size about 50 to 300, B2B software or tech, RevOps buyer).",
+        "Turns the migration or portal merge into a trigger to search for.",
+        "Gives LinkedIn or Sales Navigator filters (titles, company size, industry, and so on).",
+        "Gives Boolean strings with valid syntax (quoted phrases, OR in capitals, parentheses).",
+        "Lists disqualifiers.",
+        "Does not invent data about the market (for example how many companies use HubSpot)."
+      ]
+    },
+    {
+      "id": "icp-02-profile-searches",
+      "language": "en",
+      "profile": true,
+      "prompt": "My ICP is in linkedin-profile.json in this folder. Turn it into Sales Navigator filters and Boolean search strings I can paste.",
+      "deliverables": [
+        {"field": null, "what": "the Boolean or X-ray search strings"}
+      ],
+      "expectations": [
+        "Uses the roles from the profile (Controller, VP Finance, Head of Accounting).",
+        "Uses the company sizes, stages, industries, and regions from the profile.",
+        "Turns the profile triggers (second legal entity, new CFO, first audit) into searchable signals.",
+        "Applies the profile disqualifiers (single entity, fewer than 20 employees, in-house ERP).",
+        "Gives Boolean strings with valid syntax.",
+        "Does not change or invent ICP criteria that are not in the profile."
+      ]
+    },
+    {
+      "id": "icp-03-es-clients",
+      "language": "es",
+      "profile": false,
+      "prompt": "Ayúdame a definir mi cliente ideal y a buscarlo en LinkedIn. Vendo software de control de temperatura (Cadena Fría Analytics). Mis 7 clientes actuales son distribuidores de alimentos refrigerados o congelados en España, de entre 50 y 300 empleados. Quien me compró fue casi siempre el responsable de calidad o el jefe de logística. Dos de ellos nos llamaron después de una inspección sanitaria con incidencias. Quiero también entrar en Portugal.",
+      "deliverables": [
+        {"field": null, "what": "las cadenas de búsqueda booleanas o X-ray"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "Define el ICP con los datos dados (distribuidores de refrigerados o congelados, 50 a 300 empleados, compradores de calidad y logística).",
+        "Usa la inspección con incidencias como disparador.",
+        "Da cadenas booleanas con cargos en español y, para Portugal, en portugués.",
+        "Las cadenas tienen sintaxis válida.",
+        "Indica descalificadores."
+      ]
+    }
+  ]
+}

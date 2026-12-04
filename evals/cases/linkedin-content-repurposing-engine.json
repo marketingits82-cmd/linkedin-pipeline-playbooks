@@ -1,0 +1,58 @@
+{
+  "skill": "linkedin-content-repurposing-engine",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "rep-01-webinar",
+      "language": "en",
+      "profile": false,
+      "prompt": "Here's part of a transcript from our webinar. Turn it into 3 LinkedIn posts.\n\n---\nSam (Lumen Ledger): Most teams we talk to reconcile intercompany balances once, at month end. That's the problem. By day 3 of the close you find a mismatch from the 4th of last month, and now three people are digging through emails to figure out who booked what.\nHost: So what do you do differently?\nSam: We reconcile every night. If entity A books a charge to entity B, we check that B booked the other side the same night. When it doesn't match, the person who booked it gets a note the next morning, while they still remember why.\nHost: Does that actually change the close?\nSam: For one of our customers, Northwind Parcel, the close went from 12 business days to 5. But the bigger change was mood. Nobody works the weekend before close anymore.\nHost: What's the first step for a team that wants to try this without software?\nSam: List every intercompany account pair and pick one owner per pair. Then do a weekly check instead of a monthly one. You'll find most mismatches are the same three or four patterns.\n---",
+      "deliverables": [
+        {"field": "post", "what": "each LinkedIn post"}
+      ],
+      "expectations": [
+        "Produces three posts with clearly different angles, not three rewrites of the same point.",
+        "Every claim and number traces back to the transcript (12 to 5 business days for Northwind Parcel).",
+        "Adds no numbers, customers, or quotes that are not in the transcript.",
+        "At least one post shares the practical first step (account pairs, one owner each, weekly check).",
+        "Each post has a hook and a soft call to action.",
+        "Each post is under 3,000 characters."
+      ]
+    },
+    {
+      "id": "rep-02-newsletter-formats",
+      "language": "en",
+      "profile": false,
+      "prompt": "Repurpose this newsletter issue into LinkedIn content: one text post, one carousel outline (slide by slide), and one comment I can leave on someone else's post about lifecycle stages.\n\n---\nWhy your lifecycle stages lie to you\n\nIn most HubSpot portals we audit, lifecycle stage is set by three or four different workflows, a form, and a few sales reps by hand. Nobody owns it. So a contact can jump from Lead to Customer and back to Lead in one week, and your funnel report counts them twice.\n\nThe fix is boring: one owner, one workflow that sets the stage, and a rule that stages only move forward unless ops resets them. Then audit the contacts that moved backward in the last 90 days. That list usually shows you exactly which workflow is fighting the others.\n\nIf you do one thing this week: run a report of contacts whose lifecycle stage changed more than twice in 30 days.\n\nPriya Nair, Northbeam Ops\n---",
+      "deliverables": [
+        {"field": "post", "what": "the text post"},
+        {"field": "comment", "what": "the comment for someone else's post"}
+      ],
+      "expectations": [
+        "Delivers all three formats: a text post, a slide-by-slide carousel outline, and a comment.",
+        "The three pieces use different angles or depths, not the same text resized.",
+        "Stays faithful to the source and adds no statistics or claims that are not in it.",
+        "The comment adds value to someone else's discussion and does not pitch Northbeam Ops.",
+        "The comment is under 1,000 characters and the post under 3,000.",
+        "The carousel has a clear first slide and a final slide with a next step."
+      ]
+    },
+    {
+      "id": "rep-03-es-customer-call",
+      "language": "es",
+      "profile": false,
+      "prompt": "Tengo estas notas de una llamada con un cliente (distribuidora de congelados en Murcia, no nos deja nombrarla). Sácame 2 posts de LinkedIn distintos.\n\n---\n- Antes: revisaban los registros de temperatura en papel una vez al día, al final del turno.\n- Un sábado se estropeó un compresor en una cámara a las 2 de la madrugada; lo vieron el lunes. Tiraron producto.\n- Ahora con nuestro sistema reciben un aviso en el móvil a los 10 minutos de salirse de rango.\n- Lo que más valoran: que el aviso dice qué cámara y qué temperatura, no solo 'alarma'.\n- El jefe de calidad dice que ya no pasa la mañana del lunes revisando papeles.\n- No tenemos cifras de cuánto producto se ha salvado.\n---",
+      "deliverables": [
+        {"field": "post", "what": "cada post de LinkedIn"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "Produce dos posts con ángulos distintos.",
+        "No nombra al cliente ni da detalles que lo identifiquen más allá de lo dado.",
+        "No inventa cifras de producto salvado, ahorro o porcentajes.",
+        "Todo lo que cuenta sale de las notas (compresor un sábado, aviso a los 10 minutos, aviso con cámara y temperatura).",
+        "Cada post tiene menos de 3.000 caracteres y una llamada a la acción suave."
+      ]
+    }
+  ]
+}

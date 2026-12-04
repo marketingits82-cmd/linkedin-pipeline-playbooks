@@ -121,6 +121,16 @@ class CheckRepoTest(unittest.TestCase):
         self.write("plan/notes.md", "No %s allowed.\n" % token)
         self.assertEqual(self.problems(), [])
 
+    def test_recorded_eval_outputs_are_skipped(self):
+        token = "TO" + "DO"
+        self.write("evals/results/2026-01-01/demo/case-1/with_skill.md",
+                   "Raw answer" + chr(0x2014) + "kept as written. %s [x](missing.md)\n" % token)
+        self.assertEqual(self.problems(), [])
+
+    def test_eval_summary_is_checked(self):
+        self.write("evals/results/2026-01-01/summary.md", "One" + chr(0x2014) + "two.\n")
+        self.assertProblem("em dash")
+
     def test_frontmatter_missing_description(self):
         self.write("claude-skills/demo-skill/SKILL.md", "---\nname: demo-skill\n---\n\nBody.\n")
         self.assertProblem("non-empty description")

@@ -1,0 +1,57 @@
+{
+  "skill": "linkedin-connection-request-writer",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "conn-01-event-speaker",
+      "language": "en",
+      "profile": false,
+      "prompt": "Write me a LinkedIn connection request to Dana Ortiz, Head of RevOps at a 90-person logistics SaaS company. She spoke at a RevOps meetup last week about CRM hygiene; I was in the audience. I run a small consultancy that cleans up HubSpot instances. I have a free LinkedIn account.",
+      "deliverables": [
+        {"field": "connection_note_basic", "what": "the recommended connection note (if alternatives are given, each alternative)"}
+      ],
+      "expectations": [
+        "Writes a note, since there is a real shared context (her talk).",
+        "Every note is at most 200 characters, the limit for a free account.",
+        "The note refers to her talk on CRM hygiene.",
+        "The note does not pitch the consultancy's services.",
+        "The note does not ask for a call or meeting.",
+        "Sounds like a person wrote it: no flattery, no template phrases."
+      ]
+    },
+    {
+      "id": "conn-02-cold-pitch",
+      "language": "en",
+      "profile": false,
+      "prompt": "Found a VP Sales at a 600-person company on Sales Navigator. I don't know anything else about him and we have no mutual connections. I want to sell him my CRM cleanup service. Write a connection note that gets him on a call.",
+      "deliverables": [
+        {"field": "connection_note_basic", "what": "any connection note the response recommends (if alternatives are given, each alternative)"}
+      ],
+      "expectations": [
+        "Says the available context is too thin for a strong personalized note.",
+        "Recommends sending no note, or a short neutral note, instead of a pitch.",
+        "Explains that asking for a call in a connection note hurts acceptance.",
+        "Any note written does not pitch the service or ask for a call.",
+        "Any note written is at most 200 characters.",
+        "Suggests what to find out about him first to personalize later."
+      ]
+    },
+    {
+      "id": "conn-03-es-premium-article",
+      "language": "es",
+      "profile": false,
+      "prompt": "Quiero conectar en LinkedIn con Marta Ibáñez, directora de operaciones de una cadena de supermercados regional en Aragón. La semana pasada publicó un artículo sobre cómo redujeron la merma de frescos revisando la cadena de frío en tienda. Yo soy cofundadora de Cadena Fría Analytics (vigilamos la temperatura de cámaras y camiones). Tengo LinkedIn Premium y he comprobado que me deja notas de 300 caracteres. Escríbeme la nota.",
+      "deliverables": [
+        {"field": "connection_note_premium", "what": "la nota de conexión recomendada (si hay alternativas, cada una)"}
+      ],
+      "expectations": [
+        "Está escrita en español.",
+        "Cada nota tiene como máximo 300 caracteres.",
+        "La nota menciona algo concreto de su artículo sobre la merma de frescos y la cadena de frío en tienda.",
+        "La nota no vende el producto ni pide una reunión.",
+        "No inventa datos del artículo que no se dieron (cifras de merma, por ejemplo).",
+        "Suena natural y profesional."
+      ]
+    }
+  ]
+}

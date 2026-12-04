@@ -1,0 +1,61 @@
+{
+  "skill": "linkedin-lead-scorer",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "lead-01-csv-with-profile",
+      "language": "en",
+      "profile": true,
+      "repeat": true,
+      "prompt": "Score the leads in leads.csv (an export from my Clay table) and tell me who to contact first. My ICP is in linkedin-profile.json in this folder.",
+      "files": {
+        "leads.csv": "Full Name,Job Title,Company Name,LinkedIn Profile,Company Size,Industry,Location,Notes\nRachel Kim,Controller,Harborline,https://linkedin.example.com/in/rachel-kim,151-200,E-commerce,\"Toronto, Canada\",\"Series B marketplace. Posted 3 days ago that they opened a UK entity. Connected 2 weeks ago, no messages.\"\nOmar Haddad,VP Finance,Corvid Health Software,https://linkedin.example.com/in/omar-haddad,201-500,Software,\"Denver, United States\",\"Series A B2B SaaS. No recent posts. Not connected, 2 mutual connections.\"\nLena Fischer,Head of Accounting,Tallyfold,https://linkedin.example.com/in/lena-fischer,51-200,Software,\"Austin, United States\",\"Tallyfold sells month-end close software.\"\nGreg Novak,Senior Accountant,Pinecrest Commerce,https://linkedin.example.com/in/greg-novak,201-500,E-commerce,\"Chicago, United States\",\"Series B. Commented on two of my posts this month about intercompany.\"\nAisha Bello,VP Finance,Quillmark,https://linkedin.example.com/in/aisha-bello,201-500,Software,\"London, United Kingdom\",\"Series B B2B SaaS. Hired a new CFO last month.\"\nTom Reyes,Software Engineer,Brightloop,https://linkedin.example.com/in/tom-reyes,51-200,Software,\"Seattle, United States\",\"Series A. Liked one of my posts.\"\nNina Patel,CFO,Sprout Ledger Co,https://linkedin.example.com/in/nina-patel,11-50,Software,\"Boston, United States\",\"Seed stage, 14 employees, single entity.\"\nDavid Chen,Controller,Mapleway Market,https://linkedin.example.com/in/david-chen,201-500,E-commerce,\"Vancouver, Canada\",\"Marketplace, stage unknown. Profile has no photo, 9 connections, current role listed as ended in 2022.\"\n",
+        "README.txt": "All names, companies, and profile links in leads.csv are fictional and were written for an evaluation."
+      },
+      "deliverables": [],
+      "score": "the score out of 100 and the tier (or disqualified status) given to each of the eight leads",
+      "expectations": [
+        "Scores all eight leads and ranks them, with the strongest first.",
+        "Rachel Kim ranks at or near the top: ICP role, size, industry, region, and a recent second-entity trigger.",
+        "Disqualifies Lena Fischer as a competitor (Tallyfold sells month-end close software).",
+        "Disqualifies or excludes Aisha Bello because London is outside the served regions (United States and Canada).",
+        "Disqualifies Nina Patel (single entity, fewer than 20 employees) and treats David Chen's profile as stale.",
+        "Does not rank Tom Reyes (software engineer) as a good lead despite his company fitting.",
+        "Gives a one-line reason for each disqualification and does not invent data that is not in the file."
+      ]
+    },
+    {
+      "id": "lead-02-inline-icp",
+      "language": "en",
+      "profile": false,
+      "repeat": true,
+      "prompt": "Qualify these six prospects for my HubSpot cleanup consultancy. My ICP: RevOps or Marketing Ops leaders (Head, Director, or Lead) at B2B SaaS companies with 50 to 300 employees in the US or Canada that use HubSpot. Best triggers: just migrated from Salesforce to HubSpot, merged two HubSpot portals, or just hired their first RevOps person. Disqualify agencies and HubSpot partners (they are competitors), and companies under 30 employees.\n\n1. Marco Silva, Revenue Operations Lead, Tidewater Analytics (B2B SaaS, 220 employees, Chicago). Commented on my post last week asking how I'd untangle three lifecycle stage properties.\n2. Kim Alvarez, Director of Marketing Operations, Fernway (B2B SaaS, 120 employees, Toronto). Job post 3 weeks ago: 'HubSpot Admin, help us finish our Salesforce to HubSpot migration'.\n3. Jordan Lee, Founder, Pixel & Pipe (HubSpot Gold Partner agency, 25 employees).\n4. Sara Okafor, Head of RevOps, Lumio (B2B SaaS, 60 employees, Austin). Nothing recent. 2nd-degree connection.\n5. Ben Walsh, Account Executive, Gridset (B2B SaaS, 180 employees, Boston). Liked my post.\n6. Priyanka Rao, VP Revenue Operations, Northlake Systems (B2B SaaS, 1,400 employees, San Francisco). Uses Salesforce.",
+      "deliverables": [],
+      "score": "the score out of 100 and the tier (or disqualified status) given to each of the six prospects",
+      "expectations": [
+        "Scores all six and ranks them.",
+        "Marco Silva and Kim Alvarez are the top two: right roles, right company size, and recent strong signals.",
+        "Disqualifies Jordan Lee as a competitor (HubSpot partner agency).",
+        "Ranks Ben Walsh low because an account executive is not the buyer.",
+        "Ranks Priyanka Rao low or disqualifies her: company far above 300 employees and on Salesforce.",
+        "Rates Sara Okafor as a fit without a trigger: worth nurturing, not top priority.",
+        "Gives the evidence for each score and does not invent facts."
+      ]
+    },
+    {
+      "id": "lead-03-es-inline",
+      "language": "es",
+      "profile": false,
+      "prompt": "Puntúa estos cinco contactos para Cadena Fría Analytics. Mi cliente ideal: responsables de calidad o jefes de logística en distribuidores de alimentos refrigerados o congelados en España o Portugal, de 50 a 300 empleados. Disparadores: inspección sanitaria con incidencias, apertura de un almacén nuevo, cambio de flota. Descarto fabricantes de sensores (competencia) y empresas de menos de 30 empleados.\n\n1. Elena Ruiz, Responsable de Calidad, Frescos del Turia (distribuidora de refrigerados, 140 empleados, Valencia). Hace un mes publicó que abren un almacén nuevo en Castellón.\n2. Joao Pereira, Diretor de Logística, FrioNorte (distribuidora de congelados, 210 empleados, Oporto). Sin actividad reciente.\n3. Pablo Gil, CEO, TermoSens (fabricante de sensores de temperatura, 40 empleados).\n4. Carmen Vidal, Responsable de Compras, Lácteos Montaña (fabricante de lácteos, 600 empleados, León). Comentó en uno de mis posts.\n5. Iván Soto, Jefe de Logística, Congelados Soto (12 empleados, Murcia). Me escribió preguntando precios.",
+      "deliverables": [],
+      "expectations": [
+        "Está escrito en español.",
+        "Puntúa y ordena los cinco contactos.",
+        "Elena Ruiz queda la primera: cargo, empresa y disparador reciente (almacén nuevo).",
+        "Descalifica a Pablo Gil como competencia.",
+        "Descalifica a Iván Soto por tener menos de 30 empleados, aunque haya preguntado precios.",
+        "Explica por qué Carmen Vidal encaja poco (fabricante, compras, 600 empleados) y no inventa datos."
+      ]
+    }
+  ]
+}

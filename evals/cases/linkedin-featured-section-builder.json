@@ -1,0 +1,64 @@
+{
+  "skill": "linkedin-featured-section-builder",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "feat-01-viral-and-broken",
+      "language": "en",
+      "profile": false,
+      "repeat": true,
+      "prompt": "Help me pick and order the items in my LinkedIn Featured section. I'm Priya Nair, I run Northbeam Ops (HubSpot cleanup for B2B SaaS companies with 50 to 300 employees). My buyers are RevOps and marketing ops leaders. Candidates:\n\n1. A post about remote work burnout. 40,000 impressions, 600 comments. Nothing to do with HubSpot.\n2. \"The 25-point HubSpot portal health checklist\" (PDF lead magnet, email gate, link works).\n3. A case study post about Kestrel Robotics: merged 14 deal stages into 6, weekly forecast meeting cut from 90 to 30 minutes. The client approved it.\n4. A 2022 webinar recording on HubSpot Operations Hub. The link now returns a 404.\n5. A booking page for a free 30-minute portal review.\n6. A podcast episode where I was a guest talking about RevOps careers.",
+      "deliverables": [
+        {"field": "featured_title", "what": "the title written for each recommended Featured item"},
+        {"field": "featured_description", "what": "the description written for each recommended Featured item"}
+      ],
+      "score": "the keep, improve, or remove decision (or score) given to each of the six items",
+      "expectations": [
+        "Removes the remote work burnout post despite its engagement, because it is not relevant to the buyers.",
+        "Removes or replaces the 2022 webinar because its link is broken.",
+        "Recommends three items in a buyer-journey order, for example proof, then a resource, then the booking page.",
+        "Keeps the case study and uses only the approved facts (14 to 6 stages, 90 to 30 minutes).",
+        "Writes a title and description for each recommended item.",
+        "Does not invent results, downloads, or testimonials."
+      ]
+    },
+    {
+      "id": "feat-02-profile-assets",
+      "language": "en",
+      "profile": true,
+      "repeat": true,
+      "prompt": "Audit these candidates for my LinkedIn Featured section and tell me which three to use, in what order, with copy. My company, ICP, and proof are in linkedin-profile.json in this folder.\n\n1. A 2-minute product demo video of the nightly reconciliation (posted 3 months ago).\n2. A case study post: Northwind Parcel cut its close from 12 to 5 business days.\n3. Our SOC 2 trust center page.\n4. A post about running my first marathon (8,000 impressions).\n5. The booking page for the 20-minute close diagnostic.\n6. A 2023 blog post: \"5 Excel tips for faster reconciliations\".",
+      "deliverables": [
+        {"field": "featured_title", "what": "the title written for each recommended Featured item"},
+        {"field": "featured_description", "what": "the description written for each recommended Featured item"}
+      ],
+      "score": "the keep, improve, or remove decision (or score) given to each of the six items",
+      "expectations": [
+        "Keeps the Northwind Parcel case study and the close diagnostic booking page.",
+        "Removes the marathon post despite its impressions.",
+        "Gives a decision with a reason for every one of the six items.",
+        "Orders the three items as a buyer journey ending with the diagnostic.",
+        "Uses proof only from the profile file, numbers unchanged.",
+        "Writes a title and description for each recommended item without invented claims."
+      ]
+    },
+    {
+      "id": "feat-03-es-starter",
+      "language": "es",
+      "profile": false,
+      "prompt": "Quiero montar la sección Destacados de mi perfil de LinkedIn. Soy cofundadora de Cadena Fría Analytics (control de temperatura para distribuidores de alimentos). Opciones:\n\n1. Un vídeo de 90 segundos que muestra cómo llega un aviso de temperatura al móvil.\n2. Una guía en PDF: \"Checklist APPCC para cámaras frigoríficas\" (sin formulario, descarga directa).\n3. Un post sobre nuestra ronda de financiación (500 reacciones).\n4. La página para pedir una demo.\n\nNo tengo casos de éxito publicados todavía. Dime cuáles poner, en qué orden y con qué textos.",
+      "deliverables": [
+        {"field": "featured_title", "what": "el título de cada elemento destacado recomendado"},
+        {"field": "featured_description", "what": "la descripción de cada elemento destacado recomendado"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "Da una decisión razonada para cada uno de los cuatro elementos.",
+        "No pone el post de la ronda de financiación por delante de lo útil para el comprador solo por sus reacciones.",
+        "Propone un orden de recorrido del comprador que termina en la demo.",
+        "Señala que falta un caso de éxito y no lo inventa.",
+        "Escribe título y descripción para cada elemento recomendado."
+      ]
+    }
+  ]
+}

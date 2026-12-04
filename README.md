@@ -64,6 +64,7 @@ linkedin-pipeline-playbooks/
 |-- references/      Source-linked working references
 |-- shared/          Single source for the scripts and data the skills use
 |-- tools/           Repository checks and the shared-file sync
+|-- evals/           Evals of every skill, with and without it, and saved results
 |-- plan/            Improvement plan and ticket status
 |-- CONTRIBUTING.md  Quality and contribution standards
 |-- LICENSE          CC BY 4.0 terms

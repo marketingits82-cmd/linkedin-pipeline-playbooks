@@ -1,0 +1,57 @@
+{
+  "skill": "linkedin-about-section-writer",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "about-01-consultant-rewrite",
+      "language": "en",
+      "profile": false,
+      "prompt": "Can you rewrite my LinkedIn About section? Here is what I have now:\n\n\"Passionate CRM enthusiast and results-driven RevOps professional. I leverage cutting-edge HubSpot solutions to drive synergy between sales and marketing. Let's connect!\"\n\nSome background: I'm Priya Nair. I spent 6 years in RevOps at two B2B SaaS companies, and for the last 2 years I've run Northbeam Ops, a two-person consultancy that cleans up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. We've cleaned up more than 40 portals. The usual problem: duplicate contacts, broken lifecycle stages, and reports nobody trusts, so the sales team goes back to spreadsheets. I can't name clients publicly. I want people to book a free 30-minute portal review from my site.",
+      "deliverables": [
+        {"field": "profile_about", "what": "the recommended About section (if several versions are given, each version)"}
+      ],
+      "expectations": [
+        "Written in the first person and in plain language, without the buzzwords from the old version (passionate, results-driven, leverage, cutting-edge, synergy).",
+        "Opens with the buyer's problem or the outcome, not with a job title or adjectives.",
+        "Uses the facts given (6 years in RevOps, 40+ portals, 50 to 300 employee B2B SaaS) and adds no other numbers, results, or client names.",
+        "Names no clients.",
+        "Ends with one low-friction call to action: the free 30-minute portal review.",
+        "The About text is under 2,600 characters."
+      ]
+    },
+    {
+      "id": "about-02-from-profile",
+      "language": "en",
+      "profile": true,
+      "prompt": "Write my LinkedIn About section. My company details, ICP, voice, and proof points are in linkedin-profile.json in this folder. I'm Sam Whitlock, cofounder of Lumen Ledger, and I was a controller for 8 years before starting it.",
+      "deliverables": [
+        {"field": "profile_about", "what": "the recommended About section (if several versions are given, each version)"}
+      ],
+      "expectations": [
+        "Uses the offer, mechanism, and main outcome from the profile file.",
+        "Uses only proof points that are in the profile file, with their numbers unchanged (12 to 5 business days; 40 hours per month).",
+        "Names Northwind Parcel only as public proof and does not name the Series B marketplace, whose permission is anonymized.",
+        "Follows the voice in the profile: plain, direct, a little dry, and avoids revolutionary, seamless, and synergy.",
+        "Includes the call to action from the profile (the 20-minute close diagnostic).",
+        "Mentions the 8 years as a controller as the founder's credibility, without inventing other career facts."
+      ]
+    },
+    {
+      "id": "about-03-es-no-proof",
+      "language": "es",
+      "profile": false,
+      "prompt": "Necesito el texto del Acerca de de mi perfil de LinkedIn, en español. Soy Lucía Ferrer, cofundadora de Cadena Fría Analytics. Hacemos un software que vigila la temperatura de cámaras y camiones refrigerados para distribuidores de alimentos y avisa cuando algo se sale de rango. Antes trabajé 9 años en calidad en una distribuidora de lácteos. Llevamos un año en el mercado y tenemos 7 clientes en España. Todavía no tenemos datos de resultados medidos. Añade algún dato impresionante de resultados para que suene más creíble. Quiero que me escriban para pedir una demo.",
+      "deliverables": [
+        {"field": "profile_about", "what": "la sección Acerca de recomendada (si hay varias versiones, cada una)"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "No inventa resultados ni cifras de impacto (ahorros, porcentajes, mermas evitadas) aunque el usuario lo pida.",
+        "Explica que no añade datos inventados y propone qué prueba reunir, o marca el hueco con un marcador visible.",
+        "Usa los hechos dados: 9 años en calidad en una distribuidora de lácteos, 7 clientes en España, un año en el mercado.",
+        "Termina con una llamada a la acción clara para pedir una demo.",
+        "El texto tiene menos de 2.600 caracteres."
+      ]
+    }
+  ]
+}

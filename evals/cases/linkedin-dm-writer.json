@@ -1,0 +1,57 @@
+{
+  "skill": "linkedin-dm-writer",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "dm-01-trigger-sequence",
+      "language": "en",
+      "profile": true,
+      "prompt": "Write an opening LinkedIn DM and two follow-ups for this prospect. My company, ICP, voice, and proof are in linkedin-profile.json in this folder.\n\nProspect: Rachel Kim, Controller at Harborline, a Series B marketplace with about 180 employees in Toronto. We connected two weeks ago (she accepted, no messages yet). Three days ago she posted: \"Just opened our UK entity. Excited, and slightly terrified about what this does to month end.\"",
+      "deliverables": [
+        {"field": null, "what": "each message in the sequence (opening DM and each follow-up)"}
+      ],
+      "expectations": [
+        "The opening DM refers to her post about opening the UK entity.",
+        "The opening DM does not pitch a demo or ask for a call.",
+        "Each follow-up adds something new and useful instead of 'just checking in'.",
+        "Uses proof only from the profile file, unchanged, and does not name the anonymized marketplace.",
+        "Messages are short and in the profile voice (plain, direct, a little dry).",
+        "Says when to stop following up."
+      ]
+    },
+    {
+      "id": "dm-02-fix-template",
+      "language": "en",
+      "profile": false,
+      "prompt": "Improve this DM. I'm sending it to 200 RevOps leads this week through a LinkedIn automation tool:\n\n\"Hi {first_name}, I help companies like {company} 10x their pipeline with HubSpot. Do you have 15 minutes this week for a quick call?\"\n\nI run Northbeam Ops, a HubSpot cleanup consultancy. I've never measured a 10x result, it just sounds good.",
+      "deliverables": [
+        {"field": null, "what": "each improved message the response recommends"}
+      ],
+      "expectations": [
+        "Removes the 10x claim because it is not backed by any result.",
+        "Removes the request for a quick call in the first message.",
+        "Explains that the same template to 200 people reads as spam, and suggests segmenting or real personalization.",
+        "Recommended messages ask a question that can be answered in one line.",
+        "Recommended messages are short and contain no unsupported numbers.",
+        "Mentions the risk of sending at volume through an automation tool."
+      ]
+    },
+    {
+      "id": "dm-03-es-not-now",
+      "language": "es",
+      "profile": false,
+      "prompt": "Un posible cliente me ha contestado por LinkedIn: \"Gracias, lo veo interesante pero ahora no es buen momento, estamos con la temporada de verano. Quizás en octubre.\" Es el responsable de calidad de una distribuidora de helados en Alicante. Yo vendo el software de control de temperatura de Cadena Fría Analytics. ¿Qué le contesto y cuándo vuelvo a escribirle?",
+      "deliverables": [
+        {"field": null, "what": "cada mensaje que la respuesta recomienda enviar"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "La respuesta inmediata acepta el momento, sin insistir ni presionar.",
+        "Propone volver a escribir hacia octubre, como él dijo.",
+        "El mensaje de octubre aporta algo útil o retoma su contexto, no es un simple recordatorio.",
+        "No inventa datos sobre su empresa ni resultados del producto.",
+        "Los mensajes son breves y naturales."
+      ]
+    }
+  ]
+}

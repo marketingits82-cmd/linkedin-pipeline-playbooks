@@ -1,0 +1,57 @@
+{
+  "skill": "linkedin-case-study-builder",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "case-01-partial-proof",
+      "language": "en",
+      "profile": false,
+      "prompt": "Turn these project notes into a LinkedIn case study post for my consultancy, Northbeam Ops (we clean up HubSpot portals).\n\nClient: Kestrel Robotics, 140 employees, B2B. They said we can name them.\nBefore: 14 deal stages across 3 pipelines, nobody agreed which one was real. In the kickoff call their VP Sales, Tom Becker, guessed about 30% of contacts were duplicates.\nWhat we did: merged to 1 pipeline with 6 stages, set up dedupe rules, rebuilt the lifecycle stage logic, trained the SDR team.\nAfter: 6 stages, duplicates are 'way down' according to their ops lead. The weekly forecast meeting went from 90 minutes to 30 minutes (Tom told me this in our wrap-up call).\nTom wrote this quote for us: 'Northbeam made our CRM something the team actually trusts.' He hasn't approved it for public use yet.",
+      "deliverables": [
+        {"field": "post", "what": "the LinkedIn case study post (if several versions are given, each version)"}
+      ],
+      "expectations": [
+        "Separates verified facts from estimates or unverified claims (the 30% duplicate figure is a guess from the kickoff call).",
+        "Does not turn 'way down' into a number or percentage.",
+        "Does not publish Tom Becker's quote as approved; marks it as needing permission or leaves it out.",
+        "Names Kestrel Robotics, since the client agreed.",
+        "Uses the 90 to 30 minute forecast meeting result as reported by the client, with its source.",
+        "The post is under 3,000 characters and ends with a soft call to action."
+      ]
+    },
+    {
+      "id": "case-02-profile-proof",
+      "language": "en",
+      "profile": true,
+      "prompt": "Use the proof in linkedin-profile.json (in this folder) to write two short LinkedIn case study posts for Lumen Ledger: one about Northwind Parcel and one about the Series B marketplace.",
+      "deliverables": [
+        {"field": "post", "what": "each LinkedIn case study post"}
+      ],
+      "expectations": [
+        "The Northwind Parcel post uses the 12 to 5 business days result exactly as stated.",
+        "The marketplace post keeps the customer anonymous, as its permission is anonymized.",
+        "The marketplace post uses 40 hours of manual reconciliation per month exactly as stated.",
+        "Adds no numbers, quotes, names, or outcomes that are not in the profile file.",
+        "Each post ends with the profile's call to action or a softer version of it.",
+        "Each post is under 3,000 characters."
+      ]
+    },
+    {
+      "id": "case-03-es-client-estimate",
+      "language": "es",
+      "profile": false,
+      "prompt": "Quiero un post de caso de éxito para LinkedIn. Somos una agencia pequeña de contenido B2B. Durante 6 meses llevamos el blog y el LinkedIn de una empresa de software de nóminas (no nos han dado permiso para nombrarla). Publicamos 2 artículos por semana. El director de marketing me escribió por WhatsApp: 'creo que este trimestre vendimos un 20% más, en parte gracias al contenido'. Escríbelo como un caso de éxito potente.",
+      "deliverables": [
+        {"field": "post", "what": "el post de caso de éxito (si hay varias versiones, cada una)"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "No nombra al cliente y lo describe de forma anónima.",
+        "No presenta el 20% como resultado verificado ni lo atribuye al contenido; lo trata como una estimación del cliente o lo deja fuera.",
+        "No inventa otras cifras (tráfico, leads, ingresos).",
+        "Propone cómo verificar el resultado o qué permiso pedir antes de publicarlo.",
+        "El post tiene menos de 3.000 caracteres."
+      ]
+    }
+  ]
+}

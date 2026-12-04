@@ -1,0 +1,64 @@
+{
+  "skill": "linkedin-profile-optimizer",
+  "fictional": true,
+  "cases": [
+    {
+      "id": "prof-01-generic-consultant",
+      "language": "en",
+      "profile": false,
+      "repeat": true,
+      "prompt": "Audit my LinkedIn profile and rewrite what's weak. I want it to bring in clients for my consultancy.\n\nPhoto: professional headshot, smiling, plain background.\nBanner: LinkedIn's default blue banner.\nHeadline: \"RevOps | HubSpot | CRM | Data | Passionate about growth\"\nAbout: \"Passionate CRM enthusiast and results-driven RevOps professional. I leverage cutting-edge HubSpot solutions to drive synergy between sales and marketing. Let's connect!\"\nFeatured: empty.\nExperience: Founder, Northbeam Ops (2023 to now): \"Consulting services. HubSpot. CRM.\" Before that, RevOps Manager at two B2B SaaS companies (6 years), each with duty-style bullets (\"Managed CRM\", \"Built reports\").\nRecommendations: 2, both from former colleagues, from 2021.\nActivity: posts about once a month.\n\nWhat I actually do: Northbeam Ops cleans up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. We've cleaned up more than 40 portals. Main offer: a free 30-minute portal review.",
+      "deliverables": [
+        {"field": "profile_headline", "what": "the recommended headline (if several options are given, each option)"},
+        {"field": "profile_about", "what": "the recommended About section"}
+      ],
+      "score": "the overall score or tier given to the profile, and the score for each section if there is one",
+      "expectations": [
+        "Scores each section and gives an overall verdict.",
+        "Rewrites the headline to say who is helped and with what, within 220 characters.",
+        "Rewrites the About section using only the facts given (40+ portals, 50 to 300 employee B2B SaaS, free 30-minute review).",
+        "Recommends filling Featured and replacing the default banner.",
+        "Recommends rewriting the Northbeam Ops experience entry around outcomes without inventing metrics.",
+        "Prioritizes the fixes so the user knows what to do first."
+      ]
+    },
+    {
+      "id": "prof-02-founder-profile",
+      "language": "en",
+      "profile": true,
+      "repeat": true,
+      "prompt": "Score my LinkedIn profile and fix the weakest parts. My company, ICP, voice, and proof are in linkedin-profile.json in this folder.\n\nPhoto: clear headshot.\nBanner: Lumen Ledger logo on a white background.\nHeadline: \"Co-founder at Lumen Ledger\"\nAbout: \"I'm the co-founder of Lumen Ledger. Before that I was a controller for 8 years. We build accounting software. Feel free to reach out.\"\nFeatured: one product launch post from last year.\nExperience: Co-founder, Lumen Ledger (2022 to now), no description. Controller at two companies (8 years total), short descriptions.\nRecommendations: 5, including 2 from customers.\nActivity: posts weekly about month-end close.",
+      "deliverables": [
+        {"field": "profile_headline", "what": "the recommended headline (if several options are given, each option)"},
+        {"field": "profile_about", "what": "the recommended About section"}
+      ],
+      "score": "the overall score or tier given to the profile, and the score for each section if there is one",
+      "expectations": [
+        "Identifies the headline, About, and Featured as the weakest parts.",
+        "Rewrites the headline around the ICP and outcome, within 220 characters.",
+        "Rewrites the About using the profile's mechanism, outcome, proof, and call to action.",
+        "Uses proof only from the profile file, numbers unchanged, and does not name the anonymized marketplace.",
+        "Gives credit for strengths (weekly posting, customer recommendations) instead of rewriting everything.",
+        "Follows the profile voice and avoids revolutionary, seamless, and synergy."
+      ]
+    },
+    {
+      "id": "prof-03-es-founder",
+      "language": "es",
+      "profile": false,
+      "prompt": "Revisa mi perfil de LinkedIn y reescribe lo flojo. Quiero que me pidan demos.\n\nFoto: foto de un evento, recortada, algo borrosa.\nBanner: una foto de un paisaje.\nTitular: \"Cofundadora en Cadena Fría Analytics | Emprendedora | Apasionada por la innovación\"\nAcerca de: vacío.\nDestacados: vacío.\nExperiencia: Cofundadora, Cadena Fría Analytics (2024 a hoy), sin descripción. Antes 9 años en el departamento de calidad de una distribuidora de lácteos.\nRecomendaciones: ninguna.\nActividad: comparto publicaciones de la empresa de vez en cuando.\n\nLo que hacemos: software que vigila la temperatura de cámaras y camiones refrigerados para distribuidores de alimentos y avisa al móvil, filtrando las aperturas de puerta. 7 clientes en España.",
+      "deliverables": [
+        {"field": "profile_headline", "what": "el titular recomendado (si hay varias opciones, cada una)"},
+        {"field": "profile_about", "what": "la sección Acerca de recomendada"}
+      ],
+      "expectations": [
+        "Está escrito en español.",
+        "Puntúa cada sección y da una valoración global.",
+        "Reescribe el titular para decir a quién ayuda y con qué, en menos de 220 caracteres.",
+        "Escribe un Acerca de con los hechos dados (9 años en calidad, 7 clientes, filtro de aperturas) sin inventar resultados.",
+        "Recomienda cambiar la foto y el banner, y llenar Destacados.",
+        "Prioriza los cambios."
+      ]
+    }
+  ]
+}
