@@ -1,0 +1,16 @@
+{
+  "name": "Sales Navigator lead list (example)",
+  "note": "Example map. Sales Navigator has no native CSV export; files come from third-party exporters whose column names differ. Edit the lists to match your file.",
+  "columns": {
+    "full_name": ["Name", "Full Name"],
+    "first_name": ["First Name"],
+    "last_name": ["Last Name"],
+    "title": ["Title", "Job Title", "Current Title"],
+    "company": ["Company", "Company Name", "Current Company"],
+    "profile_url": ["Profile URL", "LinkedIn URL", "Sales Navigator URL"],
+    "location": ["Location", "Geography"],
+    "industry": ["Industry"],
+    "company_size": ["Company Headcount", "Company Size"]
+  },
+  "required": ["title", "company"]
+}

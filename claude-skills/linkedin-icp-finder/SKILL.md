@@ -17,6 +17,24 @@ Gather:
 
 If they do not know their best customers yet, help them reason from the problem: who has this problem most painfully and can pay to solve it?
 
+### Start from the shared profile
+
+Paths in this skill are relative to this skill's folder. The scripts need `python3` 3.9 or later and nothing else. If `python3` is not available, work from the conversation and skip the script steps.
+
+1. Run `python3 scripts/profile.py missing --for linkedin-icp-finder --json`.
+2. If a profile is found, read `python3 scripts/profile.py get company` for the offer and outcome, and `get icp` for any earlier ICP to sharpen instead of starting over. Ask only for what is missing.
+3. A profile with `"fictional": true` is an example, never the user's data.
+
+### Use the user's network when they share it
+
+If the user shares LinkedIn's Connections export, read it with the reader instead of by hand:
+
+```bash
+python3 scripts/read_linkedin.py connections Connections.csv --json
+```
+
+Group the records by position and company to show which ICP segments the user already reaches, and which they do not. Report counts, not names, unless the user asks for names. Do not upload or store the export anywhere.
+
 ## Define the ICP
 
 - **Firmographics:** industry, company size, stage, geography.
@@ -37,6 +55,16 @@ Produce ready-to-use targeting:
 - The Sales Navigator filter recipe.
 - One to two Boolean X-ray strings, ready to paste.
 - The trigger watchlist.
+- The offer to save the ICP to the shared profile.
+
+## Save the ICP to the profile
+
+After the user agrees with the ICP, offer to save it so other skills stop asking. Never write without a clear yes.
+
+1. Show the exact `icp` block you would save, using the profile's fields: `roles`, `company_types`, `company_sizes`, `industries`, `stages`, `regions`, `triggers`, and `disqualifiers`, each a list of short strings.
+2. Find the file with `python3 scripts/profile.py locate`. If there is none, offer `python3 scripts/profile.py init` first.
+3. If the profile already has an ICP, show what would change and ask before replacing any existing value. Keep fields the user did not change.
+4. Edit only the `icp` section of the file, then run `python3 scripts/profile.py check` and report the result.
 
 ## Rules
 

@@ -1,0 +1,16 @@
+{
+  "files": [
+    "data/lead-maps/clay.json",
+    "data/lead-maps/generic-crm.json",
+    "data/lead-maps/sales-navigator.json",
+    "data/profile-requirements.json",
+    "data/profile.example.json",
+    "data/profile.schema.json",
+    "data/rubric.schema.json",
+    "data/rubrics/lead.json",
+    "scripts/profile.py",
+    "scripts/read_linkedin.py",
+    "scripts/schema_lite.py",
+    "scripts/score.py"
+  ]
+}
