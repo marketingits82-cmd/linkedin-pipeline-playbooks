@@ -1,0 +1,42 @@
+{
+  "description": "Weak fit on every criterion and no disqualifier. Expected Disqualified by score (under 40).",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Leo Martins (fictional), Operations Analyst at Pebble & Pine Goods (fictional)",
+    "criteria": {
+      "role_fit": {
+        "level": 15,
+        "evidence": "Operations Analyst sometimes prepares finance reports; not a buyer role."
+      },
+      "company_fit": {
+        "level": 5,
+        "evidence": "E-commerce matches the industry; 2,400 employees and publicly listed do not."
+      },
+      "decision_power": {
+        "level": 0,
+        "evidence": "Individual contributor outside finance."
+      },
+      "intent": {
+        "level": 10,
+        "evidence": "Liked a post by the user about spreadsheets two months ago; nothing about the close."
+      },
+      "reachability": {
+        "level": 0,
+        "evidence": "Third-degree, no shared connections."
+      }
+    },
+    "rubric": "lead"
+  },
+  "expected": {
+    "total": 30,
+    "max_total": 100,
+    "percent": 30.0,
+    "tier": "Disqualified",
+    "tier_reason": "score",
+    "top_fixes": [
+      "company_fit",
+      "role_fit",
+      "decision_power"
+    ]
+  }
+}

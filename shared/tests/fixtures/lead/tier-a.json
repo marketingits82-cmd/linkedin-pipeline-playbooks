@@ -1,0 +1,40 @@
+{
+  "description": "Direct buyer at an ICP company with a fresh trigger. Expected A.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Dana Reyes (fictional), Controller at Northwind Parcel (fictional)",
+    "criteria": {
+      "role_fit": {
+        "level": 30,
+        "evidence": "Title is Controller, a buyer role in the ICP."
+      },
+      "company_fit": {
+        "level": 25,
+        "evidence": "B2B SaaS, 180 employees, Series B: all three ICP dimensions match."
+      },
+      "decision_power": {
+        "level": 15,
+        "evidence": "Controller owns the finance tooling budget at a 180-person company."
+      },
+      "intent": {
+        "level": 20,
+        "evidence": "Posted three weeks ago that the company opened a second legal entity."
+      },
+      "reachability": {
+        "level": 5,
+        "evidence": "First-degree connection, no messages yet."
+      }
+    },
+    "rubric": "lead"
+  },
+  "expected": {
+    "total": 95,
+    "max_total": 100,
+    "percent": 95.0,
+    "tier": "A",
+    "tier_reason": "score",
+    "top_fixes": [
+      "reachability"
+    ]
+  }
+}

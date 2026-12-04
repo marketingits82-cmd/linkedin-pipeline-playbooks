@@ -1,0 +1,4 @@
+{
+  "description": "Example weights file (fictional campaign): intent counts double because this campaign targets companies that just opened a second entity.",
+  "weights": {"intent": 2}
+}

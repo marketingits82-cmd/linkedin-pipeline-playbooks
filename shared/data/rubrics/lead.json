@@ -1,0 +1,167 @@
+{
+  "id": "lead",
+  "name": "LinkedIn lead score",
+  "version": 1,
+  "source_skill": "linkedin-lead-scorer",
+  "description": "Scores a prospect from 0 to 100 against the user's ICP. The weights are fixed so the same evaluation always gets the same score. If the user wants different weights, pass a weights file to score.py with --weights; the file and its overrides are recorded in the output. Judge each criterion against the user's profile (icp section) when there is one. When data for a criterion is missing, choose the level the evidence supports and say what is missing.",
+  "criteria": [
+    {
+      "id": "role_fit",
+      "name": "Role fit",
+      "description": "Is this person the buyer the ICP names, someone who shapes the purchase, or neither?",
+      "max_points": 30,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The role is outside the buying group: it neither uses, buys, nor shapes the purchase of the user's offer.",
+          "example": "A software engineer, for month-end close software sold to finance leaders."
+        },
+        {
+          "points": 15,
+          "descriptor": "Influencer: the role uses the product or shapes the decision, but is not one of the buyer roles in the ICP.",
+          "example": "A senior accountant who would run the close in the tool."
+        },
+        {
+          "points": 30,
+          "descriptor": "Direct buyer: the title or described responsibilities match a buyer role in the ICP.",
+          "example": "Controller, when the ICP lists Controller and VP Finance."
+        }
+      ]
+    },
+    {
+      "id": "company_fit",
+      "name": "Company fit",
+      "description": "Count how many of three ICP dimensions the company matches: industry or company type, size, and stage. An unknown dimension counts as not matched.",
+      "max_points": 25,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The company matches none of industry or type, size, and stage, or nothing about the company is known.",
+          "example": "A 4-person agency, for an ICP of Series A and B software companies with 51 to 500 employees."
+        },
+        {
+          "points": 5,
+          "descriptor": "The company matches one of the three dimensions.",
+          "example": "A software company, but with 2,000 employees and publicly listed."
+        },
+        {
+          "points": 15,
+          "descriptor": "The company matches two of the three dimensions.",
+          "example": "A B2B SaaS company with 120 employees whose stage is not stated."
+        },
+        {
+          "points": 25,
+          "descriptor": "The company matches all three: industry or type, size, and stage.",
+          "example": "A Series B B2B SaaS company with 180 employees."
+        }
+      ]
+    },
+    {
+      "id": "decision_power",
+      "name": "Decision power",
+      "description": "Can this person buy, or get the purchase approved?",
+      "max_points": 15,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "No budget and no visible influence on purchases: individual contributor, intern, student, or an unrelated department.",
+          "example": "An accounts payable clerk."
+        },
+        {
+          "points": 8,
+          "descriptor": "Can champion the purchase: leads the team that would use it, but a more senior person signs.",
+          "example": "An accounting manager reporting to the Controller."
+        },
+        {
+          "points": 15,
+          "descriptor": "Owns the budget or signs for this kind of purchase: head of the function or above, at the company's size.",
+          "example": "VP Finance at a 150-person company."
+        }
+      ]
+    },
+    {
+      "id": "intent",
+      "name": "Intent or trigger",
+      "description": "Signals that the prospect needs the offer now. Use the triggers in the user's ICP when there are any.",
+      "max_points": 20,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "No trigger or intent signal found in the data provided.",
+          "example": "Profile and company page show nothing recent."
+        },
+        {
+          "points": 10,
+          "descriptor": "A weak or older signal: a relevant trigger from 3 to 12 months ago, or general engagement that does not touch the problem.",
+          "example": "Company raised a round eight months ago; the prospect liked an unrelated post by the user."
+        },
+        {
+          "points": 20,
+          "descriptor": "A strong signal from the last 90 days that is tied to the problem the user solves: an ICP trigger, a post about the problem, a related job opening, or a question to the user.",
+          "example": "Opened a second legal entity last month and posted about intercompany reconciliation."
+        }
+      ]
+    },
+    {
+      "id": "reachability",
+      "name": "Reachability or warmth",
+      "description": "How warm the path to this person is.",
+      "max_points": 10,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "Cold: not connected, no shared connection, group, or interaction.",
+          "example": "Third-degree connection with no mutual contacts."
+        },
+        {
+          "points": 5,
+          "descriptor": "Some path: connected but no interaction yet, or a second-degree connection with a shared connection or group.",
+          "example": "Accepted the user's connection request last year; no messages since."
+        },
+        {
+          "points": 10,
+          "descriptor": "Warm: has engaged with the user (comment, reply, DM) in the last 90 days, or a mutual contact offered an introduction.",
+          "example": "Commented on two of the user's posts this month."
+        }
+      ]
+    }
+  ],
+  "tiers": [
+    {"name": "A", "min_percent": 80, "meaning": "Reach out now with a personalized message."},
+    {"name": "B", "min_percent": 60, "meaning": "Worth outreach, lower priority."},
+    {"name": "C", "min_percent": 40, "meaning": "Nurture, or wait for a trigger."},
+    {"name": "Disqualified", "min_percent": 0, "meaning": "Skip. Give a one-line reason."}
+  ],
+  "hard_disqualifiers": [
+    {
+      "id": "competitor",
+      "descriptor": "Works at a competitor of the user, or sells the same offer.",
+      "example": "Head of Sales at another month-end close software vendor."
+    },
+    {
+      "id": "icp_disqualifier",
+      "descriptor": "Matches a disqualifier the user listed in their ICP.",
+      "example": "A single-entity company, when the ICP disqualifies single-entity companies."
+    },
+    {
+      "id": "excluded_region",
+      "descriptor": "Located in a region the user does not serve.",
+      "example": "Based in a country outside the regions the user sells to."
+    },
+    {
+      "id": "stale_or_fake_profile",
+      "descriptor": "The profile looks inactive or not genuine: no activity for over a year, no photo and almost no connections, or contradictory details.",
+      "example": "Twelve connections, no photo, and a current role that ended three years ago."
+    }
+  ],
+  "disqualified_tier": "Disqualified",
+  "gates": [
+    {
+      "criterion": "role_fit",
+      "max_level_points": 0,
+      "tier": "C",
+      "reason": "a role outside the buying group cannot be offset by company fit or intent"
+    }
+  ],
+  "fix_priority": ["intent", "reachability", "role_fit", "decision_power", "company_fit"]
+}

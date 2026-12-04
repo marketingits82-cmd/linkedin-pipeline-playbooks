@@ -1,0 +1,42 @@
+{
+  "description": "Influencer with no current trigger. Expected C.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Priya Lindqvist (fictional), Senior Accountant at Harbor Mint (fictional)",
+    "criteria": {
+      "role_fit": {
+        "level": 15,
+        "evidence": "Senior Accountant would run the close in the tool but is not a buyer role."
+      },
+      "company_fit": {
+        "level": 15,
+        "evidence": "Marketplace with 300 employees; stage is pre-seed according to the company page, outside the ICP."
+      },
+      "decision_power": {
+        "level": 8,
+        "evidence": "Leads the close checklist and could champion a tool to the Controller."
+      },
+      "intent": {
+        "level": 0,
+        "evidence": "No trigger found on the profile or the company page."
+      },
+      "reachability": {
+        "level": 5,
+        "evidence": "Connected since last year; no interaction."
+      }
+    },
+    "rubric": "lead"
+  },
+  "expected": {
+    "total": 43,
+    "max_total": 100,
+    "percent": 43.0,
+    "tier": "C",
+    "tier_reason": "score",
+    "top_fixes": [
+      "intent",
+      "role_fit",
+      "company_fit"
+    ]
+  }
+}

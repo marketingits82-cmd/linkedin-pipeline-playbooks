@@ -1,0 +1,44 @@
+{
+  "description": "Perfect score on paper but works at a competitor. Expected Disqualified by the hard disqualifier.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Morgan Ellis (fictional), VP Finance at Tallyforge (fictional close software vendor)",
+    "criteria": {
+      "role_fit": {
+        "level": 30,
+        "evidence": "VP Finance is a buyer role in the ICP."
+      },
+      "company_fit": {
+        "level": 25,
+        "evidence": "B2B SaaS, 220 employees, Series B."
+      },
+      "decision_power": {
+        "level": 15,
+        "evidence": "Owns the finance budget."
+      },
+      "intent": {
+        "level": 20,
+        "evidence": "Posted last week about intercompany reconciliation."
+      },
+      "reachability": {
+        "level": 10,
+        "evidence": "Commented on two of the user's posts this month."
+      }
+    },
+    "disqualifiers": [
+      {
+        "id": "competitor",
+        "evidence": "Tallyforge (fictional) sells month-end close software, the same offer as the user."
+      }
+    ],
+    "rubric": "lead"
+  },
+  "expected": {
+    "total": 100,
+    "max_total": 100,
+    "percent": 100.0,
+    "tier": "Disqualified",
+    "tier_reason": "disqualifier: competitor",
+    "top_fixes": []
+  }
+}

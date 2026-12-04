@@ -1,0 +1,42 @@
+{
+  "description": "Buyer with partial company fit and an older trigger. Expected B.",
+  "fictional": true,
+  "evaluation": {
+    "subject": "Sam Okafor (fictional), Head of Accounting at Brightfold Studio (fictional)",
+    "criteria": {
+      "role_fit": {
+        "level": 30,
+        "evidence": "Head of Accounting is a buyer role in the ICP."
+      },
+      "company_fit": {
+        "level": 15,
+        "evidence": "B2B SaaS with 90 employees; stage not stated."
+      },
+      "decision_power": {
+        "level": 8,
+        "evidence": "Reports to a CFO who signs software purchases."
+      },
+      "intent": {
+        "level": 10,
+        "evidence": "Company hired a new CFO seven months ago."
+      },
+      "reachability": {
+        "level": 5,
+        "evidence": "Second-degree connection through a shared former colleague."
+      }
+    },
+    "rubric": "lead"
+  },
+  "expected": {
+    "total": 68,
+    "max_total": 100,
+    "percent": 68.0,
+    "tier": "B",
+    "tier_reason": "score",
+    "top_fixes": [
+      "intent",
+      "company_fit",
+      "decision_power"
+    ]
+  }
+}

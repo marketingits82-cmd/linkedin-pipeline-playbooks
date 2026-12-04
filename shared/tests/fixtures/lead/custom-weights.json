@@ -1,0 +1,43 @@
+{
+  "description": "Same kind of lead scored with weights-intent-heavy.json. Expected A with the custom weights (it would be B with the default weights: 78 of 100).",
+  "fictional": true,
+  "weights": "weights-intent-heavy.json",
+  "evaluation": {
+    "subject": "Ari Novak (fictional), VP Finance at Quillstone Labs (fictional)",
+    "criteria": {
+      "role_fit": {
+        "level": 30,
+        "evidence": "VP Finance is a buyer role in the ICP."
+      },
+      "company_fit": {
+        "level": 15,
+        "evidence": "B2B SaaS with 140 employees; stage not stated."
+      },
+      "decision_power": {
+        "level": 8,
+        "evidence": "VP Finance, but purchases above a set amount go to the CEO, who signs."
+      },
+      "intent": {
+        "level": 20,
+        "evidence": "Opened a second legal entity last month."
+      },
+      "reachability": {
+        "level": 5,
+        "evidence": "Connected, no messages yet."
+      }
+    },
+    "rubric": "lead"
+  },
+  "expected": {
+    "total": 98,
+    "max_total": 120,
+    "percent": 81.7,
+    "tier": "A",
+    "tier_reason": "score",
+    "top_fixes": [
+      "company_fit",
+      "decision_power",
+      "reachability"
+    ]
+  }
+}
