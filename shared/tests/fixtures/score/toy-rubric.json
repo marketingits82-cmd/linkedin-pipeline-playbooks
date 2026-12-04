@@ -1,0 +1,61 @@
+{
+  "id": "toy",
+  "name": "Toy rubric (test fixture)",
+  "version": 1,
+  "description": "Small rubric that exercises every engine feature.",
+  "criteria": [
+    {
+      "id": "fit",
+      "name": "Fit",
+      "max_points": 40,
+      "levels": [
+        {"points": 0, "descriptor": "No match with the target.", "example": "A student."},
+        {"points": 20, "descriptor": "Partial match.", "example": "Right company, wrong role."},
+        {"points": 40, "descriptor": "Full match.", "example": "Right role at the right company."}
+      ]
+    },
+    {
+      "id": "timing",
+      "name": "Timing",
+      "max_points": 30,
+      "levels": [
+        {"points": 0, "descriptor": "No signal.", "example": "Nothing recent."},
+        {"points": 15, "descriptor": "Weak signal.", "example": "Liked a post."},
+        {"points": 30, "descriptor": "Strong signal.", "example": "Asked for a demo."}
+      ]
+    },
+    {
+      "id": "access",
+      "name": "Access",
+      "max_points": 20,
+      "levels": [
+        {"points": 0, "descriptor": "No path in.", "example": "Unknown contact."},
+        {"points": 10, "descriptor": "Second-degree path.", "example": "Shared connection."},
+        {"points": 20, "descriptor": "Direct path.", "example": "Already connected."}
+      ]
+    },
+    {
+      "id": "clarity",
+      "name": "Clarity",
+      "weight": 5,
+      "levels": [
+        {"points": 0, "descriptor": "Unclear need.", "example": "No stated problem."},
+        {"points": 1, "descriptor": "Stated need.", "example": "Mentions a problem."},
+        {"points": 2, "descriptor": "Quantified need.", "example": "Gives a number."}
+      ]
+    }
+  ],
+  "tiers": [
+    {"name": "A", "min_percent": 80, "meaning": "Act now."},
+    {"name": "B", "min_percent": 50, "meaning": "Act soon."},
+    {"name": "C", "min_percent": 0, "meaning": "Wait."}
+  ],
+  "hard_disqualifiers": [
+    {"id": "competitor", "descriptor": "Works at a competitor.", "example": "Sales lead at a rival vendor."}
+  ],
+  "disqualified_tier": "C",
+  "gates": [
+    {"criterion": "fit", "max_level_points": 0, "tier": "C", "reason": "no fit cannot be offset by timing"}
+  ],
+  "fix_priority": ["timing", "access", "fit", "clarity"]
+}
