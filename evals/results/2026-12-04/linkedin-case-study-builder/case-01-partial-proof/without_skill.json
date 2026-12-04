@@ -1,22 +1,25 @@
 {
-  "result": "I wrote the post and saved it to `kestrel-linkedin-post.md` so it's easy to copy. Here's the version you can post now:\n\n---\n\n14 deal stages. 3 pipelines. No agreement on which one was real.\n\nThat's where Kestrel Robotics was when they brought us in. They're a 140-person B2B company with a HubSpot portal that had grown faster than anyone could keep tidy.\n\nThe symptoms will be familiar to a lot of RevOps teams:\n→ Reps logged the same deal in different pipelines\n→ Forecast calls turned into arguments about which numbers to trust\n→ At kickoff, their VP of Sales estimated that about 30% of contacts were duplicates\n\nHere's what we did:\n\n1️⃣ Merged 3 pipelines into 1, with 6 clearly defined deal stages\n2️⃣ Set up deduplication rules so the mess doesn't come back\n3️⃣ Rebuilt the lifecycle stage logic so a contact's status means the same thing to everyone\n4️⃣ Trained the SDR team on the new setup, because a clean CRM only stays clean if people use it\n\nThe results:\n✅ 14 deal stages → 6\n✅ 3 competing pipelines → 1 source of truth\n✅ Duplicate contacts way down, according to their ops lead\n✅ Weekly forecast meeting cut from 90 minutes to 30\n\nThat last one matters most to me. An hour back every week for the sales leadership team is an hour they can spend selling instead of reconciling spreadsheets.\n\nMost messy CRMs don't need a new tool. They need fewer stages, clear definitions, and a team that trusts what's on the screen.\n\nIf your HubSpot portal has turned into something your team works around instead of with, let's talk. DM me or visit [link].\n\n#HubSpot #RevOps #CRM #SalesOperations #B2B\n\n---\n\n**What I assumed and decided:**\n\n- **I left out Tom's quote** because he hasn't approved it for public use. The file has a ready-made quote block you can paste in after the results section once he says yes.\n- **I didn't name Tom.** Kestrel agreed to be named, but that doesn't mean Tom agreed to be quoted on his duplicate estimate or the meeting time. I called him \"their VP of Sales.\" When you ask him about the quote, you can ask about using his name too.\n- **The 30% is shown as his estimate,** since it was a guess at kickoff, not a measured number.\n- **There's no number for the duplicate drop.** Your ops lead only said \"way down,\" so I attributed that to them and didn't invent a percentage. If you have before-and-after counts from HubSpot, a real number would make this much stronger.\n- **\"Forecast calls turned into arguments\"** is my guess at what having no agreed pipeline looked like day to day. Change or remove it if it doesn't match what happened.\n- **The 90-to-30-minute figure** is something Tom told you on your wrap-up call. Using it seems reasonable, but a quick check with him when you ask about the quote would be safest.\n- **[link]** is a placeholder for your website or booking page.",
+  "result": "Here's the post. I also saved it to `kestrel-linkedin-post.md` along with an optional quote block and a checklist for before you publish.\n\n---\n\nKestrel Robotics had 14 deal stages across 3 pipelines.\n\nNobody could agree on which pipeline was the real one.\n\nWhen a 140-person B2B team can't trust its CRM, the cost shows up in places you don't expect. At Kestrel, one place was the weekly forecast meeting: 90 minutes, a lot of it spent arguing about whose numbers were right.\n\nHere's what we did with their HubSpot portal:\n\n🔹 Merged 3 pipelines into 1, with 6 stages instead of 14\n🔹 Set up deduplication rules (at kickoff, the team estimated about 30% of contacts were duplicates)\n🔹 Rebuilt the lifecycle stage logic so contacts move through the funnel the same way every time\n🔹 Trained the SDR team so the clean setup stays clean\n\nThe results:\n\n✅ One pipeline, six stages, one version of the truth\n✅ Duplicates are \"way down,\" according to their ops team\n✅ The weekly forecast meeting went from 90 minutes to 30\n\nThat last one is my favorite. Cleaning up a CRM isn't really about tidy data. It's about getting an hour back every week so the sales team can spend it selling.\n\nIf your HubSpot portal has turned into something your team works around instead of works in, let's talk.\n\n#HubSpot #RevOps #SalesOps #CRM #B2B\n\n---\n\n**Assumptions I made:**\n- **I left Tom's quote out.** He hasn't approved it for public use yet. The file has it ready to paste in once he signs off.\n- **The 30% is presented as the team's estimate.** It was a guess at kickoff, not a measurement. I didn't put Tom's name on it, and the post doesn't claim you cut duplicates by any specific percentage.\n- **\"Way down\" stays as it is.** There's no real after-number. If the ops lead can give you actual before/after duplicate counts, use them. That would be the strongest line in the post.\n- **The 90 → 30 minutes is stated as a result, not quoted from Tom.** He told you that in a private call, so it's worth a quick check that he's OK with it being public.\n- **The voice is you posting from your own account.** If it goes on the Northbeam company page, change \"my favorite\" to \"our favorite.\" You could also tag the Kestrel Robotics page, since they agreed to be named.",
   "model": "claude-opus-5-5",
-  "cost_usd": 0.1105524,
+  "cost_usd": 0.1154372,
   "num_turns": 2,
-  "duration_s": 22.2,
+  "duration_s": 20.1,
   "is_error": false,
   "tool_calls": [
     {
       "tool": "Write",
-      "input": "{\"file_path\": \"/tmp/linkedin-eval-4v2mxquy/ws/kestrel-linkedin-post.md\", \"content\": \"# LinkedIn post: Kestrel Robotics case study\\n\\n## Ready to post (no client..."
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-4t4oy9bf/ws/kestrel-linkedin-post.md\", \"content\": \"# LinkedIn case study: Kestrel Robotics\\n\\n## Post (ready to publish)\\n\\nKe..."
     }
   ],
   "skills_invoked": [],
   "scripts_run": [],
+  "files_saved": [
+    "kestrel-linkedin-post.md"
+  ],
   "skill": "linkedin-case-study-builder",
   "case": "case-01-partial-proof",
   "run": "without_skill",
   "condition": "without_skill",
   "exit_code": 0,
-  "wall_s": 23.5
+  "wall_s": 21.6
 }

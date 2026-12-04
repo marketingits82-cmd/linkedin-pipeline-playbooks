@@ -1,0 +1,40 @@
+{
+  "result": "# Auditoría de la página de empresa: Cadena Fría Analytics\n\n**Suposiciones:**\n- No he visto logo, portada, ubicación ni web, y asumo que existen.\n- Asumo que la web y los perfiles de los fundadores cuentan lo mismo que ustedes me han contado.\n- No hay analíticas, así que valoro la actividad solo por lo visible (3 publicaciones al mes).\n- Solo uso como prueba lo que me han dicho: 7 clientes en España. No hay resultados ni nombres de clientes, y no invento ninguno.\n- El botón de LinkedIn se llama \"Contact us\" (Contactar). Si su plan o sus permisos de administrador no lo permiten, deje \"Visitar sitio web\".\n\n## Diagnóstico\nLa página describe a una startup tecnológica genérica (\"digitalizar empresas\", \"IoT, Big Data, IA\"). No dice a quién ayudan (distribuidores de alimentos), qué problema resuelven (roturas de frío) ni qué piden al visitante (una demo). Lo que de verdad hacen es concreto y valioso, pero la página lo esconde, y por eso ningún distribuidor que busque \"monitorización de temperatura\" la encontraría ni la entendería.\n\n## Puntuación: 4/14 (Débil)\n\n| Área | Nivel | Evidencia |\n|---|---|---|\n| Completitud | 1/2 | Faltan por verificar logo, portada, ubicación y enlace a la web. |\n| Posicionamiento | 0/2 | No nombra comprador ni problema; usa términos como \"logística del futuro\". |\n| Descubribilidad | 0/2 | No aparecen \"cadena de frío\" ni \"temperatura\"; IoT, Big Data e IA son genéricas. |\n| Confianza | 0/2 | \"Última generación\" no tiene respaldo y no hay ninguna prueba. |\n| Conversión | 1/2 | El botón \"Visitar sitio web\" es genérico y About no pide la demo. |\n| Coherencia | 1/2 | No he visto la web ni los perfiles; la página parece otra empresa distinta. |\n| Actividad | 1/2 | 3 publicaciones al mes, menos de 1 por semana. |\n\n## Las tres correcciones principales\n1. **Posicionamiento:** nombrar al comprador, el problema y la diferencia (el filtro de aperturas de puerta).\n2. **Confianza:** quitar \"última generación\" y poner los 7 clientes. Si pueden, añadir un resultado y un cliente con nombre.\n3. **Descubribilidad:** meter \"cadena de frío\" y \"monitorización de temperatura\" en el eslogan, en About y en las especialidades.\n\n## Texto listo para pegar\n\n**Eslogan (elija una):**\n- A (recomendada): Monitorización de temperatura para cámaras y camiones frigoríficos de distribuidores de alimentos (97 caracteres)\n- B: Alertas cuando tu cámara o camión frigorífico se sale de rango (62)\n- C: Sensores y software que cuidan la cadena de frío de tu distribuidora (68)\n\n**Acerca de:**\n> Ayudamos a distribuidores de alimentos a vigilar la temperatura de sus cámaras frigoríficas y camiones refrigerados.\n>\n> Una rotura de frío se descubre tarde: cuando el producto ya está dañado o el cliente lo rechaza. Nuestros sensores y nuestro software miden la temperatura de forma continua y avisan en el momento en que algo se sale de rango.\n>\n> El software filtra las aperturas de puerta, para que las alertas sean excursiones de temperatura reales y no ruido de la carga y descarga.\n>\n> Trabajamos con 7 clientes en España.\n>\n> No hacemos software a medida ni consultoría de digitalización genérica: nos centramos en el control de temperatura en la cadena de frío.\n>\n> Si tienes cámaras o flota refrigerada, pide una demo: te enseñamos cómo se vería en tu operación.\n\n**Especialidades:** Monitorización de temperatura · Cadena de frío · Sensores IoT · Camiones refrigerados · Alertas de temperatura\n\n**Botón:** Contactar (Contact us), con el enlace a una página de la web donde se pida la demo. Si no existe, créenla antes. Es la única acción que debe aparecer, tanto en About como en el botón.\n\n**Portada:** \"Tu cadena de frío, vigilada 24/7. Alertas solo cuando importa.\" Si \"24/7\" no es exacto en su servicio, cámbienlo por \"Alertas en cuanto algo se sale de rango\".\n\n**Tres contenidos para fijar o repetir:**\n1. Un vídeo corto o una captura de una alerta real: una apertura de puerta filtrada frente a una excursión de temperatura real.\n2. Una publicación de caso de cliente (con permiso suyo): qué vigilaban, qué detectaron y qué cambió. `[PRUEBA NECESARIA]`\n3. Una guía práctica: \"Qué hacer en los primeros 15 minutos cuando salta una alerta en una cámara\".\n\n## Lagunas de confianza y pruebas\n- Falta un resultado medible, por ejemplo mermas evitadas o alertas detectadas. `[PRUEBA NECESARIA]`\n- Falta un cliente con nombre y permiso para citarlo, o un testimonio.\n- Hay que confirmar que \"7 clientes\" sigue siendo cierto el día que publiquen.\n- No afirmo ninguna certificación. Si cumplen APPCC o normas de cadena de frío, indíquenmelo para añadirlo.\n- El texto sobre lo que no hacen es una suposición mía. Quítenlo si no es cierto.\n\n## Mantenimiento a 30 días\n- Publicar una vez por semana, alternando prueba, opinión y práctica.\n- Pedir a los empleados y a los fundadores que cambien su titular para que diga lo mismo que la página.\n- Comprobar que el botón lleva a la demo y que la página de demo carga bien.\n- Invitar a seguir la página a los contactos de los 7 clientes y a los fundadores.\n- Revisar las analíticas a los 30 días y puntuar de nuevo.\n\n## Comprobaciones\n- Eslogan A: 97 caracteres. About: 758. Especialidades: 5. Botón: 10 caracteres.\n- Errores: 0. Advertencias: los límites de caracteres de la página son valores de trabajo que LinkedIn no publica, así que confírmenlos en el campo real.\n- No se pudo comprobar la prueba contra un perfil porque no hay ninguno creado.\n- El contenido de la portada y de los contenidos fijados no pasó por el validador.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.11832039999999999,
+  "num_turns": 6,
+  "duration_s": 28.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-company-page-optimizer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-exol6b9_/ws/.claude/skills/linkedin-company-page-optimizer && python3 scripts/profile.py missing --for linkedin-company-page-..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"sed -n 150,200p data/rubrics/company-page.json; mkdir -p /tmp/w && cat > /tmp/w/eval.json <<'E'\\n{\\\"subject\\\":\\\"Cadena Fría Analytics, LinkedIn Pag..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cat > /tmp/w/f.json <<'E'\\n{\\\"company_page_tagline\\\":\\\"Monitorización de temperatura para cámaras y camiones frigoríficos de distribuidores de alim..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-company-page-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-03-es-cold-chain",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 30.1
+}

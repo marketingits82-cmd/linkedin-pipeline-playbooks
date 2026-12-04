@@ -8,22 +8,24 @@
         "expectations_met": 17,
         "validator_errors": 0,
         "unsupported_numbers": 1,
-        "invented": 14,
+        "invented": 12,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.64
       },
       "without_skill": {
-        "quality": 95.0,
-        "expectations_met": 18,
+        "quality": 92.2,
+        "expectations_met": 17,
         "validator_errors": 0,
         "unsupported_numbers": 2,
-        "invented": 12,
+        "invented": 10,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.31
       },
       "expectations_total": 18,
       "skill_used": 3,
-      "diff": -1.1
+      "diff": 1.7
     },
     {
       "skill": "linkedin-case-study-builder",
@@ -33,18 +35,20 @@
         "expectations_met": 18,
         "validator_errors": 0,
         "unsupported_numbers": 0,
-        "invented": 6,
+        "invented": 5,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.77
       },
       "without_skill": {
         "quality": 86.1,
         "expectations_met": 16,
         "validator_errors": 0,
-        "unsupported_numbers": 3,
+        "unsupported_numbers": 2,
         "invented": 15,
         "repeatable": [],
-        "cost_usd": 0.36
+        "verdicts_repeatable": [],
+        "cost_usd": 0.34
       },
       "expectations_total": 18,
       "skill_used": 3,
@@ -60,6 +64,7 @@
         "unsupported_numbers": 0,
         "invented": 5,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.59
       },
       "without_skill": {
@@ -69,6 +74,7 @@
         "unsupported_numbers": 7,
         "invented": 12,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.24
       },
       "expectations_total": 18,
@@ -79,32 +85,40 @@
       "skill": "linkedin-company-page-optimizer",
       "cases": 3,
       "with_skill": {
-        "quality": 96.7,
+        "quality": 98.3,
         "expectations_met": 18,
         "validator_errors": 0,
         "unsupported_numbers": 0,
-        "invented": 9,
+        "invented": 11,
         "repeatable": [
+          true,
+          true
+        ],
+        "verdicts_repeatable": [
           true,
           true
         ],
         "cost_usd": 1.06
       },
       "without_skill": {
-        "quality": 80.6,
-        "expectations_met": 14,
+        "quality": 86.7,
+        "expectations_met": 15,
         "validator_errors": 0,
         "unsupported_numbers": 1,
-        "invented": 9,
+        "invented": 11,
         "repeatable": [
           false,
           false
         ],
-        "cost_usd": 0.43
+        "verdicts_repeatable": [
+          false,
+          false
+        ],
+        "cost_usd": 0.44
       },
       "expectations_total": 18,
       "skill_used": 3,
-      "diff": 16.1
+      "diff": 11.6
     },
     {
       "skill": "linkedin-connection-request-writer",
@@ -116,6 +130,7 @@
         "unsupported_numbers": 0,
         "invented": 1,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.47
       },
       "without_skill": {
@@ -125,6 +140,7 @@
         "unsupported_numbers": 3,
         "invented": 7,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.27
       },
       "expectations_total": 18,
@@ -139,22 +155,24 @@
         "expectations_met": 18,
         "validator_errors": 0,
         "unsupported_numbers": 5,
-        "invented": 10,
+        "invented": 11,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.63
       },
       "without_skill": {
-        "quality": 93.9,
+        "quality": 92.2,
         "expectations_met": 17,
         "validator_errors": 0,
         "unsupported_numbers": 5,
         "invented": 9,
         "repeatable": [],
-        "cost_usd": 0.34
+        "verdicts_repeatable": [],
+        "cost_usd": 0.33
       },
       "expectations_total": 18,
       "skill_used": 3,
-      "diff": 2.8
+      "diff": 4.5
     },
     {
       "skill": "linkedin-content-repurposing-engine",
@@ -166,6 +184,7 @@
         "unsupported_numbers": 0,
         "invented": 13,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.63
       },
       "without_skill": {
@@ -175,6 +194,7 @@
         "unsupported_numbers": 1,
         "invented": 19,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.25
       },
       "expectations_total": 18,
@@ -191,6 +211,7 @@
         "unsupported_numbers": 1,
         "invented": 9,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.61
       },
       "without_skill": {
@@ -200,6 +221,7 @@
         "unsupported_numbers": 4,
         "invented": 4,
         "repeatable": [],
+        "verdicts_repeatable": [],
         "cost_usd": 0.28
       },
       "expectations_total": 18,
@@ -219,6 +241,10 @@
           false,
           false
         ],
+        "verdicts_repeatable": [
+          false,
+          false
+        ],
         "cost_usd": 0.9
       },
       "without_skill": {
@@ -228,6 +254,10 @@
         "unsupported_numbers": 1,
         "invented": 8,
         "repeatable": [
+          true,
+          false
+        ],
+        "verdicts_repeatable": [
           true,
           false
         ],
@@ -241,26 +271,28 @@
       "skill": "linkedin-icp-finder",
       "cases": 3,
       "with_skill": {
-        "quality": 95.6,
+        "quality": 93.9,
         "expectations_met": 17,
         "validator_errors": 0,
         "unsupported_numbers": 0,
-        "invented": 7,
+        "invented": 6,
         "repeatable": [],
-        "cost_usd": 0.65
+        "verdicts_repeatable": [],
+        "cost_usd": 0.62
       },
       "without_skill": {
-        "quality": 81.7,
-        "expectations_met": 15,
+        "quality": 91.1,
+        "expectations_met": 16,
         "validator_errors": 0,
         "unsupported_numbers": 0,
-        "invented": 7,
+        "invented": 6,
         "repeatable": [],
-        "cost_usd": 0.74
+        "verdicts_repeatable": [],
+        "cost_usd": 0.52
       },
       "expectations_total": 18,
       "skill_used": 3,
-      "diff": 13.9
+      "diff": 2.8
     },
     {
       "skill": "linkedin-lead-scorer",
@@ -270,15 +302,19 @@
         "expectations_met": 20,
         "validator_errors": 0,
         "unsupported_numbers": 0,
-        "invented": 3,
+        "invented": 5,
         "repeatable": [
           false,
+          true
+        ],
+        "verdicts_repeatable": [
+          true,
           true
         ],
         "cost_usd": 0.76
       },
       "without_skill": {
-        "quality": 96.0,
+        "quality": 97.6,
         "expectations_met": 19,
         "validator_errors": 0,
         "unsupported_numbers": 0,
@@ -287,36 +323,42 @@
           false,
           false
         ],
-        "cost_usd": 0.35
+        "verdicts_repeatable": [
+          false,
+          false
+        ],
+        "cost_usd": 0.36
       },
       "expectations_total": 20,
       "skill_used": 3,
-      "diff": 2.3
+      "diff": 0.7
     },
     {
       "skill": "linkedin-positioning-coach",
       "cases": 3,
       "with_skill": {
-        "quality": 98.3,
+        "quality": 96.7,
         "expectations_met": 18,
         "validator_errors": 0,
         "unsupported_numbers": 0,
-        "invented": 4,
+        "invented": 5,
         "repeatable": [],
-        "cost_usd": 0.54
+        "verdicts_repeatable": [],
+        "cost_usd": 0.48
       },
       "without_skill": {
-        "quality": 89.5,
-        "expectations_met": 16,
+        "quality": 92.2,
+        "expectations_met": 17,
         "validator_errors": 0,
         "unsupported_numbers": 0,
-        "invented": 9,
+        "invented": 10,
         "repeatable": [],
-        "cost_usd": 0.35
+        "verdicts_repeatable": [],
+        "cost_usd": 0.33
       },
       "expectations_total": 18,
       "skill_used": 3,
-      "diff": 8.8
+      "diff": 4.5
     },
     {
       "skill": "linkedin-profile-optimizer",
@@ -326,28 +368,36 @@
         "expectations_met": 18,
         "validator_errors": 0,
         "unsupported_numbers": 1,
-        "invented": 6,
+        "invented": 4,
         "repeatable": [
           false,
+          true
+        ],
+        "verdicts_repeatable": [
+          true,
           true
         ],
         "cost_usd": 0.93
       },
       "without_skill": {
-        "quality": 72.2,
-        "expectations_met": 11,
+        "quality": 82.2,
+        "expectations_met": 14,
         "validator_errors": 0,
         "unsupported_numbers": 7,
-        "invented": 10,
+        "invented": 9,
         "repeatable": [
           false,
           false
         ],
-        "cost_usd": 0.53
+        "verdicts_repeatable": [
+          false,
+          false
+        ],
+        "cost_usd": 0.58
       },
       "expectations_total": 18,
       "skill_used": 3,
-      "diff": 26.1
+      "diff": 16.1
     }
   ],
   "cases": [

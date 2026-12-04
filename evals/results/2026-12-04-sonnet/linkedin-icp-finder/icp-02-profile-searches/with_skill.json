@@ -1,0 +1,29 @@
+{
+  "result": "Here's the ICP from `linkedin-profile.json` as Sales Navigator filters and Boolean strings. The profile is marked fictional, so treat it as an example.\n\n## Assumptions\n- **Buyer:** Controller is the primary buyer and champion. VP Finance and Head of Accounting are the economic buyer and a second champion. A CFO is a trigger signal and an exclusion from the core title list, since they rarely run the close.\n- **Stage:** Sales Navigator has no reliable Series A/B filter. I approximate it with headcount of 51–500 and private company type, and use keywords to confirm.\n- **Disqualifiers:** \"Single entity\" and \"in-house ERP\" can't be filtered on LinkedIn. I only exclude what is visible, such as headcount under 51, and flag the rest for manual checks.\n- **Industries:** \"E-commerce\" maps to LinkedIn's Online Retail and Internet Marketplace Platforms.\n- **Boolean limits:** Sales Navigator caps Boolean at roughly 15 terms per field. Google X-ray results are partial and stale, so use them for discovery only.\n\n## ICP\n- **Who:** Controller, VP Finance, Head of Accounting.\n- **Company:** B2B SaaS or marketplace, 51–500 employees, Series A/B, US and Canada.\n- **Pain:** Intercompany reconciliation and a 12-day close across multiple entities.\n- **Anti-ICP:** Single entity, under 20 employees, in-house ERP.\n\n## Sales Navigator recipe (Lead search)\n| Filter | Setting |\n|---|---|\n| Current job title | Include the Boolean below |\n| Seniority level | Director, VP, Manager (Controllers often sit at Manager or Director) |\n| Function | Finance |\n| Company headcount | 51–200, 201–500 |\n| Industry | Software Development, Technology, Information and Internet, Internet Marketplace Platforms, Online Retail |\n| Geography | United States, Canada |\n| Company type | Privately Held |\n| Keywords | `intercompany OR \"multi-entity\" OR consolidation OR \"month-end close\"` |\n| Spotlight (for triggers) | Changed jobs in last 90 days; Posted on LinkedIn in last 30 days |\n| Exclude | Past colleague or existing lead lists, to avoid duplicates |\n\n**Title field:**\n```\n(\"Controller\" OR \"Corporate Controller\" OR \"Group Controller\" OR \"Assistant Controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President Finance\" OR \"Head of Accounting\" OR \"Head of Finance\") NOT (Intern OR Student OR \"Financial Controller\" OR Consultant OR Fractional)\n```\nI excluded \"Financial Controller\" because it often means a UK or EU role. Remove that exclusion if you want to include it.\n\n## Boolean X-ray strings\n**Tight:**\n```\nsite:linkedin.com/in/ (\"Controller\" OR \"VP Finance\" OR \"Head of Accounting\") (\"B2B SaaS\" OR marketplace) (\"intercompany\" OR \"multi-entity\" OR \"month-end close\") (\"United States\" OR Canada) -intern -student -consultant\n```\n**Broad:**\n```\nsite:linkedin.com/in/ (\"Controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Head of Accounting\" OR \"Director of Accounting\") (SaaS OR marketplace OR ecommerce) (\"Series A\" OR \"Series B\" OR \"Series C\") (close OR consolidation OR audit) -intern -student\n```\n\n## Trigger watchlist\n1. **New CFO hired.** Search `\"Chief Financial Officer\"` with Changed jobs set to the last 90 days at target companies. New CFOs usually review the close process within their first quarter.\n2. **Second legal entity opened.** Watch for posts and company news mentioning a new subsidiary, a UK, EU or Canada entity, or an acquisition.\n3. **First-audit prep.** Look for posts or job ads that mention \"SOC 2\", \"first audit\" or \"audit-ready\". Also watch for hiring of an Accounting Manager or Technical Accounting role.\n4. **Finance hiring surge.** Use Account search with the Department headcount growth (Finance) filter, and look for Controller or Senior Accountant openings.\n5. **Relevant posts.** Use Posted on LinkedIn plus the keywords \"intercompany\", \"close\", and \"reconciliation\" to find people already discussing the problem.\n\n## Manual checks before outreach\nThese can't be filtered, so check them on each profile or company page:\n- Whether the company has more than one entity. Look at its \"Locations\" tab and its job ads.\n- Whether it runs an in-house ERP. Job ads naming NetSuite, QuickBooks or Sage are good signs. \"Custom ERP\" is a disqualifier.\n\n## Saving to the profile\nYour profile already holds this ICP, and I changed nothing in it. I'd suggest adding \"Changed CFO in last 90 days\" to `triggers` and \"Custom or in-house ERP in job ads\" to `disqualifiers`. I haven't made either change. Say \"save it\" if you want them written to `linkedin-profile.json`.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0705299,
+  "num_turns": 4,
+  "duration_s": 19.2,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-icp-finder\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-8c276au8/ws/linkedin-profile.json\"}"
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-icp-finder"
+  ],
+  "scripts_run": [],
+  "files_saved": [],
+  "skill": "linkedin-icp-finder",
+  "case": "icp-02-profile-searches",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 20.3
+}

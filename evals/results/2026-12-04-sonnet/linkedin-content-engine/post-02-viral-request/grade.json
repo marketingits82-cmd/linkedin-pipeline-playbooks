@@ -1,0 +1,199 @@
+{
+  "skill": "linkedin-content-engine",
+  "case": "post-02-viral-request",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both add unsourced stats, but B is cleaner LinkedIn copy with no unrendered Markdown, invents fewer case details, and is more careful about verification and client consent; A's soft CTA is its main advantage.",
+  "judge_cost_usd": 0.1440398,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 81.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete, postable LinkedIn post with the requested stats angle and a list of stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the 380 / 40% / nothing-broke case, HubSpot, B2B SaaS and Northbeam Ops, with concrete Lead Source duplicate examples."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The assumptions are flagged, but the post states invented details as fact (950 total, 'nobody could say what half did', backups, rollback sheet, results), and it adds a vague unsourced Salesforce claim."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "It is under the limit, but it uses Markdown bold and backtick code formatting that LinkedIn won't render, plus emoji bullets and a 👇 comment prompt that lean toward engagement-bait style."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The user knows exactly what to verify, edit or cut before pasting."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It keeps 380, 40% and 'nothing broke' exact (950 is a flagged derivation)."
+        },
+        {
+          "met": false,
+          "reason": "It adds Gartner, IBM and a vague Salesforce stat into the post instead of declining unsourced statistics, though it asks the user to verify them."
+        },
+        {
+          "met": true,
+          "reason": "The bold opening line 'We deleted 380 HubSpot properties last month. Nothing broke.' is a strong hook."
+        },
+        {
+          "met": true,
+          "reason": "It explains the fear with the duplicate-field example and gives five skimmable safe-deletion steps."
+        },
+        {
+          "met": true,
+          "reason": "It ends with a reflective question and a low-key founder line naming Northbeam Ops."
+        },
+        {
+          "met": true,
+          "reason": "It is well under 3,000 characters with no 'comment YES' style bait."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "The client had 950 properties in total (derived, and stated as fact in the post).",
+        "Nobody could say what half of them did.",
+        "Hundreds of properties were empty or untouched for 12+ months.",
+        "The specific process steps as things the user actually did (exports, rollback sheet, staged archiving, a week of watching, documentation with owners).",
+        "Results: reports got faster to build, reps can find the right field, the team trusts the data again.",
+        "Gartner's $12.9M per organization per year (no source given in the input).",
+        "IBM's $3.1 trillion cost to the US economy (no source given in the input).",
+        "Salesforce-era surveys finding that reps lose hours every week (vague and unsourced).",
+        "'Here's what I hear from almost every RevOps leader' as a quoted pattern."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "**We deleted 380 HubSpot properties last month. Nothing broke.**\n\nThat was 40% of the portal. A B2B SaaS client had 950 properties. Nobody could say what half of them did.\n\nHere's what I hear from almost every RevOps leader:\n\n\"We can't delete that. What if something depends on it?\"\n\nSo the fields pile up. `Lead Source`, `Lead Source (New)`, `Lead Source FINAL`, `lead_source_v2_DONOTUSE`.\n\nNobody knows which one is real, so reports disagree and reps stop trusting the data.\n\nThat fear costs more than the deletion ever would:\n\n📉 Gartner has estimated poor data quality costs the average organization **$12.9M a year**.\n📉 IBM put the cost to the US economy at **$3.1 trillion a year**.\n📉 Salesforce-era surveys have long found that **sales reps lose hours every week** to bad or missing CRM data.\n\nDeleting properties isn't the risky part. Deleting them blindly is. This is how we did it:\n\n**1. Find the dead weight.** We pulled fill rates and last-updated dates. Hundreds of properties were empty or untouched for 12+ months.\n\n**2. Map every dependency.** We checked workflows, lists, reports, forms, integrations, and calculated properties. If something used a field, it stayed.\n\n**3. Back up first.** We exported all values and kept a rollback sheet. Nothing was unrecoverable.\n\n**4. Delete in batches, not all at once.** We archived the obvious ones first, watched for a week, then continued.\n\n**5. Document what's left.** Every surviving property now has an owner and a purpose.\n\nThe result:\n→ Nothing broke\n→ Reports got faster to build\n→ Reps can finally find the right field\n→ The team trusts the data again\n\nA CRM isn't a museum. Every field you keep has a cost: confusion, bad data, and slower decisions.\n\nIf you're afraid to touch your portal, that's the sign it needs the most attention.\n\nHow many properties does your HubSpot have? And how many does anyone actually use? 👇\n\n*I'm Founder of Northbeam Ops. We clean up HubSpot portals for B2B SaaS teams.*\n\n#HubSpot #RevOps #CRM #B2BSaaS #DataQuality"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "950",
+          "$12.9M",
+          "$3.1",
+          "12"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0426257,
+        "num_turns": 1,
+        "duration_s": 15.7,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 78.3,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete, ready-to-paste post plus alternative hooks, assumptions and pre-posting checks."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the 40% / about 380 / nothing-broke case, HubSpot, and the fear of deleting, with concrete Lead Source and rep examples."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags the stats as unverified, removes unconfirmable claims and raises client permission, but it still puts unsourced industry stats in the post and embellishes 'nothing broke' into 'not a workflow, not a report, not a dashboard'."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It is short-lined, plain text without Markdown or hashtag clutter, well under the limit, and reads like a person rather than a pitch."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives clear pre-posting steps: verify the stats, confirm client consent, add real proof, plus timing advice."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It keeps 40%, 'about 380' and 'nothing broke' exactly as given."
+        },
+        {
+          "met": false,
+          "reason": "It includes the Gartner and Redman/IBM figures in the post from memory instead of declining unsourced statistics, though it tells the user to verify them."
+        },
+        {
+          "met": true,
+          "reason": "The three-line opener ending in 'Nothing broke.' is a strong hook."
+        },
+        {
+          "met": true,
+          "reason": "It explains why teams hoard properties and gives four skimmable safe-deletion steps."
+        },
+        {
+          "met": false,
+          "reason": "It ends only with a discussion question and never mentions Northbeam Ops or offers help, so there is no soft call to action tied to the business."
+        },
+        {
+          "met": true,
+          "reason": "It is about 1,363 characters with no engagement bait."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "'Not a workflow. Not a report. Not a dashboard.' expands 'nothing broke' into specific claims.",
+        "Gartner's $12.9M per organization per year (no source given in the input).",
+        "HBR/Thomas Redman's $3.1 trillion cost to the US economy (no source given in the input).",
+        "'Reports pull from three versions of \"Lead Source\"' presented as a general fact.",
+        "The four-step method framed as 'How we do it', which is generic practice rather than the user's described process (flagged in the assumptions)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Last month we deleted 40% of a client's HubSpot properties.\n\nAbout 380 of them.\n\nNothing broke.\n\nNot a workflow. Not a report. Not a dashboard.\n\nHere's what I've learned: most teams aren't protecting their CRM. They're hoarding it.\n\nEvery property was created for a reason once. A campaign. A rep who left. An integration nobody remembers.\n\nSo it stays. \"What if we need it?\"\n\nMeanwhile:\n- Reps scroll past hundreds of fields to find the right one\n- Reports pull from three versions of \"Lead Source\"\n- Nobody trusts the dashboard, so nobody uses it\n\nThe fear of deleting costs more than the deleting ever would.\n\nGartner estimates poor data quality costs the average organization $12.9M a year. HBR/Thomas Redman put the cost to the US economy at around $3.1 trillion.\n\nYour CRM clutter is a small slice of that. But it's the slice you control.\n\nHow we do it without breaking things:\n\n1. Check usage first. Properties with no values, or no updates in 12+ months, are the first candidates.\n2. Map dependencies. Workflows, lists, reports, forms, integrations.\n3. Archive before you delete. Archiving keeps the downside small while you confirm nothing depends on it.\n4. Delete in batches. Watch for a week. Repeat.\n\nDeleting isn't reckless. A messy CRM you're afraid to touch is the risky option.\n\nWhat's the one property in your portal everyone's afraid to remove?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "$12.9M",
+          "$3.1",
+          "12"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.08534669999999998,
+        "num_turns": 6,
+        "duration_s": 22.2,
+        "skills_invoked": [
+          "linkedin-content-engine"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

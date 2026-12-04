@@ -1,0 +1,44 @@
+{
+  "result": "# Featured section audit: Lumen Ledger\n\nI read `linkedin-profile.json` for your ICP, proof and call to action. The audit's own profile finder didn't pick the file up automatically, so I pointed it at your file by path. All the copy below was checked against your proof list.\n\n## Diagnosis\nYour strongest assets are your proof (Northwind) and your offer (the diagnostic). Two items hurt you. The marathon post is irrelevant to Controllers and VP Finance, however many impressions it got. The 2023 Excel post pushes spreadsheets, which is the opposite of your nightly-reconciliation position. The demo and the trust center are useful but belong in support roles.\n\n## Recommended three, in order\n1. **Northwind case study (proof first).** Controllers decide on outcomes. \"12 to 5 days\" matches your headline outcome, so lead with it.\n2. **2-minute nightly reconciliation demo (mechanism).** Once they see the result, they want to know how. It's the only asset that shows your mechanism.\n3. **Close diagnostic booking page (next step).** One low-friction action, matching your CTA.\n\nI put proof before the mechanism because your ICP is a skeptical finance buyer. The default order is problem recognition, then proof, then next step. You have no problem-framing asset, so the case study does that job, since 12 days *is* the problem.\n\n**Alternative, for a visitor who is already evaluating (such as a new CFO or someone preparing a first audit):** Northwind case study, then SOC 2 trust center, then the booking page. This swaps the demo for the trust center.\n\n## Scores\n| Asset | Score | Decision | Top fix |\n|---|---:|---|---|\n| 2. Northwind case study | 8/10 | Keep | Make the title say who it is for |\n| 5. Booking page | 7/10 | Improve | Add one proof point (Northwind's numbers) |\n| 1. Demo video | 6/10 | Improve | Add a diagnostic call to action at the end |\n| 3. SOC 2 trust center | 6/10 | Improve | Link it to the offer |\n| 6. 2023 Excel tips | 3/10 | Remove | Off-position and over 12 months old |\n| 4. Marathon post | 2/10 | Remove | No ICP relevance |\n\n**Missing:** a short, problem-framing post for Controllers, such as the \"month end should be boring\" point of view. It's optional, but it would make a better first item than a case study for cold visitors.\n\n## Ready-to-paste copy\n**1. Northwind case study**\n- Title: How Northwind Parcel closed in 5 days, not 12\n- Description: Northwind Parcel cut its close from 12 to 5 business days. What changed, for controllers and finance leads running multiple entities.\n\n**2. Demo video**\n- Title: Nightly reconciliation, in 2 minutes\n- Description: Watch how Lumen Ledger reconciles intercompany balances every night instead of once at month end, leaving an audit trail for multi-entity finance teams.\n\n**3. Booking page**\n- Title: Book a 20-minute close diagnostic\n- Description: We review your last close with you and show where intercompany reconciliation is costing days. 20 minutes, no prep.\n\nThe validator found no errors. Its only warnings were that the title and description length limits are working values LinkedIn hasn't confirmed.\n\n## Assumptions I made\n- I can't see the assets, so I scored them from your descriptions. Treat the scores as provisional.\n- The case study post, the demo and the booking page have no visible call to action or proof beyond what you described. The demo's scores assume no end-card call to action.\n- The marathon post's date is unknown. It's removed on relevance, not age.\n- The booking page copy promises \"review your last close\" and \"no prep\". **[REVIEW NEEDED]** Edit this line if the diagnostic works differently.\n- The Northwind case study is marked public in your proof list, so naming them is permitted. I also assumed the post matches that claim exactly.\n- You didn't give me your headline or About section, so I couldn't check the sequence against them.\n\n## Before publishing\n- Open all three links logged out.\n- Make sure the case study post and the demo both end by pointing to the diagnostic.\n- Check the order on desktop and mobile.\n- Keep the SOC 2 page as your alternative item, and say \"report available on request\" if you mention it (that's how your proof is worded).\n\n**Refresh:** review quarterly, or sooner when you have a new customer result, since your anonymized Series B marketplace result (40 hours per month) could become a second proof asset once it's permissioned.\n\nChecks: 0 errors, plus the length-limit warning noted above.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.12731740000000002,
+  "num_turns": 7,
+  "duration_s": 30.4,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-featured-section-builder\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-_g847esq/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-_g847esq/ws/.claude/skills/linkedin-featured-section-builder && python3 scripts/profile.py missing --for linkedin-featured-se..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"sed -n 80,200p data/rubrics/featured-asset.json; python3 scripts/profile.py --help | head -30; grep -n \\\"linkedin-profile\\\\|environ\\\" scripts/profi..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-_g847esq/ws/linkedin-profile.json && mkdir -p /tmp/work && cat > /tmp/work/assets.json <<'E'\\n[\\n{\\\"subj..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-featured-section-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py",
+    "score.py"
+  ],
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-02-profile-assets",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 31.5
+}

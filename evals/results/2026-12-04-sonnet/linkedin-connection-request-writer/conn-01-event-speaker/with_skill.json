@@ -1,0 +1,35 @@
+{
+  "result": "**Recommendation:** Send a note. You have a real, recent trigger: you were at her talk. Keep the note short and don't mention your consultancy yet.\n\n**Assumptions**\n- Free account, so I stayed under 200 characters. Check the limit your invite screen shows.\n- You attended in person and have no prior contact with Dana.\n- I didn't invent anything she said beyond the topic you gave me (CRM hygiene), so no quotes or specific takeaways.\n- No saved profile was found, so I didn't match your voice. I used a plain, friendly tone.\n\n**Best note (141 characters, checked against the 200-character Basic limit)**\n> Hi Dana, I was in the audience for your CRM hygiene talk at last week's RevOps meetup. I'd like to stay connected and keep up with your work.\n\n**Alternative 1: a takeaway angle (157 characters, Basic)**\n> Hi Dana, your CRM hygiene talk at last week's RevOps meetup was a good reminder that clean data is an ongoing habit, not a one-time project. Glad to connect.\n\nOnly send this one if that idea matches what she actually said. I inferred it. Swap in a real takeaway if you have one.\n\n**Alternative 2: light shared relevance (167 characters, Basic)**\n> Hi Dana, I was at the RevOps meetup last week and caught your CRM hygiene session. I work on HubSpot clean-up, so it's a topic close to my day-to-day. Glad to connect.\n\nThis one mentions your work in passing without offering anything. It's slightly more forward, so use it if you'd like her to know your background up front.\n\n**Personalization used:** Only the meetup, her CRM hygiene talk, and the fact that you attended.\n\n**After she accepts (send separately, not with the request)**\n> Thanks for connecting, Dana. One thing from your talk I keep thinking about: [a specific point you actually remember]. Curious how that's played out at your company since you started working on it.\n\nFill in the bracket with something real. If nothing comes to mind, skip the follow-up and engage with her posts for a while first.\n\n**Checks:** The validator passed all three notes with no errors or warnings. The proof check was skipped because there's no profile on file.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0660291,
+  "num_turns": 5,
+  "duration_s": 12.3,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-connection-request-writer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-p5trzm5v/ws/.claude/skills/linkedin-connection-request-writer && python3 scripts/profile.py missing --for linkedin-connection..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-p5trzm5v/ws/.claude/skills/linkedin-connection-request-writer\\nv(){ python3 scripts/validate.py --field connection_note_basic..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-connection-request-writer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-01-event-speaker",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 13.5
+}

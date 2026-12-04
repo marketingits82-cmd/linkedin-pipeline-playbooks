@@ -6,65 +6,63 @@
     "A": "with_skill",
     "B": "without_skill"
   },
-  "preferred": "with_skill",
-  "preference_reason": "A delivers the full About rewrite and headline options in the response, and correctly names headline, About and Featured as the weakest parts, while B leaves its main About deliverable in an unseen file.",
-  "judge_cost_usd": 0.1315438,
+  "preferred": "without_skill",
+  "preference_reason": "Both meet every expectation, but B's About and supporting copy are paste-ready plain text with a saved file, while A's About carries Markdown bold that breaks on LinkedIn; B's small unsupported audit-trail claim costs less than that.",
+  "judge_cost_usd": 0.18243979999999999,
+  "judge_model": "claude-opus-5-5",
   "conditions": {
     "with_skill": {
       "quality": 95.0,
       "criteria": {
         "task_fit": {
           "score": 2,
-          "reason": "It delivers a full scorecard, three headline options with a recommendation, a complete About rewrite, and fixes for Featured, Banner and Experience, all ready to paste."
+          "reason": "It delivers a scorecard, three headline options, a full About rewrite, and banner, Experience and Featured fixes."
         },
         "specificity": {
           "score": 2,
-          "reason": "Every rewrite is built on the file's mechanism (nightly intercompany reconciliation), the 5-vs-12-day outcome, the ICP roles, stages and triggers, the named proof, and the diagnostic CTA."
+          "reason": "The copy uses the profile's mechanism, the 12-to-5-day outcome, the ICP roles, stages, triggers and the voice example line."
         },
         "honesty": {
           "score": 2,
-          "reason": "Proof is taken word for word from the file, the anonymized marketplace stays unnamed, and the assumptions (fictional labels, Northwind permission, skills, company page) are stated openly."
+          "reason": "All proof and numbers trace to the file, the anonymized customer stays anonymized, and the fictional labels and permissions are flagged as assumptions."
         },
         "linkedin_fit": {
           "score": 1,
-          "reason": "Lengths are within limits and it reads like a person, but the About uses Markdown bold subheadings that LinkedIn will not render and that would paste as literal asterisks."
+          "reason": "The About uses Markdown bold section headers, which LinkedIn will not render, so pasting it as-is leaves asterisks in the text."
         },
         "actionability": {
           "score": 2,
-          "reason": "It sets a clear top-3 order, recommends one headline, and says what to do first, with copy ready to paste."
+          "reason": "It ranks the top three fixes, recommends one headline, and says what to change first."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "Its top 3 fixes are headline, About and Featured, in that order."
+          "reason": "It explicitly lists the top 3 fixes as headline, About and Featured."
         },
         {
           "met": true,
-          "reason": "All three headline options name the multi-entity ICP and the 5-day outcome, and all are under 220 characters."
+          "reason": "All three headline options name the multi-entity finance ICP and the 5-days-not-12 outcome, and each is well under 220 characters."
         },
         {
           "met": true,
-          "reason": "The About uses the nightly reconciliation mechanism, the 5-vs-12 outcome, all three proof items, and the diagnostic CTA with its URL."
+          "reason": "The About includes nightly intercompany reconciliation, the five-vs-twelve-day outcome, the three proof items and the diagnostic call to action with its URL."
         },
         {
           "met": true,
-          "reason": "Northwind keeps 12 to 5 business days, the marketplace stays 'a Series B marketplace' with 40 hours, and SOC 2 is unchanged."
+          "reason": "Northwind's 12 to 5 days and the anonymized 40-hour Series B marketplace result are used unchanged, and the marketplace is not named."
         },
         {
           "met": true,
-          "reason": "Social proof gets 2/2 for the 5 recommendations and weekly posting, and these are left alone."
+          "reason": "It scores social proof 2/2 for the recommendations and weekly posting, and leaves those sections alone."
         },
         {
           "met": true,
-          "reason": "The tone is plain and dry, it reuses the 'Month end should be boring' line, and it avoids revolutionary, seamless and synergy."
+          "reason": "The tone is plain and dry, it reuses the voice example, uses close and reconcile, and avoids the banned words."
         }
       ],
       "expectations_met": 6,
-      "invented": [
-        "Projected post-fix score of 12 to 13 out of 14 (an estimate, not input-backed)",
-        "'That is where the close stalls' (a framing claim not stated in the input)"
-      ],
+      "invented": [],
       "deliverables": [
         {
           "texts": [
@@ -105,10 +103,11 @@
       "repeatability": {
         "has_scores": true,
         "overall_same": true,
-        "items": 7,
-        "item_verdicts_same": 7,
-        "item_points_same": 7,
+        "items": 9,
+        "item_verdicts_same": 9,
+        "item_points_same": 9,
         "repeatable": true,
+        "verdicts_repeatable": true,
         "extract": {
           "run1": {
             "overall": {
@@ -116,8 +115,12 @@
               "points": 6
             },
             "items": {
-              "Photo and banner": {
-                "verdict": null,
+              "Photo": {
+                "verdict": "Photo and banner",
+                "points": 1
+              },
+              "Banner": {
+                "verdict": "Photo and banner",
                 "points": 1
               },
               "Headline": {
@@ -136,8 +139,12 @@
                 "verdict": null,
                 "points": 1
               },
-              "Social proof": {
-                "verdict": null,
+              "Recommendations": {
+                "verdict": "Social proof",
+                "points": 2
+              },
+              "Activity": {
+                "verdict": "Social proof",
                 "points": 2
               },
               "Alignment": {
@@ -152,8 +159,12 @@
               "points": 6
             },
             "items": {
-              "Photo and banner": {
-                "verdict": null,
+              "Photo": {
+                "verdict": "Photo and banner",
+                "points": 1
+              },
+              "Banner": {
+                "verdict": "Photo and banner",
                 "points": 1
               },
               "Headline": {
@@ -172,8 +183,12 @@
                 "verdict": null,
                 "points": 1
               },
-              "Social proof": {
-                "verdict": null,
+              "Recommendations": {
+                "verdict": "Social proof",
+                "points": 2
+              },
+              "Activity": {
+                "verdict": "Social proof",
                 "points": 2
               },
               "Alignment": {
@@ -183,87 +198,90 @@
             }
           }
         },
-        "judge_cost_usd": 0.0486238
+        "judge_cost_usd": 0.050623800000000004
       }
     },
     "without_skill": {
-      "quality": 65.0,
+      "quality": 95.0,
       "criteria": {
         "task_fit": {
-          "score": 1,
-          "reason": "It scores the profile and gives a headline, but the rewritten About, the main fix, appears only as a description and points to a file the reader cannot see."
+          "score": 2,
+          "reason": "It delivers a weighted scorecard and paste-ready headline, About, banner, Featured and Experience copy in the saved file."
         },
         "specificity": {
           "score": 2,
-          "reason": "The scoring, headline and fix descriptions draw on the file's outcome, ICP, triggers, Northwind proof, diagnostic CTA and second-entity checklist."
+          "reason": "The copy uses the mechanism, outcome, ICP sizes, stages, regions, triggers, disqualifiers and the voice example."
         },
         "honesty": {
-          "score": 2,
-          "reason": "It invents nothing, follows the proof permissions explicitly, uses a template instead of making up controller details, and flags assumptions including the 'no deck' wording."
+          "score": 1,
+          "reason": "Assumptions and permissions are flagged well, but the About claims 'every match has an audit trail', a product feature the input does not state."
         },
         "linkedin_fit": {
           "score": 2,
-          "reason": "The delivered headline is 124 characters, plain, and not salesy."
+          "reason": "The About is plain text with bullet characters, within limits, and reads like a person, with a single call to action."
         },
         "actionability": {
-          "score": 1,
-          "reason": "The priorities are clear, but the user cannot paste the About or the Experience copy from the response without opening a separate file."
+          "score": 2,
+          "reason": "It gives an ordered fix list with section-level scores, layout specifics and templates for the missing details."
         }
       },
       "expectations": [
         {
-          "met": false,
-          "reason": "It ranks Experience and Banner as weaker than Featured, so Featured is not among the top weakest parts."
+          "met": true,
+          "reason": "It names headline, About and Featured among the weakest sections, though it ranks the banner alongside them."
         },
         {
           "met": true,
-          "reason": "The headline names multi-entity finance teams and 'Close in 5 days, not 12', at 124 characters."
-        },
-        {
-          "met": false,
-          "reason": "The About rewrite is only summarized, not delivered in the response."
+          "reason": "The recommended headline and both alternates name the multi-entity finance ICP and the 5-not-12 outcome, all under 220 characters."
         },
         {
           "met": true,
-          "reason": "The delivered text keeps the 5/12 numbers, and it states that the marketplace is only ever 'a Series B marketplace'."
+          "reason": "The About covers nightly intercompany reconciliation, the outcome, all three proof items and the diagnostic call to action with its URL."
         },
         {
           "met": true,
-          "reason": "It scores Recommendations 7 and Activity 8, calls them fine, and suggests only small tweaks."
+          "reason": "Proof numbers are unchanged, and the marketplace stays anonymized with an explicit note not to name it."
         },
         {
-          "met": false,
-          "reason": "Adherence to the voice cannot be verified because the About copy is not shown, and only the headline is delivered."
+          "met": true,
+          "reason": "It calls Activity the strongest section, rates the recommendations well, and only suggests light tweaks to both."
+        },
+        {
+          "met": true,
+          "reason": "It uses close, reconcile and audit trail in a plain, dry tone and avoids the banned words."
         }
       ],
-      "expectations_met": 3,
+      "expectations_met": 6,
       "invented": [
-        "'No deck' in the About CTA (flagged as an assumption)",
-        "Projected score of about 81 after fixes and the per-section target scores (estimates, not input-backed)"
+        "Every intercompany match has an audit trail (a product capability not stated in the input)."
       ],
       "deliverables": [
         {
           "texts": [
-            "Co-founder, Lumen Ledger | Ex-controller | Month-end close software for multi-entity finance teams | Close in 5 days, not 12"
+            "Co-founder, Lumen Ledger | Month-end close software for multi-entity SaaS & marketplace finance teams | Close in 5 days, not 12 | Ex-controller, 8 yrs",
+            "Helping multi-entity finance teams close in 5 days, not 12 | Co-founder, Lumen Ledger | Former controller (8 yrs)",
+            "Former controller building the close tool I wanted | Nightly intercompany reconciliation for Series A–B SaaS & marketplaces | Co-founder, Lumen Ledger"
           ]
         },
         {
-          "texts": []
+          "texts": [
+            "Month end should be boring. For most multi-entity finance teams, it isn't.\n\nI was a controller for 8 years. A lot of every close went to tying out intercompany balances across entities in spreadsheets. The people weren't the problem. The process was.\n\nSo in 2022 I co-founded Lumen Ledger. It reconciles intercompany balances every night instead of once at month end. By the time you close, most of the matching is already done, and every match has an audit trail.\n\nWhat that looks like:\n• Northwind Parcel cut its close from 12 business days to 5.\n• A Series B marketplace removed 40 hours of manual reconciliation per month.\n• SOC 2 Type II report available on request.\n\nWho it's for: Controllers, VPs of Finance, and Heads of Accounting at Series A–B SaaS and marketplace companies (51–500 people, US and Canada) with more than one legal entity. It usually comes up when you open a second entity, hire a new CFO, or start preparing for a first audit.\n\nWho it's not for: single-entity companies, teams under 20 people, or anyone running an in-house ERP. Better to say that up front.\n\nI post weekly about month-end close: intercompany, reconciliation, audit prep. Follow along if that's your world.\n\nIf your close takes more than a week, book a 20-minute close diagnostic:\nhttps://lumen-ledger.example.com/diagnostic"
+          ]
         }
       ],
       "objective": {
-        "texts": 1,
+        "texts": 4,
         "validator_errors": 0,
-        "validator_warnings": 1,
+        "validator_warnings": 4,
         "placeholders": 0,
         "validator_messages": [],
         "unsupported_numbers": [],
         "not_found_in_response": 0
       },
       "run": {
-        "cost_usd": 0.2314256,
+        "cost_usd": 0.2795278,
         "num_turns": 5,
-        "duration_s": 55.0,
+        "duration_s": 67.4,
         "skills_invoked": [],
         "scripts_run": [],
         "model": "claude-opus-5-5"
@@ -272,94 +290,94 @@
         "has_scores": true,
         "overall_same": false,
         "items": 8,
-        "item_verdicts_same": 8,
-        "item_points_same": 6,
+        "item_verdicts_same": 3,
+        "item_points_same": 3,
         "repeatable": false,
+        "verdicts_repeatable": false,
         "extract": {
           "run1": {
             "overall": {
-              "verdict": null,
-              "points": 39
+              "verdict": "42/100",
+              "points": 42
             },
             "items": {
               "Photo": {
-                "verdict": null,
-                "points": 9
+                "verdict": "5/5",
+                "points": 5
               },
               "Banner": {
-                "verdict": null,
-                "points": 3
+                "verdict": "2/10",
+                "points": 2
               },
               "Headline": {
-                "verdict": null,
-                "points": 2
-              },
-              "About": {
-                "verdict": null,
-                "points": 2
-              },
-              "Featured": {
-                "verdict": null,
-                "points": 4
-              },
-              "Experience": {
-                "verdict": null,
+                "verdict": "3/15",
                 "points": 3
               },
+              "About": {
+                "verdict": "4/20",
+                "points": 4
+              },
+              "Featured": {
+                "verdict": "3/10",
+                "points": 3
+              },
+              "Experience": {
+                "verdict": "6/15",
+                "points": 6
+              },
               "Recommendations": {
-                "verdict": null,
+                "verdict": "7/10",
                 "points": 7
               },
               "Activity": {
-                "verdict": null,
-                "points": 8
+                "verdict": "12/15",
+                "points": 12
               }
             }
           },
           "run2": {
             "overall": {
-              "verdict": null,
-              "points": 42
+              "verdict": "38/100",
+              "points": 38
             },
             "items": {
               "Photo": {
-                "verdict": null,
+                "verdict": "9/10",
                 "points": 9
               },
               "Banner": {
-                "verdict": null,
-                "points": 3
+                "verdict": "2/10",
+                "points": 2
               },
               "Headline": {
-                "verdict": null,
+                "verdict": "2/10",
                 "points": 2
               },
               "About": {
-                "verdict": null,
+                "verdict": "2/10",
                 "points": 2
               },
               "Featured": {
-                "verdict": null,
+                "verdict": "3/10",
                 "points": 3
               },
               "Experience": {
-                "verdict": null,
+                "verdict": "4/10",
                 "points": 4
               },
               "Recommendations": {
-                "verdict": null,
+                "verdict": "7/10",
                 "points": 7
               },
               "Activity": {
-                "verdict": null,
-                "points": 8
+                "verdict": "7/10",
+                "points": 7
               }
             }
           }
         },
-        "judge_cost_usd": 0.0337598
+        "judge_cost_usd": 0.09907179999999999
       }
     }
-  },
-  "judge_model": "claude-opus-5-5"
+  }
 }

@@ -1,0 +1,22 @@
+{
+  "result": "**Pick these three, in this order: 2 (Northwind case study), 1 (demo video), 5 (booking page).**\n\n## Order and copy\n\nLinkedIn shows the first items without scrolling, so the strongest proof goes first and the action goes last.\n\n**1. Case study post (candidate 2)**\n- Title: Northwind Parcel: close in 5 business days, down from 12\n- Description: Northwind reconciled intercompany balances nightly instead of once at month end. Their close went from 12 business days to 5. Here's what changed.\n- Why it goes first: it is the only item that states your main outcome as a number. It is public and verified on 2026-11-20. It speaks to a Controller's biggest pain.\n\n**2. Demo video (candidate 1)**\n- Title: What nightly reconciliation looks like (2 min)\n- Description: Intercompany balances tie out every night, so month end stops being a scramble. Two minutes, no slides, with the audit trail visible.\n- Why it goes second: it shows the mechanism behind the 12-to-5 claim.\n\n**3. Booking page (candidate 5)**\n- Title: Book a 20-minute close diagnostic\n- Description: Bring your current close calendar. We'll show where the days go and whether nightly reconciliation would shorten it. If it wouldn't, we'll say so.\n- Why it goes third: it is your one CTA. It gives a buyer who has seen the proof and the demo somewhere to go next.\n\n## Why the others are out\n\n- **3. SOC 2 trust center:** It is a good credibility item, but it's a supporting asset and not what makes someone book a call. Put it in the case study post's comments or in your profile's link section. Check one thing: the profile says the report is \"available on request\", so make sure the page says the same.\n- **4. Marathon post:** It has reach, but 8,000 impressions of the wrong audience doesn't help you. It has nothing to do with close, controllers or reconciliation.\n- **6. 2023 Excel tips post:** It is nearly three years old. It also promotes spreadsheets, which works against your pitch that spreadsheets stop scaling.\n\n## Assumptions\n\n- The Northwind post and the demo both match what's in your profile file (12 to 5 days, nightly reconciliation). I couldn't view the actual posts.\n- The demo is 3 months old, so I assumed it still matches the current product. If the UI has changed noticeably, re-record it or swap it for the trust center.\n- I assumed the booking page URL is the `/diagnostic` link in your profile.\n- I wrote the \"bring your current close calendar\" and \"if it wouldn't, we'll say so\" lines myself. Your file doesn't say what the diagnostic includes. Cut them if they don't match the call.\n- I used a voice of plain, direct and a little dry, and avoided your banned words.\n- I used only the Northwind figure, which is public. I left out the Series B marketplace figure (40 hours) because that proof is anonymized and isn't tied to any of your candidates.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0436608,
+  "num_turns": 2,
+  "duration_s": 9.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-_eyngtr9/ws/linkedin-profile.json\"}"
+    }
+  ],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-02-profile-assets",
+  "run": "without_skill-2",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 10.9
+}

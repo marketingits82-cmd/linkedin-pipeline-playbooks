@@ -1,0 +1,184 @@
+{
+  "skill": "linkedin-about-section-writer",
+  "case": "about-02-from-profile",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "tie",
+  "preference_reason": "Both deliver specific, on-voice About sections that meet the same expectations and share the same flaw of invented first-person controller anecdotes; A adds a shorter version and hooks, while B is tighter, so neither is clearly better.",
+  "judge_cost_usd": 0.1487738,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a ready-to-paste About section plus a shorter version, with assumptions stated instead of questions back to the user."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the profile's offer, mechanism, proof, ICP roles, stages, regions, triggers, disqualifiers and CTA URL."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The invented controller scenes (Sunday night, rounding error) read as first-person fact in the copy, though the assumptions flag them; the audit-trail benefit is asserted without support."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Well under the About limit, opens with a hook in the visible lines, reads like a person, and has a single soft CTA."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear recommended version to paste, an alternative, and concrete notes on what to edit before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "States the offer and the nightly intercompany reconciliation mechanism, and conveys the 12-to-5-day outcome through the Northwind line."
+        },
+        {
+          "met": true,
+          "reason": "Uses only the three profile proof points, with 12 to 5 business days and 40 hours per month unchanged."
+        },
+        {
+          "met": true,
+          "reason": "Names Northwind Parcel and leaves the Series B marketplace unnamed."
+        },
+        {
+          "met": true,
+          "reason": "Plain, dry tone taken from the voice samples, uses close, reconcile and audit trail, and avoids the banned words."
+        },
+        {
+          "met": true,
+          "reason": "Both versions end with the 20-minute close diagnostic and the profile URL."
+        },
+        {
+          "met": false,
+          "reason": "Uses the 8 years as credibility but adds invented first-person career scenes (Sunday nights, a rounding error from three weeks ago), flagged only in the notes."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Personal experience of the second legal entity and a spreadsheet that stopped scaling during the controller years",
+        "The Sunday night spent chasing a balance off by a rounding error from three weeks ago",
+        "Nothing piles up, and the audit trail is already there when someone asks for it (product benefit not in the profile)",
+        "The validator run and its results described in the Checks section cannot be verified from the delivered output"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Month end should be boring. If your team works weekends to tie out intercompany, the process is the problem, not the people.\n\nI was a controller for 8 years. I know the second legal entity, the spreadsheet that stopped scaling, and the Sunday night spent chasing a balance that was off by a rounding error from three weeks ago.\n\nSo I cofounded Lumen Ledger. We build month-end close software for multi-entity finance teams. The idea is simple: reconcile intercompany balances every night instead of once at month end. Nothing piles up, and the audit trail is already there when someone asks for it.\n\nWhat that looks like:\n- Northwind Parcel cut its close from 12 to 5 business days.\n- A Series B marketplace removed 40 hours of manual reconciliation per month.\n- SOC 2 Type II report available on request.\n\nI work with controllers, VPs of Finance, and heads of accounting at B2B SaaS and marketplace companies (roughly 51-500 people, Series A or B, US and Canada). It fits best if you just opened a second entity, hired a new CFO, or have your first audit coming up.\n\nIt's not a fit for single-entity companies or teams running an in-house ERP.\n\nIf that sounds like your close, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic",
+            "Month end should be boring.\n\nI was a controller for 8 years, then cofounded Lumen Ledger: month-end close software for multi-entity finance teams. We reconcile intercompany balances every night instead of once at month end, so the audit trail is ready when you need it.\n\nNorthwind Parcel cut its close from 12 to 5 business days.\n\nBuilt for controllers and finance leads at Series A-B SaaS and marketplace companies in the US and Canada.\n\n20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.10504950000000002,
+        "num_turns": 7,
+        "duration_s": 22.8,
+        "skills_invoked": [
+          "linkedin-about-section-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers one ready-to-paste About section, saves it to a file, and states its assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the profile's offer, mechanism, proof, roles, stages, regions, triggers and CTA."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The invented opening anecdote is presented as first-person fact, though flagged in assumptions; 'every entry keeps a clean audit trail' is an unflagged product claim."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "About 200 words, a natural first-person voice, one short list, and one soft CTA."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "A single clear version to paste, with notes on what to edit."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "States the offer and the mechanism, and conveys the 12-to-5-day outcome through the Northwind proof."
+        },
+        {
+          "met": true,
+          "reason": "Uses only the profile proof points, with the numbers unchanged (12 business days to 5; 40 hours per month)."
+        },
+        {
+          "met": true,
+          "reason": "Names Northwind Parcel and leaves the Series B marketplace unnamed."
+        },
+        {
+          "met": true,
+          "reason": "Plain, direct, a little dry, uses the preferred words, and avoids the banned ones."
+        },
+        {
+          "met": true,
+          "reason": "Ends with the 20-minute close diagnostic and the URL."
+        },
+        {
+          "met": false,
+          "reason": "Adds an invented career narrative (a week chasing balances, then weekends tying them out), flagged only in the notes."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Month end meant a week of chasing intercompany balances through spreadsheets, then a weekend to tie them out, during the controller years",
+        "Every entry keeps a clean audit trail (product claim not in the profile)",
+        "There is nothing left to untangle on day one of the close (product benefit not in the profile)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "I spent 8 years as a controller. Most of that time, month end meant the same thing: a week of chasing intercompany balances through spreadsheets, then a weekend to tie them out.\n\nSo I cofounded Lumen Ledger. We build month-end close software for multi-entity finance teams. It reconciles intercompany balances every night instead of once at month end, so there is nothing left to untangle on day one of the close.\n\nWhat that looks like in practice:\n- Northwind Parcel cut its close from 12 business days to 5.\n- A Series B marketplace removed 40 hours of manual reconciliation per month.\n- Every entry keeps a clean audit trail, and our SOC 2 Type II report is available on request.\n\nI work with controllers, VPs of Finance, and heads of accounting at Series A and B software, SaaS, and marketplace companies in the US and Canada. It tends to matter most when you've just opened a second legal entity, hired a new CFO, or are getting ready for a first audit. If you're on a single entity, a spreadsheet is probably fine.\n\nMy view: month end should be boring. If your team works weekends to reconcile, the process is the problem, not the people.\n\nWant to see where your close is losing days? Book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.052785099999999995,
+        "num_turns": 3,
+        "duration_s": 10.9,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

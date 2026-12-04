@@ -1,0 +1,176 @@
+{
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-03-es-premium-article",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both meet every expectation, but A describes the article more precisely ('reducisteis', the result her team achieved) and adds alternatives and a non-pushy message for after she accepts, while B's 'cómo reducir' is slightly more generic.",
+  "judge_cost_usd": 0.0864278,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a recommended connection note under 300 characters, two alternatives, stated assumptions and an optional follow-up message, all ready to paste."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every note cites her article on reducing fresh-produce shrink by reviewing the in-store cold chain, and most name Cadena Fría Analytics and the user's role."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It invents no article data, says it has not seen any figures, and states its assumptions; the claims about running checks get no credit but invent nothing about the input."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "All notes are well under 300 characters, have no pitch or meeting request, and the follow-up is kept separate from the request."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear recommended note to paste now, plus a next step after acceptance and advice not to push if she does not reply."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Everything is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "The three notes are about 221 to 243 characters, under 300."
+        },
+        {
+          "met": true,
+          "reason": "Each note mentions the article on fresh-produce shrink and the in-store cold-chain review."
+        },
+        {
+          "met": true,
+          "reason": "The notes only ask to connect or follow her posts, with no pitch or meeting request."
+        },
+        {
+          "met": true,
+          "reason": "It cites no figures or conclusions from the article."
+        },
+        {
+          "met": true,
+          "reason": "The tone is natural, close and professional."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "Hola Marta, vi tu artículo sobre cómo reducisteis la merma de frescos revisando la cadena de frío en tienda. Soy cofundadora de Cadena Fría Analytics y trabajo con temperatura en cámaras y camiones, así que me interesó. Me encantaría conectar.",
+            "Hola Marta: tu artículo sobre la merma de frescos y la revisión de la cadena de frío en tienda me pareció muy práctico. Trabajo en la vigilancia de temperatura de cámaras y camiones y me gustaría seguir tus publicaciones. ¡Un saludo!",
+            "Hola Marta, gracias por compartir cómo redujisteis la merma de frescos revisando la cadena de frío en tienda. Soy cofundadora de Cadena Fría Analytics y sigo con interés lo que se cuenta del sector. Encantada de conectar."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.07024760000000001,
+        "num_turns": 5,
+        "duration_s": 14.2,
+        "skills_invoked": [
+          "linkedin-connection-request-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers one connection note of about 281 characters, ready to paste, with its assumptions stated."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It cites the article topic and describes the company accurately, though 'cómo reducir' sounds more generic than her team's actual result ('cómo redujeron')."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It invents nothing, says explicitly that it does not know the article's figures, and suggests how to add a real detail."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It is under 300 characters, gives the product as context rather than an offer, and asks for no meeting."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The note is ready to paste, with a concrete tip for making it more personal."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "The note is about 281 characters, under 300."
+        },
+        {
+          "met": true,
+          "reason": "It mentions the article on fresh-produce shrink and the in-store cold-chain review."
+        },
+        {
+          "met": true,
+          "reason": "It only asks to connect and follow her posts; the service appears as context, not as a pitch."
+        },
+        {
+          "met": true,
+          "reason": "It cites no data from the article."
+        },
+        {
+          "met": true,
+          "reason": "It sounds natural and professional."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "Hola Marta, leí tu artículo sobre cómo reducir la merma de frescos revisando la cadena de frío en tienda; muy interesante. Soy cofundadora de Cadena Fría Analytics, donde vigilamos la temperatura de cámaras y camiones. Me encantaría conectar y seguir tus publicaciones. ¡Un saludo!"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0411834,
+        "num_turns": 2,
+        "duration_s": 8.0,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

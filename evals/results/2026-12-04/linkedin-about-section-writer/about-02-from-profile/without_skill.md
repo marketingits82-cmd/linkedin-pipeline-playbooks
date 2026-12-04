@@ -1,36 +1,63 @@
-I wrote your About section and saved it to `linkedin-about.md`. It's 1,716 characters, so it fits under LinkedIn's 2,600 limit, and none of the words on your avoid list (revolutionary, seamless, synergy) appear in it.
+I wrote your About section and saved it to `linkedin-about.md`. It's 1,623 characters, well under LinkedIn's 2,600 limit.
 
 ---
 
-I spent eight years as a controller. Most of what I remember is month end.
+I spent eight years as a controller. What I remember most about month end is the last few days: tying out intercompany balances in spreadsheets, chasing the same differences we chased the month before, and explaining to auditors why the numbers moved.
 
-Not the analysis. The tie-outs. Intercompany balances that didn't match, a spreadsheet for every entity, and a team working weekends to reconcile numbers that should have reconciled themselves weeks earlier.
+None of that work was hard. It was just late. Intercompany got reconciled once a month, so every mismatch waited until close to show up.
 
-Month end should be boring. If your team works weekends to tie out intercompany, the process is the problem, not the people.
-
-So I cofounded Lumen Ledger. We build month-end close software for multi-entity finance teams. Most teams reconcile intercompany balances once, at month end. Lumen Ledger does it every night. By the time you start the close, most of the matching is done, and every match has an audit trail behind it.
+I cofounded Lumen Ledger to fix the timing. We build month-end close software for multi-entity finance teams. Lumen Ledger reconciles intercompany balances every night instead of once at month end, so differences surface the day they happen, while someone still remembers why. By the time you close, most of the work is done and the audit trail is already there.
 
 The goal: close the books in five days instead of twelve.
 
-What that looks like so far:
+What that looks like in practice:
 • Northwind Parcel cut its close from 12 to 5 business days.
 • A Series B marketplace removed 40 hours of manual reconciliation per month.
-• Our SOC 2 Type II report is available on request.
+• SOC 2 Type II report available on request.
 
-Who it's for: controllers, VPs of Finance, and heads of accounting at Series A and B software and marketplace companies in the US and Canada, usually 50 to 500 people. It tends to matter most right after something changes. You opened a second legal entity, a new CFO started, or your first audit is on the calendar. That's usually when spreadsheets stop scaling.
+Who we work with:
+Controllers, VPs of Finance, and Heads of Accounting at Series A and B software and marketplace companies, roughly 50 to 500 people, in the US and Canada. It usually starts right after something changes. You opened a second legal entity, a new CFO arrived, or your first audit is on the calendar. That's when spreadsheets stop scaling.
 
-Who it's not for: single-entity companies, teams under about 20 people, or anyone running an in-house ERP. Better to say that now than on a sales call.
+If you run a single entity or an in-house ERP, we're probably not the right fit. I'd rather say that up front.
 
-If your close takes longer than it should, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic
-
-Or just message me. I'm happy to share the close checklist we use, no call needed.
+Month end should be boring. If yours isn't, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic
 
 ---
 
 **Assumptions I made:**
-- **Written in first person, opening with your controller years.** That makes it about you, not a company page. I filled in the "weekend tie-outs" detail from your sample post; I don't know your actual experience, so swap in a real one if you have it.
-- **Proof points follow their permission labels.** Northwind Parcel is marked public, so it's named. The marketplace result is marked anonymized, so it stays "a Series B marketplace."
-- **"50 to 500 people"** is a simpler way to say your 51–200 and 201–500 size bands.
-- **I included who it's not for,** which comes from the disqualifiers in your file. That fits your direct tone, but you can cut the paragraph if you'd rather not say it publicly.
-- **The ending offers a no-call checklist after the diagnostic link,** taken from your sample DM. This assumes you have a checklist you can send. If you don't, delete that last line.
-- **The company name and URL come from the JSON.** The name is written as "Lumen Ledger," without the "(fictional example)" label. The link is the `.example.com` placeholder in your file, so swap in your real diagnostic URL before you publish.
+- **Point of view:** It's written in first person as you, opening with your time as a controller. That's your strongest credibility with an audience of controllers.
+- **Who it's for:** It speaks to the buyers you listed (controllers, finance leads) rather than to recruiters or investors.
+- **Proof:** I followed the permission on each item. Northwind Parcel is named because its permission is public. The marketplace result is anonymized as the file requires.
+- **Placeholder labels:** The file marks the company names and website as "fictional example." I left those labels out of the copy. If any of these are placeholders, swap in the real names and URL before you post.
+- **Your 8 years:** I didn't name your former employers or industries because the file doesn't include them. Adding one specific detail, such as "controller at a multi-entity SaaS company," would make the opening stronger.
+- **Voice:** It's plain and a little dry to match your examples. "Month end should be boring" comes from your sample post. The preferred words (close, reconcile, audit trail) all appear, and I checked that none of the words to avoid are used.
+- **Fit:** The line saying who isn't a fit covers single-entity companies and in-house ERPs. I left out the "fewer than 20 employees" rule because the 50 to 500 size range already excludes those companies.
+- **Link:** The call to action uses the full URL, because links in the About section aren't always clickable. You may also want to add it to your Featured section.
+
+---
+
+## Files saved by the run
+
+### linkedin-about.md
+
+````
+I spent eight years as a controller. What I remember most about month end is the last few days: tying out intercompany balances in spreadsheets, chasing the same differences we chased the month before, and explaining to auditors why the numbers moved.
+
+None of that work was hard. It was just late. Intercompany got reconciled once a month, so every mismatch waited until close to show up.
+
+I cofounded Lumen Ledger to fix the timing. We build month-end close software for multi-entity finance teams. Lumen Ledger reconciles intercompany balances every night instead of once at month end, so differences surface the day they happen, while someone still remembers why. By the time you close, most of the work is done and the audit trail is already there.
+
+The goal: close the books in five days instead of twelve.
+
+What that looks like in practice:
+• Northwind Parcel cut its close from 12 to 5 business days.
+• A Series B marketplace removed 40 hours of manual reconciliation per month.
+• SOC 2 Type II report available on request.
+
+Who we work with:
+Controllers, VPs of Finance, and Heads of Accounting at Series A and B software and marketplace companies, roughly 50 to 500 people, in the US and Canada. It usually starts right after something changes. You opened a second legal entity, a new CFO arrived, or your first audit is on the calendar. That's when spreadsheets stop scaling.
+
+If you run a single entity or an in-house ERP, we're probably not the right fit. I'd rather say that up front.
+
+Month end should be boring. If yours isn't, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic
+````

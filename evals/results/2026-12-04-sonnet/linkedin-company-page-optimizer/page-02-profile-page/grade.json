@@ -1,0 +1,399 @@
+{
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-02-profile-page",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "tie",
+  "preference_reason": "Both meet every expectation with accurate, profile-grounded copy: A is tighter and more careful about claim scope, while B adds clearer priorities, tagline options and a checklist but includes some noise about its own process.",
+  "judge_cost_usd": 0.1409278,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It scores each page element and gives ready-to-paste tagline and About copy, plus button, specialties, cover and posting guidance."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the profile's mechanism, ICP roles, triggers, voice example, all three proof items and the diagnostic CTA."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It uses only profile proof, keeps the marketplace anonymous, declines to state a one-customer result as a general promise, and lists assumptions; the only slip is a tagline length of 'about 105' when it is about 96."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The tagline is well under the limit, the About opens with a strong two-line preview, the voice is plain, and the button choice respects LinkedIn's options."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The copy is pasteable and the button, URL, specialties and cover changes are concrete, though it has no explicit priority order."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It scores 5.5/10, calls the page clean, and credits the weekly cadence and specialties."
+        },
+        {
+          "met": true,
+          "reason": "The tagline and About both name multi-entity teams and nightly intercompany reconciliation."
+        },
+        {
+          "met": true,
+          "reason": "It names Northwind, keeps the Series B marketplace anonymous, and includes the SOC 2 report, all from the profile."
+        },
+        {
+          "met": true,
+          "reason": "The About and the button both point to the 20-minute close diagnostic URL."
+        },
+        {
+          "met": true,
+          "reason": "The tagline is about 96 characters."
+        },
+        {
+          "met": true,
+          "reason": "It explicitly declines to judge reach and gives no analytics or growth figures."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The tagline length is given as 'about 105 characters'; it is about 96."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Reconcile intercompany nightly, not at month end. Close software for multi-entity finance teams."
+          ]
+        },
+        {
+          "texts": [
+            "Month end should be boring. If your team works weekends to tie out intercompany, the process is the problem, not the people.\n\nLumen Ledger is month-end close software for multi-entity finance teams. It reconciles intercompany balances every night instead of once at month end, so the close is a review, not a scramble. It also keeps an audit trail for every tie-out.\n\nWhat that looks like:\n• Northwind Parcel cut its close from 12 to 5 business days.\n• A Series B marketplace removed 40 hours of manual reconciliation per month.\n• SOC 2 Type II report available on request.\n\nBuilt for Controllers, VPs Finance, and Heads of Accounting at B2B SaaS and marketplace companies, especially after a second legal entity, a new CFO, or before a first audit.\n\nBook a 20-minute close diagnostic: lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.059509200000000005,
+        "num_turns": 2,
+        "duration_s": 21.1,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": false,
+        "items": 12,
+        "item_verdicts_same": 1,
+        "item_points_same": 6,
+        "repeatable": false,
+        "verdicts_repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": "5.5/10",
+              "points": 5.5
+            },
+            "items": {
+              "Name": {
+                "verdict": null,
+                "points": null
+              },
+              "Logo and cover": {
+                "verdict": "Logo 8; Cover 6",
+                "points": null
+              },
+              "Tagline": {
+                "verdict": "4",
+                "points": 4
+              },
+              "About": {
+                "verdict": "4",
+                "points": 4
+              },
+              "Industry": {
+                "verdict": "8 (scored jointly as Industry / size)",
+                "points": 8
+              },
+              "Company size": {
+                "verdict": "8 (scored jointly as Industry / size)",
+                "points": 8
+              },
+              "Specialties": {
+                "verdict": "6",
+                "points": 6
+              },
+              "Call-to-action button": {
+                "verdict": "4",
+                "points": 4
+              },
+              "Followers": {
+                "verdict": "n/a",
+                "points": null
+              },
+              "Posts": {
+                "verdict": "6",
+                "points": 6
+              },
+              "Proof": {
+                "verdict": null,
+                "points": null
+              },
+              "Audience fit": {
+                "verdict": null,
+                "points": null
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": "46/100",
+              "points": 46
+            },
+            "items": {
+              "Name": {
+                "verdict": null,
+                "points": null
+              },
+              "Logo and cover": {
+                "verdict": "8/10",
+                "points": 8
+              },
+              "Tagline": {
+                "verdict": "4/10",
+                "points": 4
+              },
+              "About": {
+                "verdict": "5/20",
+                "points": 5
+              },
+              "Industry": {
+                "verdict": "8/10 (scored jointly as Specialties and metadata)",
+                "points": 8
+              },
+              "Company size": {
+                "verdict": "8/10 (scored jointly as Specialties and metadata)",
+                "points": 8
+              },
+              "Specialties": {
+                "verdict": "8/10 (scored jointly as Specialties and metadata)",
+                "points": 8
+              },
+              "Call-to-action button": {
+                "verdict": "4/10",
+                "points": 4
+              },
+              "Followers": {
+                "verdict": null,
+                "points": null
+              },
+              "Posts": {
+                "verdict": "11/10 → 7/10",
+                "points": 7
+              },
+              "Proof": {
+                "verdict": "0/15",
+                "points": 0
+              },
+              "Audience fit": {
+                "verdict": "6/15",
+                "points": 6
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0700118
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It gives a scored diagnosis, top fixes, three tagline options, an About, and the button, cover, specialties and content items."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the profile's mechanism, the five-day outcome, the ICP, triggers, disqualifiers, proof and CTA."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Proof is limited to the profile, gaps are flagged with [PROOF NEEDED], and publishing the disqualifiers is flagged as an assumption; the process claims about tools and checks add noise but no invented facts."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The taglines are under 120 characters, the About fits, and the copy reads naturally; listing who it is not for is unusual but flagged."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It sets three prioritized fixes, recommends one tagline, gives pasteable copy, and adds a 30-day checklist."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It scores 7/14 (50%), 'Needs work', and gives full Discoverability credit for the category and specialties and notes the weekly posts."
+        },
+        {
+          "met": true,
+          "reason": "The tagline options and About include multi-entity teams and nightly intercompany reconciliation."
+        },
+        {
+          "met": true,
+          "reason": "It names Northwind, keeps the Series B marketplace anonymous, and includes SOC 2, with no other proof."
+        },
+        {
+          "met": true,
+          "reason": "The About and the button URL both point to the 20-minute close diagnostic."
+        },
+        {
+          "met": true,
+          "reason": "All three tagline options are under 120 characters."
+        },
+        {
+          "met": true,
+          "reason": "It gives no analytics or follower growth figures and recommends exporting analytics later."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Process claims ('0 errors', 'loaded it with an environment variable') describe checks the response cannot show and that the input does not support."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Close the books in 5 days, not 12. Month-end close software for multi-entity finance teams.",
+            "Close the books in 5 days, not 12, with nightly intercompany reconciliation",
+            "Month end should be boring. Reconcile intercompany nightly, not monthly."
+          ]
+        },
+        {
+          "texts": [
+            "Lumen Ledger is month-end close software for controllers and finance leaders at multi-entity B2B SaaS and marketplace companies.\n\nIf your team works weekends to tie out intercompany, the process is the problem, not the people. Balances pile up all month and get reconciled in one rush at the end.\n\nWe reconcile intercompany balances every night instead of once at month end, so the close is mostly done before the month is. Every match leaves an audit trail.\n\nWhat that looks like:\n- Northwind Parcel cut its close from 12 to 5 business days.\n- A Series B marketplace removed 40 hours of manual reconciliation per month.\n- SOC 2 Type II report available on request.\n\nWho it is not for: single-entity companies, teams under 20 people, or companies running an in-house ERP.\n\nNext step: book a 20-minute close diagnostic at https://lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 4,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.13784829999999998,
+        "num_turns": 8,
+        "duration_s": 32.1,
+        "skills_invoked": [
+          "linkedin-company-page-optimizer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 7,
+        "item_verdicts_same": 7,
+        "item_points_same": 7,
+        "repeatable": true,
+        "verdicts_repeatable": true,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": "Needs work",
+              "points": 7
+            },
+            "items": {
+              "Completeness": {
+                "verdict": null,
+                "points": 1
+              },
+              "Positioning": {
+                "verdict": null,
+                "points": 1
+              },
+              "Discoverability": {
+                "verdict": null,
+                "points": 2
+              },
+              "Trust": {
+                "verdict": null,
+                "points": 0
+              },
+              "Conversion": {
+                "verdict": null,
+                "points": 1
+              },
+              "Consistency": {
+                "verdict": null,
+                "points": 1
+              },
+              "Activity": {
+                "verdict": null,
+                "points": 1
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": "Needs work",
+              "points": 7
+            },
+            "items": {
+              "Completeness": {
+                "verdict": null,
+                "points": 1
+              },
+              "Positioning": {
+                "verdict": null,
+                "points": 1
+              },
+              "Discoverability": {
+                "verdict": null,
+                "points": 2
+              },
+              "Trust": {
+                "verdict": null,
+                "points": 0
+              },
+              "Conversion": {
+                "verdict": null,
+                "points": 1
+              },
+              "Consistency": {
+                "verdict": null,
+                "points": 1
+              },
+              "Activity": {
+                "verdict": null,
+                "points": 1
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0527758
+      }
+    }
+  }
+}

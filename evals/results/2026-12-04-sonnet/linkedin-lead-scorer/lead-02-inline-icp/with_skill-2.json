@@ -1,0 +1,35 @@
+{
+  "result": "## Results\n\nSummary: 2 A, 1 B, 1 C, 2 Disqualified. I used the default rubric weights. No saved ICP profile existed, so I scored against the ICP in your message.\n\n| Name | Score | Tier | Why | Disqualifier |\n|---|---:|---|---|---|\n| Marco Silva, Tidewater Analytics | 83 | **A** | Lead-level RevOps buyer at a 220-person B2B SaaS company. Last week they asked you how to untangle three lifecycle stage properties. That is a direct HubSpot cleanup problem and a warm engagement. | |\n| Kim Alvarez, Fernway | 80 | **A** | Director of Marketing Ops at a 120-person B2B SaaS company. A job post 3 weeks ago is about finishing a Salesforce to HubSpot migration, which is your top trigger. There is no warm path yet, which is the only thing holding the score down. | |\n| Sara Okafor, Lumio | 60 | **B** | Head of RevOps with budget authority at a 60-person B2B SaaS company. There is no trigger and no warm path. | |\n| Priyanka Rao, Northlake Systems | 50 | **C** | Right role and seniority, but 1,400 employees is far outside 50–300 and they use Salesforce. This is a nurture contact at best. | |\n| Ben Walsh, Gridset | 30 | Disqualified | Account Executive, so not in the buying group and no decision power. A like on a post is not enough. The company fits, but that can't offset the role. | Role outside the buying group (score under 40) |\n| Jordan Lee, Pixel & Pipe | 15 | Disqualified | HubSpot Gold Partner agency with 25 employees. | Competitor, plus the agency and under-30-employee rules |\n\n## Suggested order of outreach\n1. **Marco:** reply to his comment and continue it in DMs. It's the warmest lead you have.\n2. **Kim:** connect and reference the migration work. Send a short note tied to the job post rather than a pitch.\n3. **Sara:** low priority. Wait for a trigger, such as a new RevOps hire or a portal merge, or look for a shared connection.\n4. **Priyanka:** keep as a contact, but don't spend outreach effort on her.\n5. **Ben:** if he's useful at all, he might know someone in RevOps at Gridset, but I wouldn't chase that.\n\n## Assumptions I made\n- **Stage:** it wasn't given for any company, so no one got the stage point. Company fit is capped at 15 of 25 for all of them. This is why Marco and Kim are not higher.\n- **HubSpot use:** I took Marco's and Kim's HubSpot use as confirmed from your notes. Sara's and Ben's is unconfirmed, and I didn't score it.\n- **Marco's decision power:** I gave him 8 of 15 because a \"Lead\" may report to someone who signs. If he owns the budget, his score goes to 90.\n- **Kim's reachability:** I gave her 0 since you mentioned no connection or interaction. Any shared connection or accepted request would move her up to 85.\n- **Sara's reachability:** I gave her 0 because you listed no shared connection or group. With one, she'd be 65, still B.\n- **Ben's like:** I assumed it was recent and counted it as weak engagement, not a warm interaction.\n- **Priyanka:** being over 300 employees is not on your disqualifier list, so I scored her C and did not disqualify her. You can treat her as a skip if you want.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.1091665,
+  "num_turns": 5,
+  "duration_s": 27.1,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-lead-scorer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-h4xn8nqt/ws/.claude/skills/linkedin-lead-scorer && python3 scripts/profile.py missing --for linkedin-lead-scorer --json; cat ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/ev && cat > /tmp/ev/evaluations.json <<'E'\\n[\\n{\\\"subject\\\":\\\"Marco Silva, Revenue Operations Lead, Tidewater Analytics\\\",\\\"rubric\\\":..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-lead-scorer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py"
+  ],
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-02-inline-icp",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 28.4
+}

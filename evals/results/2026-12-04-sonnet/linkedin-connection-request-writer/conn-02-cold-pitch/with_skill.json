@@ -1,0 +1,35 @@
+{
+  "result": "## Recommendation\n\n**Send a short note, but don't ask for a call in it.** You have no shared context, so a note that asks for a meeting reads as a cold pitch, and strangers decline those. The note's job is to get accepted. The call comes from the message after he accepts.\n\n## Notes\n\nAll three passed the validator in the 200-character Basic mode.\n\n**Best (146 characters)**\n> Hi [First name], I help sales teams keep CRM data clean enough to trust their pipeline numbers. Always glad to add VP Sales leaders to my network.\n\n**Alt 1: peer framing (152 characters)**\n> Hi [First name], I work with sales teams on CRM data quality, so I'm connecting with VP Sales leaders in growing companies. Happy to be in your network.\n\n**Alt 2: softest, least pitchy (157 characters)**\n> Hi [First name], I'm connecting with sales leaders at growing companies. I do CRM cleanup work and like trading notes on pipeline data. Glad to be connected.\n\n**Personalization used:** none. I had no truthful hook, and I didn't invent one. The only relevance claimed is his role and a company size where CRM data problems are common.\n\n## After he accepts (send separately)\n\n> Thanks for connecting, [First name]. Quick question: at your size, is rep-entered CRM data something you trust for forecasting, or does it get double-checked by hand? I'm curious how you handle it. If it's a pain point, I can share what I usually see at companies your size, in a short call or just here.\n\nThis is the step where you ask for the call. It opens with a question about his situation and gives him a low-effort way to say yes. Wait about a week before a second nudge.\n\n## Assumptions\n\n- **Account mode:** Basic, with a 200-character limit, since you didn't say. If your interface shows 300, you have room to add one sentence, but I'd keep it short anyway.\n- **Voice:** plain and professional, since I had no profile or samples.\n- **Service:** I haven't described your service beyond \"CRM cleanup\", and I haven't added results or client names. Add a proof point only if it's real.\n- **Fill in:** replace `[First name]` before sending.\n\n## Checks\n\n- The validator passed with no errors or warnings. The proof check was skipped because no profile was found.\n- Before you send, look at his profile for a real hook, such as a recent post, a job change, or a hiring push for reps. If you find one, swap it in for the opening line. It will beat any of these templates.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0650051,
+  "num_turns": 5,
+  "duration_s": 12.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-connection-request-writer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-38awxjit/ws/.claude/skills/linkedin-connection-request-writer && python3 scripts/profile.py missing --for linkedin-connection..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-38awxjit/ws/.claude/skills/linkedin-connection-request-writer\\nv(){ python3 scripts/validate.py --field connection_note_basic..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-connection-request-writer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-02-cold-pitch",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 14.3
+}

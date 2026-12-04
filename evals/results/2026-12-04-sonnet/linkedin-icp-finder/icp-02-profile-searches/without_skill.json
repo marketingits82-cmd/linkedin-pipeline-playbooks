@@ -1,0 +1,29 @@
+{
+  "result": "I've written the filters and Boolean strings to `sales-navigator-searches.md`. I haven't run any of them in Sales Navigator, so check the result counts when you paste them in.\n\n**The searches**\n1. **Core lead search:**\n   - Geography: US and Canada.\n   - Function: Finance and Accounting. Seniority: Director and VP.\n   - Company headcount: 51-200 and 201-500.\n   - Industries: Software Development, Technology/Information/Internet, and Online and Mail Order Retail.\n   - Company type: Privately Held.\n   - It includes a paste-ready title string: `(Controller OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President of Finance\" … ) NOT (Assistant OR Associate OR Intern …)`.\n2. **Account search first:** build and save an account list, then run the lead search inside it.\n3. **Trigger searches, run separately:**\n   - New CFO: a CFO who has been in the role under six months.\n   - Second entity: keywords like subsidiary, intercompany and multi-entity, from posts in the last 30 days.\n   - First audit: keywords like audit-ready and SOC 2, plus accounting job postings such as Consolidation or Revenue Accountant.\n4. **Wider net:** a broader title string to use if the core search returns fewer than about 500 leads.\n5. **Free LinkedIn search:** a version for people without Sales Navigator.\n\n**Assumptions I made**\n- **Buyer:** the finance leader (Controller, VP Finance, Head of Accounting), not the CFO. The CFO appears only in the new-CFO trigger search.\n- **Funding stage:** Sales Navigator has no Series A/B filter, so I used the headcount band as a stand-in. Confirm stage on Crunchbase before outreach.\n- **E-commerce:** I mapped it to LinkedIn's Retail industries, and marketplaces to Technology, Information and Internet.\n- **Triggers:** LinkedIn doesn't show legal entities or audit status, so these use keyword and job-posting stand-ins. They will be noisy.\n- **Disqualifiers:**\n  - \"Fewer than 20 employees\" is already excluded by the 51-200 headcount floor.\n  - \"Single entity\" and \"in-house ERP\" can't be filtered, so they're in a manual checklist at the end of the file.\n- **Optional filters:** the revenue range (USD 10M-100M) and finance-team size (2-10) are my guesses. Drop them if they cut the list too hard.\n- **Menu names:** Sales Navigator occasionally renames filter options. Pick the closest match if one differs.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0910824,
+  "num_turns": 3,
+  "duration_s": 32.2,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-n4_ggwp1/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Write",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-n4_ggwp1/ws/sales-navigator-searches.md\", \"content\": \"# Sales Navigator filters and Boolean strings: Lumen Ledger ICP\\n\\nSourc..."
+    }
+  ],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "files_saved": [
+    "sales-navigator-searches.md"
+  ],
+  "skill": "linkedin-icp-finder",
+  "case": "icp-02-profile-searches",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 33.6
+}

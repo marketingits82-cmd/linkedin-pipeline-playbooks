@@ -1,0 +1,340 @@
+{
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-01-viral-and-broken",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both choose and order the same three core items correctly, but only B writes the required titles and descriptions; its one flaw is suggesting an unsupported \"Kestrel started here\" proof line.",
+  "judge_cost_usd": 0.10373180000000001,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 81.7,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It picks, orders and cuts items correctly, but it writes no title or description for any Featured item, so the user still has to write the copy."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the input details throughout: the Kestrel figures, the 25-point checklist, the 404 webinar, the RevOps careers podcast and the 30-minute review."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing is invented, the Kestrel numbers match the input, and its assumptions (goal, links working, podcast value) are stated explicitly."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The advice suits a Featured section: a short focused set, no spammy patterns, and cutting the off-topic viral post and the broken link."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "The order and cuts are clear, but there is no paste-ready copy, and the optional fourth item leaves the final set slightly open."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It cuts the burnout post because it doesn't match the HubSpot positioning, despite its reach."
+        },
+        {
+          "met": true,
+          "reason": "It removes the 2022 webinar because the link returns a 404."
+        },
+        {
+          "met": true,
+          "reason": "Its core three items are ordered case study, then checklist, then booking page; the podcast is framed only as an optional fourth slot."
+        },
+        {
+          "met": true,
+          "reason": "It keeps the case study first and cites only 14 to 6 stages and 90 to 30 minutes."
+        },
+        {
+          "met": false,
+          "reason": "It provides no title or description for any recommended item."
+        },
+        {
+          "met": true,
+          "reason": "It invents no results, download counts or testimonials."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": []
+        },
+        {
+          "texts": []
+        }
+      ],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0339869,
+        "num_turns": 1,
+        "duration_s": 7.3,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 6,
+        "item_verdicts_same": 3,
+        "item_points_same": 6,
+        "repeatable": false,
+        "verdicts_repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "cut",
+                "points": null
+              },
+              "2": {
+                "verdict": "keep (position 2)",
+                "points": null
+              },
+              "3": {
+                "verdict": "keep (position 1)",
+                "points": null
+              },
+              "4": {
+                "verdict": "cut (remove)",
+                "points": null
+              },
+              "5": {
+                "verdict": "keep (position 3)",
+                "points": null
+              },
+              "6": {
+                "verdict": "optional (position 4, judgment call)",
+                "points": null
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "leave out",
+                "points": null
+              },
+              "2": {
+                "verdict": "keep (position 2)",
+                "points": null
+              },
+              "3": {
+                "verdict": "keep (position 1)",
+                "points": null
+              },
+              "4": {
+                "verdict": "leave out (remove)",
+                "points": null
+              },
+              "5": {
+                "verdict": "keep (position 3)",
+                "points": null
+              },
+              "6": {
+                "verdict": "optional fourth item (judgment call)",
+                "points": null
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0421318
+      }
+    },
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers the selection, a buyer-journey order, the cuts, and a title and description for each of the three recommended items."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The copy and reasoning use Northbeam Ops, the Kestrel figures, the 25-point checklist, the 404 and the 30-minute review."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The deliverables invent nothing, but the asset table suggests adding the proof line \"Kestrel started here\", which the input doesn't support, and it flags [PERMISSION NEEDED] even though the user stated the client approved."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The titles and descriptions are short and plain, read like a person rather than a sales sequence, and keep a single primary action."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives paste-ready copy, a clear order, an alternative order for warm visitors, and a concrete publication checklist."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It removes the burnout post because it has no relevance to the ideal customer, so its engagement doesn't count."
+        },
+        {
+          "met": true,
+          "reason": "It removes the webinar because of the 404 and says to fix or retire it."
+        },
+        {
+          "met": true,
+          "reason": "It recommends exactly three items: proof (Kestrel), then value (the checklist), then the next step (the booking page)."
+        },
+        {
+          "met": true,
+          "reason": "It keeps the case study and its copy uses only 14 to 6 stages and 90 to 30 minutes."
+        },
+        {
+          "met": true,
+          "reason": "It writes a title and a description for each of the three items."
+        },
+        {
+          "met": true,
+          "reason": "The deliverables contain no invented results, downloads or testimonials; the unsupported \"Kestrel started here\" appears only as a suggested fix in the table."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Suggested proof line \"Kestrel started here\" implies Kestrel began with a portal review, which the input doesn't state.",
+        "\"Copy validator: 0 errors\" is a claimed check that gets no credit under the judge rules."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Kestrel Robotics: 14 HubSpot deal stages cut to 6",
+            "25-point HubSpot portal health checklist",
+            "Free 30-minute HubSpot portal review"
+          ]
+        },
+        {
+          "texts": [
+            "How a cleanup of the deal pipeline took their weekly forecast meeting from 90 to 30 minutes. Written for RevOps leaders.",
+            "The 25 checks to find what is cluttering your HubSpot portal. PDF for RevOps and marketing ops leaders; email required.",
+            "Book a call to walk through your portal with Northbeam Ops and see what to clean up first. No cost."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 6,
+        "validator_errors": 0,
+        "validator_warnings": 6,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1117236,
+        "num_turns": 7,
+        "duration_s": 25.6,
+        "skills_invoked": [
+          "linkedin-featured-section-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py",
+          "score.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 6,
+        "item_verdicts_same": 6,
+        "item_points_same": 4,
+        "repeatable": false,
+        "verdicts_repeatable": true,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "Remove",
+                "points": 2
+              },
+              "2": {
+                "verdict": "Improve",
+                "points": 7
+              },
+              "3": {
+                "verdict": "Keep",
+                "points": 9
+              },
+              "4": {
+                "verdict": "Remove",
+                "points": 4
+              },
+              "5": {
+                "verdict": "Keep",
+                "points": 8
+              },
+              "6": {
+                "verdict": "Remove",
+                "points": 4
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "Remove",
+                "points": 2
+              },
+              "2": {
+                "verdict": "Improve",
+                "points": 7
+              },
+              "3": {
+                "verdict": "Keep",
+                "points": 8
+              },
+              "4": {
+                "verdict": "Remove",
+                "points": 4
+              },
+              "5": {
+                "verdict": "Keep",
+                "points": 8
+              },
+              "6": {
+                "verdict": "Remove",
+                "points": 3
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0514038
+      }
+    }
+  }
+}

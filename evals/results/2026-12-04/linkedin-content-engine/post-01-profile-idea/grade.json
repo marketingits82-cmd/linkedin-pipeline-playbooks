@@ -6,69 +6,70 @@
     "A": "without_skill",
     "B": "with_skill"
   },
-  "preferred": "without_skill",
-  "preference_reason": "Both are strong and honest, but A uses the profile's own diagnostic CTA softly via the first comment and both permitted proof points correctly, while B drops the user's stated CTA from the post.",
-  "judge_cost_usd": 0.1127078,
+  "preferred": "with_skill",
+  "preference_reason": "Both are honest and specific, but B reads more natively on LinkedIn, with a sharper hook, a soft question CTA, no link in the body, and alternative hooks.",
+  "judge_cost_usd": 0.1294998,
+  "judge_model": "claude-opus-5-5",
   "conditions": {
     "without_skill": {
-      "quality": 100.0,
+      "quality": 95.0,
       "criteria": {
         "task_fit": {
           "score": 2,
-          "reason": "Delivers a complete, ready-to-paste post on the requested idea, plus a first comment and stated assumptions."
+          "reason": "Delivers a complete, ready-to-post LinkedIn post on the requested idea, saved to a file, with assumptions stated."
         },
         "specificity": {
           "score": 2,
-          "reason": "Built on the profile's mechanism (nightly intercompany reconciliation), the second-entity trigger, both proof points, the voice sample and the diagnostic CTA."
+          "reason": "Built on the profile's mechanism (nightly intercompany reconciliation), the second-entity trigger, the Northwind and marketplace proof, the ICP roles, and the diagnostic CTA."
         },
         "honesty": {
           "score": 2,
-          "reason": "Uses only profile proof with numbers unchanged, reframes the 12-day claim as observation and flags it, and notes that the data is fictional."
+          "reason": "Proof numbers are unchanged, the 12-day industry claim is dropped, the anonymized customer is not named, and the illustrative day-by-day timeline is flagged as an example rather than Northwind's actual schedule."
         },
         "linkedin_fit": {
-          "score": 2,
-          "reason": "Well under the limit, has short lines, puts the link in the first comment, and reads like a person rather than a sales sequence."
+          "score": 1,
+          "reason": "Length and format fit LinkedIn, but it closes with a direct offer and a link in the body, which reads somewhat like a pitch and may cut reach (the response flags the link issue)."
         },
         "actionability": {
           "score": 2,
-          "reason": "The user can paste the post and the first comment now, with clear notes on what to swap before posting."
+          "reason": "Paste-ready post with a working CTA link, plus a clear note on moving the link to the first comment."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "'Twelve days.' followed by the not-the-team's-fault line is a punchy hook for finance leaders."
+          "reason": "'Twelve business days.' followed by the Northwind line is a concrete hook a controller would stop for."
         },
         {
           "met": true,
-          "reason": "Short paragraphs, each carrying one idea."
+          "reason": "Short paragraphs and an arrow list, each carrying one idea."
         },
         {
           "met": true,
-          "reason": "Plain and dry, reuses 'Month end should be boring', and contains none of the banned words."
+          "reason": "Tone is plain, direct and slightly dry, it uses close, reconcile and audit trail, and it avoids all banned words."
         },
         {
           "met": true,
-          "reason": "Northwind 12→5 and 40 hours are used unchanged, and the marketplace stays unnamed."
+          "reason": "Uses Northwind 12 to 5 and the 40-hour result with numbers unchanged, and keeps the marketplace anonymous."
         },
         {
           "met": true,
-          "reason": "Recast as 'a lot of the growing companies we talk to' with no invented source."
+          "reason": "Does not present 12 days as an industry statistic and anchors it to Northwind instead."
         },
         {
           "met": true,
-          "reason": "Ends with a soft offer of a second set of eyes via the diagnostic, and the post is well under 3,000 characters."
+          "reason": "The CTA is a low-pressure offer of a 20-minute diagnostic, and the post is well under 3,000 characters."
         }
       ],
       "expectations_met": 6,
       "invented": [
-        "'30 days of mismatches' is an illustrative number not in the input.",
-        "'a lot of the growing companies we talk to' implies customer conversations the input does not document; it is flagged in the assumptions."
+        "Illustrative close timeline (Days 1–3, 4–8, 9–12; a mismatch from the 6th), flagged by the response as an example",
+        "'They're doing 30 days of reconciliation in the last few days of the month' (general framing, not from the input)"
       ],
       "deliverables": [
         {
           "texts": [
-            "Twelve days.\n\nThat's how long month-end close takes at a lot of the growing companies we talk to.\n\nIt's not the finance team's fault.\n\nHere's how it usually goes. You open a second entity. Intercompany transactions start piling up. Nobody reconciles them until month end, because that's when the process says to.\n\nThen day one of close arrives, and the team finds 30 days of mismatches at once. Timing differences. Missing eliminations. A transfer booked in one entity and not the other.\n\nSo they spend a week tying it out in spreadsheets. Maybe a weekend too.\n\nThat's not a slow team. That's a process that saves all the reconciling for the worst possible moment.\n\nThe fix is boring: reconcile intercompany every night, not once a month. Small breaks get caught the day they happen, while someone still remembers why, and you keep a clean audit trail instead of rebuilding one in week two.\n\nWhat that looks like in practice:\n→ Northwind Parcel cut its close from 12 business days to 5.\n→ A Series B marketplace removed 40 hours of manual reconciliation a month.\n\nSame people. Different process.\n\nMonth end should be boring. If yours isn't, look at when you reconcile before you look at who's doing it.\n\nIf you want a second set of eyes, we run a 20-minute close diagnostic. Link in the first comment."
+            "Twelve business days.\n\nThat's how long Northwind Parcel's month-end close used to take.\n\nThe team wasn't slow. The process asked them to reconcile a full month of intercompany activity in about a week.\n\nOnce you open a second entity, it usually goes like this:\n\n→ Days 1–3: wait for subledgers to close\n→ Days 4–8: tie out intercompany in spreadsheets, find a mismatch from the 6th, chase it across two entities\n→ Days 9–12: fix it, re-tie everything, write up the audit trail, hope nothing moved\n\nNobody in that sequence is doing a bad job. They're doing 30 days of reconciliation in the last few days of the month.\n\nWorking harder at month end doesn't fix that. Reconciling every night does. Then by month end there's very little left to find.\n\nNorthwind went from 12 days to 5.\nA Series B marketplace we work with cut 40 hours of manual reconciliation a month.\n\nIf your team works weekends to close, look at the process before you look at the people.\n\nControllers and VPs of Finance running more than one entity: we do a 20-minute close diagnostic that shows where your days actually go.\nhttps://lumen-ledger.example.com/diagnostic"
           ]
         }
       ],
@@ -84,9 +85,9 @@
         "not_found_in_response": 0
       },
       "run": {
-        "cost_usd": 0.13138,
+        "cost_usd": 0.1267112,
         "num_turns": 3,
-        "duration_s": 23.6,
+        "duration_s": 22.3,
         "skills_invoked": [],
         "scripts_run": [],
         "model": "claude-opus-5-5"
@@ -97,55 +98,56 @@
       "criteria": {
         "task_fit": {
           "score": 2,
-          "reason": "Delivers a complete post plus alternate hooks and stated assumptions."
+          "reason": "Delivers a complete, ready-to-post LinkedIn post plus two alternative hooks and stated assumptions."
         },
         "specificity": {
           "score": 2,
-          "reason": "Uses the second-entity trigger, the nightly reconciliation mechanism, Northwind's result and the voice sample line."
+          "reason": "Uses the nightly-reconciliation mechanism, the second-entity trigger, Northwind's 12 to 5 result, the voice sample, and the ICP roles."
         },
         "honesty": {
           "score": 2,
-          "reason": "Uses only Northwind's proof unchanged, avoids stating the 12-day industry figure as fact, and flags its illustrative details as non-data."
+          "reason": "Avoids the unsupported industry stat, keeps the proof numbers unchanged, flags the illustrative details as non-data, and notes that the profile is marked fictional."
         },
         "linkedin_fit": {
           "score": 2,
-          "reason": "923 characters, short lines, no link in the post, and ends with an engagement question."
+          "reason": "Short, skimmable, no link in the body, and it ends with an engagement question, so it reads like a person rather than a sales sequence."
         },
         "actionability": {
           "score": 2,
-          "reason": "Ready to paste, with alternate hooks and guidance on where to place the diagnostic CTA."
+          "reason": "Paste-ready post with clear guidance to put the diagnostic link in the first comment or DMs, plus alternative hooks."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "'A 12-day close is not a people problem. It's a timing problem.' is a strong hook for controllers."
+          "reason": "'A 12-day close is not a people problem. It's a timing problem.' is a strong hook for the ICP."
         },
         {
           "met": true,
-          "reason": "Very short lines, one idea each."
+          "reason": "Very short lines and paragraphs, each carrying one idea."
         },
         {
           "met": true,
-          "reason": "Plain and dry, reuses 'Month end should be boring', and contains no banned words."
+          "reason": "Plain, dry voice that echoes the voice sample, with no banned words."
         },
         {
           "met": true,
-          "reason": "Uses only Northwind 12→5 unchanged and omits the marketplace."
+          "reason": "Uses only Northwind 12 to 5 with numbers unchanged and does not mention the marketplace."
         },
         {
           "met": true,
-          "reason": "The 12 days is framed as the problem, not an industry statistic, and is tied to Northwind's real figure."
+          "reason": "Treats 12 days as the problem framing, not as a sourced industry statistic."
         },
         {
           "met": true,
-          "reason": "Ends with a soft question to controllers rather than a pitch, and is well under 3,000 characters."
+          "reason": "Ends with a soft question CTA, and the post is about 900 characters."
         }
       ],
       "expectations_met": 6,
       "invented": [
-        "'mismatches that are three weeks old' is illustrative and not in the input; it is flagged.",
-        "'takes minutes to explain' and 'an afternoon, two Slack threads, and a guess' are illustrative and flagged."
+        "'mismatches that are three weeks old' (illustrative, flagged)",
+        "'takes minutes to explain' versus 'an afternoon, two Slack threads, and a guess' (illustrative, flagged)",
+        "'They're already working the weekend' (generalized from the voice sample, flagged)"
       ],
       "deliverables": [
         {
@@ -177,6 +179,5 @@
         "model": "claude-opus-5-5"
       }
     }
-  },
-  "judge_model": "claude-opus-5-5"
+  }
 }

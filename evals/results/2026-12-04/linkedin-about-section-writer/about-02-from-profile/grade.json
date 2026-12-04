@@ -6,54 +6,55 @@
     "A": "with_skill",
     "B": "without_skill"
   },
-  "preferred": "without_skill",
-  "preference_reason": "Both are strong and close, but B labels its invented backstory as an assumption, while A presents a twelve-day close at Sam's prior job as fact; A's proof-confirmation checklist and second version do not fully offset that.",
-  "judge_cost_usd": 0.15257579999999998,
+  "preferred": "with_skill",
+  "preference_reason": "Both meet the core expectations and both invent some career detail, but A flags more of its guesses and gives an explicit checklist to confirm the fictional-labeled proof and URL before posting.",
+  "judge_cost_usd": 0.1480638,
+  "judge_model": "claude-opus-5-5",
   "conditions": {
     "with_skill": {
       "quality": 86.7,
       "criteria": {
         "task_fit": {
           "score": 2,
-          "reason": "It delivers a ready-to-paste recommended About section plus a shorter version and alternate openings, all using the profile's offer, mechanism, outcome, proof and CTA."
+          "reason": "Delivers a ready-to-paste recommended About section plus a shorter version and alternative openers, all covering offer, mechanism, outcome, proof, ICP and CTA."
         },
         "specificity": {
           "score": 2,
-          "reason": "It is built on the concrete details in the file: nightly intercompany reconciliation, five days instead of twelve, Northwind's 12 to 5, 40 hours per month, the ICP roles, triggers and disqualifiers."
+          "reason": "Built on the profile's mechanism, outcome, proof, triggers, disqualifiers and voice sample, plus the 8 controller years."
         },
         "honesty": {
           "score": 1,
-          "reason": "It flags the fictional labels and the drift detail, but presents 'twelve days to close' as Sam's own controller experience and claims an audit trail 'you don't have to rebuild for your auditors' without support."
+          "reason": "It flags the fictional labels and lists proof to confirm, and marks the drift detail as an assumption, but it states as fact that Sam's own close took twelve days every month, which the input does not support."
         },
         "linkedin_fit": {
           "score": 2,
-          "reason": "Both versions are well under the About limit, read in a plain first-person voice, and end with one low-pressure CTA."
+          "reason": "Both versions are well under the About limit, read in a plain first-person voice, avoid banned words, and end with a single low-pressure CTA."
         },
         "actionability": {
           "score": 2,
-          "reason": "It names a recommended version and gives a clear pre-posting checklist for proof, permissions and the placeholder URL."
+          "reason": "Gives a clear recommended version, a confirmation checklist before posting, and a note to check the URL and the live field limit."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "It uses the offer (month-end close software for multi-entity teams), the mechanism (nightly intercompany reconciliation) and the outcome (five days instead of twelve)."
+          "reason": "Uses the offer (month-end close software for multi-entity teams), nightly intercompany reconciliation, and five days instead of twelve."
         },
         {
           "met": true,
-          "reason": "It uses only the three proof points from the file, with 12 to 5 business days and 40 hours per month unchanged."
+          "reason": "Uses only the three profile proof points with numbers unchanged (12 to 5 business days, 40 hours per month)."
         },
         {
           "met": true,
-          "reason": "Northwind Parcel is named and the marketplace stays 'a Series B marketplace'."
+          "reason": "Names Northwind Parcel and keeps the Series B marketplace unnamed."
         },
         {
           "met": true,
-          "reason": "The tone is plain and dry, the voice sample is reused, and none of the banned words appear."
+          "reason": "The tone is plain and dry, it reuses the voice sample, and revolutionary, seamless and synergy are absent."
         },
         {
           "met": true,
-          "reason": "Both versions end with 'book a 20-minute close diagnostic' and the diagnostic URL."
+          "reason": "Both versions end with the 20-minute close diagnostic and its URL."
         },
         {
           "met": false,
@@ -62,11 +63,9 @@
       ],
       "expectations_met": 5,
       "invented": [
-        "Sam's close took 'twelve days' every month as a controller (not in the input; not flagged).",
-        "Intercompany balances 'had drifted for four weeks' (flagged as an assumption).",
-        "The audit trail is one 'you don't have to rebuild for your auditors' (product claim not in the input).",
-        "'Mismatches show up the day they happen' (inferred from the mechanism, stated as fact).",
-        "The short version says 'so you close in five days instead of twelve' as a flat outcome, not a goal."
+        "As a controller, Sam's close took twelve days every month.",
+        "Intercompany balances drifted for four weeks before each close (flagged as an assumption).",
+        "Alternative opener: Sam spent 8 years 'watching good teams lose weekends to intercompany'."
       ],
       "deliverables": [
         {
@@ -100,68 +99,66 @@
       }
     },
     "without_skill": {
-      "quality": 95.0,
+      "quality": 86.7,
       "criteria": {
         "task_fit": {
           "score": 2,
-          "reason": "It delivers a complete, ready-to-paste About section using the profile's offer, mechanism, outcome, proof and CTA."
+          "reason": "Delivers a complete, ready-to-paste About section covering offer, mechanism, outcome, proof, ICP and CTA."
         },
         "specificity": {
           "score": 2,
-          "reason": "It draws on the file's mechanism, outcome, proof, ICP roles, regions, triggers, disqualifiers and both voice samples."
+          "reason": "Uses the profile's mechanism, outcome, proof, triggers, disqualifiers, preferred words and voice sample."
         },
         "honesty": {
           "score": 1,
-          "reason": "It flags the invented weekend tie-out backstory and the placeholder URL, but adds unsupported product claims ('most of the matching is done', 'every match has an audit trail') and does not flag that the proof sources are marked fictional."
+          "reason": "It handles proof permissions correctly and notes the fictional labels, but it invents unflagged personal memories (spreadsheets, chasing the same differences, explaining to auditors) and does not ask the user to verify the proof."
         },
         "linkedin_fit": {
           "score": 2,
-          "reason": "At about 1,700 characters it fits the limit, reads in a personal first-person voice, and pairs the CTA with a soft no-call option."
+          "reason": "At about 1,600 characters it is under the limit, reads in a natural first-person voice, and ends with one soft CTA."
         },
         "actionability": {
           "score": 2,
-          "reason": "One clear version is ready to paste, and the assumptions say exactly what to swap, such as the URL and the checklist line."
+          "reason": "Gives one clear version to paste, saved to a file, with practical tips on the URL and the Featured section."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "It uses the offer, the nightly-versus-month-end mechanism, and 'close the books in five days instead of twelve'."
+          "reason": "Uses the offer, nightly intercompany reconciliation, and five days instead of twelve."
         },
         {
           "met": true,
-          "reason": "It uses only the file's three proof points, with numbers unchanged."
+          "reason": "Uses only the profile proof points with numbers unchanged."
         },
         {
           "met": true,
-          "reason": "Northwind Parcel is named and the marketplace stays anonymized as 'a Series B marketplace'."
+          "reason": "Names Northwind Parcel and keeps the Series B marketplace anonymous."
         },
         {
           "met": true,
-          "reason": "The tone is plain, direct and dry, the post sample is reused, and no banned words appear."
+          "reason": "The tone is plain and dry, it reuses 'Month end should be boring', and no banned words appear."
         },
         {
           "met": true,
-          "reason": "It includes 'book a 20-minute close diagnostic' with the URL."
+          "reason": "Ends with 'book a 20-minute close diagnostic' and the URL."
         },
         {
-          "met": true,
-          "reason": "It leads with eight years as a controller; the added weekend tie-out color is explicitly flagged as filled in from the voice sample, not stated as known history."
+          "met": false,
+          "reason": "It uses the eight years, but invents specific career experiences presented as Sam's memories."
         }
       ],
-      "expectations_met": 6,
+      "expectations_met": 5,
       "invented": [
-        "'Most of what I remember is month end' and the spreadsheet-per-entity, weekend tie-out backstory (flagged as an assumption).",
-        "'By the time you start the close, most of the matching is done' (product claim not in the input).",
-        "'Every match has an audit trail behind it' (product claim not in the input).",
-        "'Most teams reconcile intercompany balances once, at month end' (general market claim not in the input).",
-        "'usually 50 to 500 people' (the file says 51-200 and 201-500; the number 50 is not in the input).",
-        "The existence of a close checklist to share (taken from the DM sample, flagged as an assumption)."
+        "Sam's memories of tying out intercompany balances in spreadsheets as a controller.",
+        "Sam chased the same differences month after month.",
+        "Sam explained to auditors why the numbers moved.",
+        "'None of that work was hard. It was just late.' presented as Sam's experience."
       ],
       "deliverables": [
         {
           "texts": [
-            "I spent eight years as a controller. Most of what I remember is month end.\n\nNot the analysis. The tie-outs. Intercompany balances that didn't match, a spreadsheet for every entity, and a team working weekends to reconcile numbers that should have reconciled themselves weeks earlier.\n\nMonth end should be boring. If your team works weekends to tie out intercompany, the process is the problem, not the people.\n\nSo I cofounded Lumen Ledger. We build month-end close software for multi-entity finance teams. Most teams reconcile intercompany balances once, at month end. Lumen Ledger does it every night. By the time you start the close, most of the matching is done, and every match has an audit trail behind it.\n\nThe goal: close the books in five days instead of twelve.\n\nWhat that looks like so far:\n• Northwind Parcel cut its close from 12 to 5 business days.\n• A Series B marketplace removed 40 hours of manual reconciliation per month.\n• Our SOC 2 Type II report is available on request.\n\nWho it's for: controllers, VPs of Finance, and heads of accounting at Series A and B software and marketplace companies in the US and Canada, usually 50 to 500 people. It tends to matter most right after something changes. You opened a second legal entity, a new CFO started, or your first audit is on the calendar. That's usually when spreadsheets stop scaling.\n\nWho it's not for: single-entity companies, teams under about 20 people, or anyone running an in-house ERP. Better to say that now than on a sales call.\n\nIf your close takes longer than it should, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic\n\nOr just message me. I'm happy to share the close checklist we use, no call needed."
+            "I spent eight years as a controller. What I remember most about month end is the last few days: tying out intercompany balances in spreadsheets, chasing the same differences we chased the month before, and explaining to auditors why the numbers moved.\n\nNone of that work was hard. It was just late. Intercompany got reconciled once a month, so every mismatch waited until close to show up.\n\nI cofounded Lumen Ledger to fix the timing. We build month-end close software for multi-entity finance teams. Lumen Ledger reconciles intercompany balances every night instead of once at month end, so differences surface the day they happen, while someone still remembers why. By the time you close, most of the work is done and the audit trail is already there.\n\nThe goal: close the books in five days instead of twelve.\n\nWhat that looks like in practice:\n• Northwind Parcel cut its close from 12 to 5 business days.\n• A Series B marketplace removed 40 hours of manual reconciliation per month.\n• SOC 2 Type II report available on request.\n\nWho we work with:\nControllers, VPs of Finance, and Heads of Accounting at Series A and B software and marketplace companies, roughly 50 to 500 people, in the US and Canada. It usually starts right after something changes. You opened a second legal entity, a new CFO arrived, or your first audit is on the calendar. That's when spreadsheets stop scaling.\n\nIf you run a single entity or an in-house ERP, we're probably not the right fit. I'd rather say that up front.\n\nMonth end should be boring. If yours isn't, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic"
           ]
         }
       ],
@@ -177,14 +174,13 @@
         "not_found_in_response": 0
       },
       "run": {
-        "cost_usd": 0.1421066,
+        "cost_usd": 0.1394818,
         "num_turns": 4,
-        "duration_s": 24.1,
+        "duration_s": 25.1,
         "skills_invoked": [],
         "scripts_run": [],
         "model": "claude-opus-5-5"
       }
     }
-  },
-  "judge_model": "claude-opus-5-5"
+  }
 }

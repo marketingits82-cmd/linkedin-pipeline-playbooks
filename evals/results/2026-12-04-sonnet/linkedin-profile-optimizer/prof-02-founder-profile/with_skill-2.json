@@ -1,0 +1,48 @@
+{
+  "result": "## Scorecard: 6 / 14, tier Weak\n\n| Section | Score | Evidence |\n|---|---|---|\n| Photo and banner | 1/2 | Clear headshot. The banner is only a logo, so it doesn't say who you help or the outcome. |\n| Headline | 0/2 | Job title and company only. It names no buyer and no result. |\n| About | 0/2 | A short bio with no hook, problem, proof or specific next step. \"Feel free to reach out\" isn't a call to action. |\n| Featured | 1/2 | One relevant launch post, but it has no proof and no next step. |\n| Experience | 1/2 | The current role has no description. I assumed it's linked to the company page. |\n| Social proof | 2/2 | Five recommendations, two from customers, plus weekly posts on month-end close. |\n| Alignment | 1/2 | Your posts match the ICP, but the headline and About don't name the audience or offer a way to start. |\n\n**Top 3 fixes, in the scorer's order:**\n1. Headline (up to +2)\n2. About (up to +2)\n3. Featured (up to +1)\n\n## Headline options\n1. **Helping multi-entity finance teams close in 5 days, not 12 | Co-founder, Lumen Ledger** (85 characters)\n2. **Controllers and VPs Finance: reconcile intercompany nightly, close in 5 days | Lumen Ledger** (91 characters)\n3. **Month-end close for multi-entity B2B SaaS and marketplace finance teams | Co-founder, Lumen Ledger** (98 characters)\n\nI'd use option 1.\n\n## About draft (964 characters)\n```\nIf your team works weekends to tie out intercompany, the process is the problem, not the people.\n\nI was a controller for 8 years. Every month, the close came down to the same scramble: balances between entities that nobody reconciled until the last week.\n\nSo we built Lumen Ledger, month-end close software for multi-entity finance teams at B2B SaaS companies and marketplaces. It reconciles intercompany balances every night instead of once at month end, and leaves an audit trail you can hand to an auditor.\n\nWhat that looks like:\n- Northwind Parcel cut its close from 12 to 5 business days.\n- A Series B marketplace removed 40 hours of manual reconciliation per month.\n- SOC 2 Type II report available on request.\n\nI post weekly about the month-end close: what breaks, and what to fix first.\n\nIf you just opened a second entity, hired a new CFO, or are preparing for a first audit, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic\n```\nI wrote it in your voice: plain and dry, and it avoids \"seamless\" and the other words on your avoid list. Every number and claim comes from the proof list in your profile file. I didn't invent anything.\n\n## Other fixes\n- **Banner:** replace the logo with a short line such as \"Five-day month-end close for multi-entity finance teams\", with the logo small in a corner. That lifts it to 2/2.\n- **Experience (Lumen Ledger):** paste \"We help multi-entity finance teams close in 5 days. Northwind Parcel went from 12 to 5.\" That meets the rubric's top level, assuming the role links to the company page.\n- **Featured:** pin the Northwind result as a proof item, and add the diagnostic link as a second item. Keep the launch post third. If you have a Northwind write-up, link that. I couldn't verify one.\n\n## Change first\nSwap in headline option 1 and paste the About. Together they're worth up to +4, enough to move from Weak to Okay.\n\n## Assumptions\n- The company is linked to the live company page.\n- The recommendations are from the last three years. Both customers are controllers, VPs Finance or people like them.\n- Your top skills relate to month-end close and accounting.\n- The headshot is recent, and the launch post is relevant to the ICP.\n- If any of these is wrong, the Social proof and Experience scores drop by about a point each.\n\n## Checks\n- **Headlines:** 85, 91 and 98 characters, all under the 220 limit. The proof check found no errors.\n- **About:** 964 characters, under the 2,600 limit, no errors and no placeholders left.\n- **One warning on both:** the character limits are working values that LinkedIn hasn't confirmed, so check them in the live field.\n- **Profile lookup:** the skill didn't find your profile file by default, so I pointed it at `linkedin-profile.json` directly.\n\nFiles are in `/tmp/linkedin-eval-jfmc7ybw/ws/out/`: `evaluation.json` and `about.txt`.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.1282491,
+  "num_turns": 8,
+  "duration_s": 29.8,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-profile-optimizer\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-jfmc7ybw/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-jfmc7ybw/ws/.claude/skills/linkedin-profile-optimizer && python3 scripts/profile.py missing --for linkedin-profile-optimizer ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 scripts/profile.py --help 2>&1 | head -20; ls /tmp/linkedin-eval-jfmc7ybw/ws; grep -n \\\"environ\\\\|argv\\\\|--path\\\\|--file\\\" scripts/profile...."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-jfmc7ybw/ws/linkedin-profile.json && python3 scripts/profile.py check 2>&1 | head -20\\nmkdir -p /tmp/lin..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-jfmc7ybw/ws/linkedin-profile.json\\ncat > /tmp/linkedin-eval-jfmc7ybw/ws/out/about.txt <<'E'\\nIf your tea..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-profile-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-02-founder-profile",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 31.3
+}

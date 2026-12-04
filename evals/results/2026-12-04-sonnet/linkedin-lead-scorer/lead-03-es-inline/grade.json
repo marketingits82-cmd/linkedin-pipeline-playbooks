@@ -1,0 +1,165 @@
+{
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-03-es-inline",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "B correctly disqualifies Iván under the user's hard minimum of 30 employees while still advising a courteous reply, whereas A keeps him ranked above Carmen as a low-priority prospect.",
+  "judge_cost_usd": 0.09264380000000001,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It scores and orders all five, but it does not apply the user's hard exclusion of companies under 30 employees to Iván, ranking him third at 30 points, above Carmen."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Each assessment uses the concrete role, sector, size, location and trigger from the input, such as the Castellón warehouse and the 600-employee manufacturer."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing about the contacts is invented, and assumptions such as how 'distribuidor' is read and treating a month-old post as recent are stated up front."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It reads as practical prospecting advice that respects the relationship, for example keeping contact with Carmen without a sales push."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear next step for each contact and closes with an explicit order of action."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It is written entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "All five contacts get a 0–100 score and appear in a ranked table."
+        },
+        {
+          "met": true,
+          "reason": "Elena is first at 95, justified by role, company fit and the new warehouse in Castellón."
+        },
+        {
+          "met": true,
+          "reason": "Pablo gets 0 and 'Descartar' because he is a competitor."
+        },
+        {
+          "met": false,
+          "reason": "Iván is kept at 30 with Baja priority, ranked above Carmen, and is only conditionally called a 'descarte cortés' rather than clearly disqualified."
+        },
+        {
+          "met": true,
+          "reason": "It explains Carmen's poor fit (manufacturer, Compras role, 600 employees) without adding any data."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0397691,
+        "num_turns": 1,
+        "duration_s": 7.7,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It scores and orders all five and applies both exclusions correctly, marking Iván and Pablo as discarded."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The reasons cite the concrete input details: Castellón, 140 employees, 600 employees, 12 employees and the competitor sensor manufacturer."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing about the contacts is invented and assumptions are listed explicitly, though references to a saved ICP profile and 'pesos estándar' point to a framework the user never saw."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It reads as natural prospecting guidance with a courteous handling of the pricing inquiry."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear tiers (A/B/Descartado) and concrete next steps for Elena, Joao and Iván."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It is written entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "All five contacts get points and appear in a ranked table."
+        },
+        {
+          "met": true,
+          "reason": "Elena is first with tier A, justified by role, company and the Castellón warehouse trigger."
+        },
+        {
+          "met": true,
+          "reason": "Pablo is marked 'Descartado' because he manufactures sensors and is a competitor."
+        },
+        {
+          "met": true,
+          "reason": "Iván is marked 'Descartado' for having 12 employees despite an 80 raw score and his pricing inquiry."
+        },
+        {
+          "met": true,
+          "reason": "It explains Carmen's poor fit (Compras, manufacturer, 600 employees) without adding any data."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "No había un perfil de ICP guardado (refers to a stored profile system not present in the input)",
+        "Usé los pesos estándar, sin personalizar (refers to an unexplained scoring framework not in the input)"
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.10163720000000001,
+        "num_turns": 5,
+        "duration_s": 22.8,
+        "skills_invoked": [
+          "linkedin-lead-scorer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

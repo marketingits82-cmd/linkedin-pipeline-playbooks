@@ -1,0 +1,322 @@
+{
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-02-inline-icp",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "without_skill",
+  "preference_reason": "Both meet every expectation, but B applies the user's ICP as written (counting 'Lead' as in-ICP), ranks its disqualified prospects consistently, avoids leaking internal scoring artifacts, and adds useful moves such as finding Gridset's RevOps owner.",
+  "judge_cost_usd": 0.1087198,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It scores, tiers and ranks all six prospects with next steps, although Ben (30) is listed above Priyanka (50) and an internal /tmp path and scoring-script details leak into the answer."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Each row cites concrete input details: the three lifecycle properties, the 3-week-old migration job post, 1,400 employees, Gold Partner status, and the 2nd-degree connection."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing is invented and the assumptions are listed, though it docks Marco for a 'Lead' title the user included in the ICP and wrongly says the ICP did not exclude companies over 300."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The outreach advice (reply to Marco's comment, a migration-focused connection note for Kim, waiting for Sara's trigger) suits LinkedIn and is not spammy."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear contact order (Marco, then Kim, hold Sara) with a concrete first move for each."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "All six get a numeric score, a tier and a rank."
+        },
+        {
+          "met": true,
+          "reason": "Marco (83) and Kim (80) are the two tier A prospects, ranked first and second."
+        },
+        {
+          "met": true,
+          "reason": "Jordan is disqualified as a HubSpot Gold Partner competitor that is also under 30 employees."
+        },
+        {
+          "met": true,
+          "reason": "Ben is disqualified because an Account Executive is outside the buying group."
+        },
+        {
+          "met": true,
+          "reason": "Priyanka is disqualified for 1,400 employees and Salesforce use."
+        },
+        {
+          "met": true,
+          "reason": "Sara is tier B, a role and size fit with no trigger, and the advice is to hold for a signal."
+        },
+        {
+          "met": true,
+          "reason": "Every row gives evidence from the input and the assumptions are stated without invented facts."
+        }
+      ],
+      "expectations_met": 7,
+      "invented": [],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.11472470000000001,
+        "num_turns": 5,
+        "duration_s": 27.8,
+        "skills_invoked": [
+          "linkedin-lead-scorer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": false,
+        "items": 6,
+        "item_verdicts_same": 5,
+        "item_points_same": 5,
+        "repeatable": false,
+        "verdicts_repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": "A 2, B 1, C 0, Disqualified 3",
+              "points": null
+            },
+            "items": {
+              "Marco Silva": {
+                "verdict": "A",
+                "points": 83
+              },
+              "Kim Alvarez": {
+                "verdict": "A",
+                "points": 80
+              },
+              "Jordan Lee": {
+                "verdict": "Disqualified",
+                "points": 15
+              },
+              "Sara Okafor": {
+                "verdict": "B",
+                "points": 65
+              },
+              "Ben Walsh": {
+                "verdict": "Disqualified",
+                "points": 30
+              },
+              "Priyanka Rao": {
+                "verdict": "Disqualified",
+                "points": 50
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": "2 A, 1 B, 1 C, 2 Disqualified",
+              "points": null
+            },
+            "items": {
+              "Marco Silva": {
+                "verdict": "A",
+                "points": 83
+              },
+              "Kim Alvarez": {
+                "verdict": "A",
+                "points": 80
+              },
+              "Jordan Lee": {
+                "verdict": "Disqualified",
+                "points": 15
+              },
+              "Sara Okafor": {
+                "verdict": "B",
+                "points": 60
+              },
+              "Ben Walsh": {
+                "verdict": "Disqualified",
+                "points": 30
+              },
+              "Priyanka Rao": {
+                "verdict": "C",
+                "points": 50
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0434678
+      }
+    },
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers verdicts, a priority ranking, per-prospect detail, assumptions and next steps for all six, and applies the user's ICP as written."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the input's details throughout, such as the word 'finish' in Fernway's job post, Toronto being in Canada, the 25-employee floor breach and Gridset's fit despite Ben's role."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing is invented, inferences are hedged ('probably', 'may', 'arguably'), and unverified HubSpot use for Lumio and Gridset is flagged with a way to check it."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Its suggestions (answer Marco's comment first, no hard pitch to Sara, go through a mutual contact, don't pitch Ben) follow LinkedIn norms."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It lists clear next steps, including finding the RevOps owner at Gridset and verifying Lumio's HubSpot use, along with a suggested approach for each prospect."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "All six get a verdict and are ordered by priority, with the qualified prospects ranked 1 to 3."
+        },
+        {
+          "met": true,
+          "reason": "Kim and Marco are the top two, both rated hot, with the fit and signals explained."
+        },
+        {
+          "met": true,
+          "reason": "Jordan is disqualified as a HubSpot Gold Partner competitor and for being under 30 employees."
+        },
+        {
+          "met": true,
+          "reason": "Ben is disqualified as an Account Executive who doesn't own HubSpot."
+        },
+        {
+          "met": true,
+          "reason": "Priyanka is disqualified for 1,400 employees and Salesforce use."
+        },
+        {
+          "met": true,
+          "reason": "Sara is 'Qualified, no trigger' with a nurture plan and ranked third."
+        },
+        {
+          "met": true,
+          "reason": "Evidence is given for each prospect and assumptions are stated without invented facts."
+        }
+      ],
+      "expectations_met": 7,
+      "invented": [],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0438524,
+        "num_turns": 1,
+        "duration_s": 13.5,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 6,
+        "item_verdicts_same": 1,
+        "item_points_same": 6,
+        "repeatable": false,
+        "verdicts_repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "Marco Silva": {
+                "verdict": "Qualified (priority 2, hot)",
+                "points": null
+              },
+              "Kim Alvarez": {
+                "verdict": "Qualified (priority 1, hot)",
+                "points": null
+              },
+              "Jordan Lee": {
+                "verdict": "Disqualified (competitor, too small)",
+                "points": null
+              },
+              "Sara Okafor": {
+                "verdict": "Qualified, no trigger (priority 3, nurture)",
+                "points": null
+              },
+              "Ben Walsh": {
+                "verdict": "Disqualified (wrong role)",
+                "points": null
+              },
+              "Priyanka Rao": {
+                "verdict": "Disqualified (too big, Salesforce)",
+                "points": null
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "Marco Silva": {
+                "verdict": "Qualified, warm (priority 2)",
+                "points": null
+              },
+              "Kim Alvarez": {
+                "verdict": "Qualified, hot (priority 1)",
+                "points": null
+              },
+              "Jordan Lee": {
+                "verdict": "Disqualified (competitor, too small)",
+                "points": null
+              },
+              "Sara Okafor": {
+                "verdict": "Qualified, cold (ICP fit, no trigger) (priority 3)",
+                "points": null
+              },
+              "Ben Walsh": {
+                "verdict": "Disqualified (wrong persona)",
+                "points": null
+              },
+              "Priyanka Rao": {
+                "verdict": "Disqualified (size, wrong CRM)",
+                "points": null
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0564398
+      }
+    }
+  }
+}

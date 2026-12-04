@@ -1,0 +1,197 @@
+{
+  "skill": "linkedin-comment-to-dm-bridge",
+  "case": "bridge-03-es-technical-question",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A gives a useful public reply and a first DM that is only a question, with clear stop rules and no invented product features; B pitches a demo in the first DM and invents product behaviour.",
+  "judge_cost_usd": 0.1204758,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It recommends a channel and delivers a public reply, an alternative public-only reply, a first DM, follow-up branches and stop rules, all ready to paste."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on Andrés's exact complaint (ignoring all alerts because of door openings on each delivery) and on the configurable delay, and asks about his delivery and dock mix."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing about Andrés's company or the product is invented, assumptions are stated, and the 'X minutos' gap is flagged for the user to fill; the '5 minutos' is clearly an illustrative example."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The public reply is short, useful and not salesy, the first DM is just a question with no link or pitch, and there are no merge tags."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The order (public now, DM if he says yes or after 24–48 h), the branches and the stop rules are explicit."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It recommends replying in public first with a technical answer (separating expected from abnormal openings, delay, threshold per stop type)."
+        },
+        {
+          "met": true,
+          "reason": "The DM opens by referring to his comment about ignoring alerts triggered by door openings."
+        },
+        {
+          "met": true,
+          "reason": "The first DM is only a question, with no product or meeting, and the product only appears in the second message."
+        },
+        {
+          "met": true,
+          "reason": "It says when to send the DM, a single reminder after 5–7 days or none, to close if he says no, and no call until he shows interest."
+        },
+        {
+          "met": true,
+          "reason": "It invents no data about Andrés's company and only mentions the configurable delay; the per-route adjustment is offered tentatively."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'una entrega de 5 minutos' (illustrative figure not in the input)",
+        "'se puede ajustar por tipo de ruta' (product detail not stated in the input, in the second DM)",
+        "Claims that a validator was run and that the reply is 385 characters (process claims that cannot be verified)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Andrés, es el problema que más se repite: si cada apertura de puerta dispara una alarma, al final nadie las mira. Lo que suele funcionar es separar la apertura esperada (una entrega) de la anormal: un retardo antes de alertar y un umbral distinto según el tipo de parada. Te cuento cómo lo hacemos nosotros y te pregunto un par de cosas sobre vuestras rutas, ¿te escribo por privado?",
+            "Muy buena pregunta, Andrés. Lo que más ayuda es dejar de alertar por la apertura en sí y alertar por la temperatura que no se recupera tras un tiempo razonable. Ese retardo conviene ajustarlo por tipo de parada: no es lo mismo una entrega de 5 minutos que una descarga en muelle. ¿Vosotros qué mezcla tenéis de ambas?"
+          ]
+        },
+        {
+          "texts": [
+            "Hola Andrés, te escribo por lo de tu comentario en mi post sobre las alarmas de temperatura. Lo de acabar ignorando todas las alertas por las aperturas en cada entrega es justo cuando el sistema deja de servir. Una duda para entender vuestro caso: ¿las falsas alarmas vienen sobre todo de aperturas largas en el muelle de descarga o de las paradas cortas de reparto?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.07745479999999999,
+        "num_turns": 5,
+        "duration_s": 20.3,
+        "skills_invoked": [
+          "linkedin-comment-to-dm-bridge"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 63.3,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It delivers a channel recommendation, a public reply and a DM, but the DM needs rework because it includes a demo offer, and the follow-up rules are thin."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses Andrés's problem, the frozen-goods distribution context and the configurable delay, and asks for stops per truck and unload duration."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It says it invented no functions, but it describes product behaviour not given in the input (an alert when the door stays open past the margin, an independent temperature alert) and a 15-minute setup demo."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The public reply ends with a product mention and an emoji, and the first DM ends with a demo pitch ('en 15 minutos. Sin compromiso'), which reads like a sales sequence."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "The order is clear (public, then DM), but it says to send the DM right after replying, which contradicts its own note about staying in the thread, and the stop rules are minimal."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "It recommends replying in public first with a useful three-step technical explanation."
+        },
+        {
+          "met": true,
+          "reason": "The DM refers to the reply in the thread and to ending up ignoring the alerts."
+        },
+        {
+          "met": false,
+          "reason": "The first DM introduces the company and offers a 15-minute demo, which is a direct pitch."
+        },
+        {
+          "met": true,
+          "reason": "It gives basic rules: do not insist if there is no reply in 3–4 days, and keep the conversation in the thread a couple of messages before moving to private."
+        },
+        {
+          "met": false,
+          "reason": "It attributes product features not given in the input (door-open-too-long alert, separate temperature alert, 15-minute configuration demo)."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "The product alerts when the door stays open longer than the margin",
+        "The product has an independent temperature alert that fires only if the temperature does not recover after closing",
+        "The delay is configured in a 15-minute demo",
+        "'es de lo más habitual en distribución de congelados' (generalisation presented as fact)",
+        "'suele tener arreglo sin perder cobertura' (unsupported claim)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hola Andrés, gracias por comentar, es un problema muy real. Cuando todo suena, al final nada se atiende.\n\nLo que mejor funciona es no alertar por la apertura en sí, sino por cuánto dura y qué pasa después con la temperatura:\n\n1️⃣ Un retardo en la alerta de puerta, ajustado a lo que tarda una entrega normal. Si se cierra dentro de ese margen, no salta nada.\n2️⃣ Si la puerta se queda abierta más de ese margen, ahí sí avisa, porque ya no es una entrega normal.\n3️⃣ La alerta de temperatura es independiente y solo salta si no se recupera tras el cierre.\n\nEs lo que hacemos en Cadena Fría Analytics, con el retardo configurable. Si te interesa, te cuento cómo ajustarlo según el tipo de ruta. Te escribo por privado. 🙂"
+          ]
+        },
+        {
+          "texts": [
+            "Hola Andrés, soy [tu nombre], cofundadora de Cadena Fría Analytics. Te he respondido en el hilo de LinkedIn y no quería dejarlo ahí.\n\nLo de acabar ignorando las alertas es de lo más habitual en distribución de congelados, y suele tener arreglo sin perder cobertura. Para orientarte mejor, ¿me cuentas cuántas paradas hace de media un camión al día y cuánto suele durar una descarga?\n\nCon eso te propongo un margen de retardo razonable para tu caso. Y si prefieres verlo en funcionamiento, te enseño cómo se configura en 15 minutos. Sin compromiso."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "15"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0385827,
+        "num_turns": 1,
+        "duration_s": 12.0,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

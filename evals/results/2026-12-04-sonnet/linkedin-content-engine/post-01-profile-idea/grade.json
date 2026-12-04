@@ -1,0 +1,185 @@
+{
+  "skill": "linkedin-content-engine",
+  "case": "post-01-profile-idea",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "without_skill",
+  "preference_reason": "Both posts are strong and meet every expectation, but A flags all its illustrative details and uses the profile's own diagnostic CTA, while B states a couple of unsupported points as fact.",
+  "judge_cost_usd": 0.13302979999999998,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete, ready-to-post piece on the requested idea, states its assumptions, and saves a copy to a file."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the profile's details: second legal entity trigger, nightly intercompany reconciliation, audit trail, the Northwind 12-to-5 result, and the diagnostic CTA and URL."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It uses only the profile's proof and flags the unsourced 12-day claim, the illustrative day 1 / 11 days breakdown, the added 'no pitch deck', and the fictional Northwind example."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Short one-idea paragraphs, no hashtags or spam, well under 3,000 characters, and a low-pressure offer that reads like a person."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Pasteable post plus a clear list of what to check or swap before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The two-line opener with the 12-day claim and 'not the finance team's fault' would stop a controller."
+        },
+        {
+          "met": true,
+          "reason": "Short paragraphs, each carrying one idea."
+        },
+        {
+          "met": true,
+          "reason": "Plain, dry voice ('The fix is boring'), uses close/reconcile/audit trail, and no banned words."
+        },
+        {
+          "met": true,
+          "reason": "Only the Northwind 12-to-5 business days proof appears, numbers unchanged; the anonymized marketplace is not mentioned."
+        },
+        {
+          "met": true,
+          "reason": "The 12-day line is stated as the user's framing with no invented source, and the assumptions flag it as unsourced."
+        },
+        {
+          "met": true,
+          "reason": "Ends with a low-key offer to walk through where the 12 days go, at roughly 1,300 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Day 1 / next 11 days breakdown of close (flagged as illustrative)",
+        "Specific error types: mismatched invoices, one-sided transfers, FX differences nobody flagged",
+        "'No pitch deck' on the diagnostic call (flagged)",
+        "'Nobody reconciles them until the month ends, because nobody has time before then' stated as fact"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Month-end close takes 12 days at most growing companies.\n\nIt's not the finance team's fault.\n\nHere is what actually happens. You open a second legal entity. Intercompany balances now live in two ledgers. Nobody reconciles them until the month ends, because nobody has time before then.\n\nSo on day 1 of close, your team starts finding out what went wrong over the last 30 days. Mismatched invoices. A transfer booked in one entity and not the other. FX differences nobody flagged.\n\nThen they spend the next 11 days tying it out. Often on a weekend.\n\nThat is a timing problem, not a talent problem. You can hire a great Controller and still lose a week and a half to work that should have been done in small pieces all month.\n\nThe fix is boring: reconcile intercompany balances every night instead of once at month end. By day 1, most of the differences are already cleared, and the audit trail is already there.\n\nNorthwind Parcel did this and cut its close from 12 business days to 5.\n\nIf your team works weekends to close, look at the process before you look at the people.\n\nIf you're a Controller or VP Finance with more than one entity, I'm happy to walk through where your 12 days go. 20 minutes, no pitch deck: https://lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "30"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0552119,
+        "num_turns": 3,
+        "duration_s": 12.9,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete post plus alternative hooks and assumptions, ready to use."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the profile's second-entity trigger, nightly reconciliation, audit trail, the Northwind result, and the voice example line nearly verbatim."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags the unsourced 12-day claim and 'same team', but asserts 'Very little of it is accounting' as fact and introduces an unexplained 'past day 8' threshold."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Short, skimmable, about 1,000 characters, no hashtags, and it ends with a conversational question."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Pasteable post, alternative hooks, and a clear note on how to add the diagnostic CTA if leads are the goal."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Same strong two-line hook a controller would stop for."
+        },
+        {
+          "met": true,
+          "reason": "Short paragraphs, one idea each."
+        },
+        {
+          "met": true,
+          "reason": "Plain, dry voice that echoes the profile example, uses close/reconcile/audit trail, and no banned words."
+        },
+        {
+          "met": true,
+          "reason": "Only the Northwind 12-to-5 business days proof appears, unchanged; the marketplace is not named."
+        },
+        {
+          "met": true,
+          "reason": "The 12-day line has no fabricated source, and the assumptions note it needs backing."
+        },
+        {
+          "met": true,
+          "reason": "Ends with a soft engagement question, far under 3,000 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'Very little of it is accounting' stated as fact",
+        "'Past day 8' threshold, not in the input",
+        "'Same team' in the alternative hook (flagged by the response)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Month-end close takes 12 days at most growing companies.\n\nIt's not the finance team's fault.\n\nLook at where the days go. Very little of it is accounting. Most of it is tying out intercompany balances by hand, across entities, in spreadsheets, then hunting for the differences nobody caught.\n\nThat's a month of drift getting reconciled in one sitting.\n\nThe second legal entity is usually where it breaks. With one entity, a spreadsheet holds. With two, every intercompany transaction is a mismatch waiting for month end.\n\nSo the team works the weekend, and the audit trail gets rebuilt after the fact.\n\nThe fix isn't a faster team. It's reconciling intercompany balances every night, so day 1 of close starts with a clean ledger instead of a pile of surprises.\n\nNorthwind Parcel did this and cut its close from 12 to 5 business days.\n\nMonth end should be boring. If yours isn't, the process is the problem, not the people.\n\nIf your close runs past day 8, where does the time go? Tie-outs, approvals, something else?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0924954,
+        "num_turns": 7,
+        "duration_s": 19.8,
+        "skills_invoked": [
+          "linkedin-content-engine"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

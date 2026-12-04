@@ -1,0 +1,17 @@
+{
+  "result": "**Assumptions:** Audience is finance/accounting leaders and controllers. Tone is practical and first-person-plural (\"we\") from Lumen Ledger's voice, with Sam's quotes kept to what was said. I've only used the figures in the transcript (12 → 5 days, Northwind Parcel). Nothing is invented beyond that, and I haven't named Northwind beyond what Sam said publicly. If Northwind hasn't approved being named, check before posting. Hashtags are optional, so I kept them minimal.\n\n---\n\n**Post 1: The problem with month-end reconciliation**\n\nMost teams reconcile intercompany balances once a month, at close.\n\nThat's the problem.\n\nBy day 3 of the close, you find a mismatch from the 4th of last month. Now three people are digging through emails to work out who booked what, and nobody remembers why.\n\nThe error wasn't hard to fix. It was hard to find, because it sat for weeks.\n\nReconciliation timing matters as much as reconciliation accuracy.\n\nHow long does a typical mismatch sit undetected on your team?\n\n#Accounting #FinanceOperations #MonthEndClose\n\n---\n\n**Post 2: What changed with nightly reconciliation**\n\nWhat if intercompany reconciliation happened every night instead of every month?\n\nHere's the logic we use: if entity A books a charge to entity B, we check that B booked the other side the same night.\n\nWhen it doesn't match, the person who booked it gets a note the next morning, while they still remember why.\n\nThe results at Northwind Parcel:\n→ Close went from 12 business days to 5\n→ Mismatches get fixed in a day instead of being excavated weeks later\n→ Nobody works the weekend before close anymore\n\nThe speed was great. The mood change was bigger.\n\n#Accounting #FinancialClose #Intercompany\n\n---\n\n**Post 3: Try it without software**\n\nYou don't need new software to start reconciling intercompany balances more often. Here's where to begin:\n\n1. List every intercompany account pair.\n2. Assign one owner per pair.\n3. Switch from a monthly check to a weekly one.\n\nThen watch what happens. Most mismatches turn out to be the same three or four patterns.\n\nOnce you know the patterns, you can fix them at the source instead of chasing them every close.\n\nWhich pattern do you think shows up most on your team?\n\n#Accounting #Controllership #FinanceTransformation\n\n---\n\n**Notes:**\n- \"Nobody works the weekend before close\" and \"most mismatches are the same three or four patterns\" are Sam's claims. I presented them as our experience, not as universal findings.\n- I didn't name the specific patterns because the transcript doesn't list them. If you have them, they'd make Post 3 stronger.\n- Each post ends with a question to prompt comments. Cut it if you prefer a softer close.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.035081100000000004,
+  "num_turns": 1,
+  "duration_s": 7.7,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-01-webinar",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 8.7
+}

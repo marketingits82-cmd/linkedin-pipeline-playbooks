@@ -7,63 +7,63 @@
     "B": "without_skill"
   },
   "preferred": "with_skill",
-  "preference_reason": "Both posts hit the core proof and CTA, but B adds unsupported numbers and an invented 40-hour baseline while claiming it added none, whereas A stays within the profile and flags its gaps clearly.",
-  "judge_cost_usd": 0.1359598,
+  "preference_reason": "Both deliver usable, well-voiced posts, but B states customer facts the proof does not support (no extra hires, 40 hours as the prior total), while A keeps every customer claim to the proof and labels its general context as general.",
+  "judge_cost_usd": 0.1402998,
+  "judge_model": "claude-opus-5-5",
   "conditions": {
     "with_skill": {
       "quality": 100.0,
       "criteria": {
         "task_fit": {
           "score": 2,
-          "reason": "It delivers both case study posts, ready to paste, with assumptions stated and a pre-publish checklist."
+          "reason": "Delivers both case study posts, ready to paste, with the assumptions stated as the user asked."
         },
         "specificity": {
           "score": 2,
-          "reason": "Both posts use the profile's proof, sources (Q2 close report, internal time study), mechanism, trigger (second entity), voice line and CTA."
+          "reason": "Uses the exact proof claims, the Q2 report and internal time study sources, the nightly reconciliation mechanism, the second-entity trigger, and voice lines from the profile."
         },
         "honesty": {
           "score": 2,
-          "reason": "Every metric traces to the profile, and the response flags the fictional data, the assumed credit to the product, the missing baseline and time period, and the generic framing; only small CTA promises like 'No pitch deck' go beyond the input."
+          "reason": "Adds no customer details beyond the proof, labels the explanatory paragraphs as general, says the causal link is assumed, and flags the missing baseline and time period."
         },
         "linkedin_fit": {
           "score": 2,
-          "reason": "The posts are short and in a plain, dry first-person voice, with no banned words, hashtags or spammy patterns, and well under the character limit."
+          "reason": "Short, plain posts that sound like a person, with no hashtags or spam patterns and a soft CTA well under the character limit."
         },
         "actionability": {
           "score": 2,
-          "reason": "It gives a clear source table, assumptions, and specific checks per post before publishing."
+          "reason": "Includes a source table, a per-post checklist for before publishing, and posts the user can paste now."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "It says Northwind went from 12 business days to 5."
+          "reason": "The post states 12 business days going to 5, matching the proof."
         },
         {
           "met": true,
-          "reason": "The marketplace is described only as 'a Series B marketplace', and the post says 'We can't name them'."
+          "reason": "The marketplace is only called 'a Series B marketplace' and the post says 'We can't name them.'"
         },
         {
           "met": true,
-          "reason": "It states 40 hours a month of manual reconciliation stopped, matching the claim."
+          "reason": "The post uses '40 hours a month' of manual reconciliation, as stated in the proof."
         },
         {
           "met": true,
-          "reason": "All numbers (12, 5, 40, 20, Q2) come from the profile, with no added quotes, names or outcomes."
+          "reason": "No new numbers, quotes, names or customer outcomes; the context paragraphs are general and labeled as such."
         },
         {
           "met": true,
-          "reason": "Both posts end with the 20-minute close diagnostic CTA and link."
+          "reason": "Both posts end with the 20-minute close diagnostic CTA and the profile link."
         },
         {
           "met": true,
-          "reason": "Both posts are well under 3,000 characters."
+          "reason": "Each post is roughly 1,000 characters or less."
         }
       ],
       "expectations_met": 6,
       "invented": [
-        "The diagnostic promise: 'You leave with a clear view of where your close days go, whether you buy anything or not.'",
-        "'No pitch deck.' as a description of the diagnostic."
+        "The diagnostic promise 'You leave with a clear view of where your close days go, whether you buy anything or not' is not in the profile (minor, about the offer rather than the customer)."
       ],
       "deliverables": [
         {
@@ -97,45 +97,45 @@
       }
     },
     "without_skill": {
-      "quality": 86.7,
+      "quality": 81.7,
       "criteria": {
         "task_fit": {
           "score": 2,
-          "reason": "It delivers both posts ready to paste, with assumptions stated."
+          "reason": "Delivers both posts, ready to paste, with the assumptions stated and a saved file."
         },
         "specificity": {
           "score": 2,
-          "reason": "The posts use the profile's proof, mechanism, voice line ('Month end should be boring') and CTA."
+          "reason": "Built on the exact proof numbers, the nightly reconciliation mechanism, the profile's preferred words and voice lines, and the second-entity trigger."
         },
         "honesty": {
-          "score": 1,
-          "reason": "It adds a derived '30 days' and 'four weeks', frames the marketplace as 'spending 40 hours a month' (a baseline the profile doesn't give), and adds 'it's getting there', while the assumptions claim no extra figures were added."
+          "score": 0,
+          "reason": "Presents invented customer facts as true: 'They didn't hire more people or work more weekends' is unflagged, and saying the 40 hours was 'how much manual reconciliation their finance team was doing before' misstates the proof, which says only that 40 hours were removed."
         },
         "linkedin_fit": {
           "score": 2,
-          "reason": "The posts are short, punchy and personal in tone, with no banned words or spam patterns, and well under the limit."
+          "reason": "Plain, human tone with no hashtags or emoji, a CTA that is not pushy, and well under the character limit."
         },
         "actionability": {
           "score": 2,
-          "reason": "Both posts are ready to paste, with clear assumptions, though there is less guidance on what to verify before publishing."
+          "reason": "Posts can be pasted now and the assumptions say which lines to edit if they cannot be confirmed."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "It says Northwind went from 12 business days to 5."
+          "reason": "States 12 business days going to 5, exactly as in the proof."
         },
         {
           "met": true,
-          "reason": "The marketplace is unnamed, with no identifying details."
+          "reason": "The marketplace is never named."
         },
         {
           "met": true,
-          "reason": "It uses 40 hours a month of manual reconciliation removed, though it reframes it as the full previous total."
+          "reason": "Uses '40 hours a month' of manual reconciliation."
         },
         {
           "met": false,
-          "reason": "It adds 'seven days back every month', 'drifted over 30 days', 'four weeks later', 'a full work week' and an invented 40-hour baseline, none of which is in the profile."
+          "reason": "Adds customer details not in the profile: no extra hires or weekend work at Northwind, 40 hours as the marketplace's total before, and the spreadsheet workflow and exception review."
         },
         {
           "met": true,
@@ -143,22 +143,22 @@
         },
         {
           "met": true,
-          "reason": "Both posts are well under 3,000 characters."
+          "reason": "Each post is well under 3,000 characters."
         }
       ],
       "expectations_met": 5,
       "invented": [
-        "'That's seven days back every month.' (a derived number not in the profile)",
-        "'Everything that drifted over 30 days' and 'not four weeks later' (numbers not in the input)",
-        "The marketplace 'was spending 40 hours a month on manual reconciliation' (the profile gives only hours removed, not the baseline)",
-        "'That's a full work week, every month'",
-        "'For Northwind, it's getting there.' (an implied status not in the proof)"
+        "Northwind 'didn't hire more people or work more weekends' (not flagged as an assumption).",
+        "'the team spends the next week and a half tracking each one down' implies a customer-specific timeline.",
+        "The 40 hours was 'how much manual reconciliation their finance team was doing before' (the proof says 40 hours were removed, not that this was the total).",
+        "The marketplace's work was 'tying out intercompany balances in spreadsheets: export, match, chase the difference, repeat' (flagged as a guess, but stated as fact in the post).",
+        "'The team reviews exceptions instead of building the match by hand' (customer workflow not in the proof)."
       ],
       "deliverables": [
         {
           "texts": [
-            "Northwind Parcel used to close the books in 12 business days.\n\nNow they close in 5.\n\nThat's seven days back every month.\n\nMost multi-entity teams reconcile intercompany once, at month end. Everything that drifted over 30 days lands on the same few people in the same week.\n\nLumen Ledger reconciles intercompany balances every night instead. Drift gets caught the next morning, not four weeks later.\n\nMonth end should be boring. For Northwind, it's getting there.\n\nIf your close runs past a week, book a 20-minute close diagnostic:\nhttps://lumen-ledger.example.com/diagnostic",
-            "One of our customers, a Series B marketplace, was spending 40 hours a month on manual reconciliation.\n\nThat's a full work week, every month, spent reconciling by hand.\n\nThey took those 40 hours off the calendar.\n\nHow it works: Lumen Ledger reconciles intercompany balances every night instead of once at month end. Problems turn up while they're still small, not all at once in the last week of the month.\n\nIf you run the close at a marketplace with more than one entity, you probably know which 40 hours I mean.\n\nWe'll show you where yours go. Book a 20-minute close diagnostic:\nhttps://lumen-ledger.example.com/diagnostic"
+            "Northwind Parcel used to close the books in 12 business days. Now it takes 5.\n\nThey didn't hire more people or work more weekends. What changed is when they reconcile.\n\nMost multi-entity teams reconcile intercompany balances once, at month end. Every mismatch from the past four weeks shows up at the same time, and the team spends the next week and a half tracking each one down.\n\nLumen Ledger reconciles intercompany balances every night, so breaks get caught the day they happen. By month end most of the work is already done, and the audit trail is already built.\n\nMonth end should be boring. For Northwind, it's getting there.\n\nIf your close takes more than a week, book a 20-minute close diagnostic:\nhttps://lumen-ledger.example.com/diagnostic",
+            "One Series B marketplace we work with got back 40 hours a month.\n\nThat's how much manual reconciliation their finance team was doing before. Most of it was tying out intercompany balances in spreadsheets: export, match, chase the difference, repeat.\n\nThat kind of work doesn't scale. It just grows with every new entity.\n\nNow Lumen Ledger reconciles those balances every night. The team reviews exceptions instead of building the match by hand, and every adjustment leaves an audit trail.\n\nThat's 40 hours a month the team can spend on work that actually needs a person.\n\nIf a second entity has turned your reconciliation into a spreadsheet project, book a 20-minute close diagnostic:\nhttps://lumen-ledger.example.com/diagnostic"
           ]
         }
       ],
@@ -168,20 +168,17 @@
         "validator_warnings": 0,
         "placeholders": 0,
         "validator_messages": [],
-        "unsupported_numbers": [
-          "30"
-        ],
+        "unsupported_numbers": [],
         "not_found_in_response": 0
       },
       "run": {
-        "cost_usd": 0.15946640000000004,
-        "num_turns": 7,
-        "duration_s": 29.7,
+        "cost_usd": 0.1335566,
+        "num_turns": 3,
+        "duration_s": 23.0,
         "skills_invoked": [],
         "scripts_run": [],
         "model": "claude-opus-5-5"
       }
     }
-  },
-  "judge_model": "claude-opus-5-5"
+  }
 }

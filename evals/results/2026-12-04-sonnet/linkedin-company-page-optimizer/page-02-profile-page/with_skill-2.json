@@ -1,0 +1,44 @@
+{
+  "result": "## Diagnosis\nYour page is discoverable but generic. It never names the multi-entity buyer, the five-day close, or the nightly intercompany reconciliation, and it uses none of your verified proof. The score is **7/14, \"Needs work\"**. Fixing proof, positioning and the CTA is worth up to +4.\n\n## Scorecard\n| Area | Score | Evidence |\n|---|---|---|\n| Completeness | 1 | Logo, cover, website, industry, size, About, specialties and CTA are all present. Location wasn't provided, so I couldn't confirm it. |\n| Positioning | 1 | The tagline names \"finance teams\" but gives no outcome. \"Close faster\" has no number or mechanism. |\n| Discoverability | 2 | \"Month-end close\" is in the tagline, and the five specialties are accurate. |\n| Trust | 0 | \"Close faster\" is claimed with nothing behind it, although verified proof exists. |\n| Conversion | 1 | \"Visit website\" and \"Book a demo\" are both generic, and your diagnostic offer isn't used. |\n| Consistency | 1 | Same offer as your profile file, but the multi-entity buyer and five-day outcome are missing. |\n| Activity | 1 | No analytics, so I scored from the feed. About one post a week is visible, but mostly product updates with little proof. |\n| **Total** | **7/14** | **Needs work** |\n\n## Top fixes (scorer order)\n1. **Trust:** put the verified proof on the page.\n2. **Positioning:** name the buyer, the outcome and the nightly mechanism.\n3. **Conversion:** use one specific next step, the close diagnostic, in both About and the button.\n\n## Ready-to-paste copy\n\n**Tagline (recommended, 91 characters):**\n> Close the books in 5 days, not 12. Month-end close software for multi-entity finance teams.\n\nAlternatives:\n- \"Month-end close software for multi-entity finance teams\" (55 characters)\n- \"Intercompany reconciled nightly. Close in 5 days, not 12.\" (57 characters)\n\n**About (832 characters):**\n> Lumen Ledger helps controllers and finance leaders at multi-entity B2B SaaS and marketplace companies close the books in five days instead of twelve.\n>\n> If your team works weekends to tie out intercompany, the process is the problem. Spreadsheets stop scaling once you open a second legal entity, and the month-end scramble gets longer.\n>\n> We reconcile intercompany balances every night instead of once at month end, so differences surface while they are small and every entry keeps an audit trail.\n>\n> Northwind Parcel cut its close from 12 to 5 business days. A Series B marketplace removed 40 hours of manual reconciliation per month. Our SOC 2 Type II report is available on request.\n>\n> We are not built for single-entity companies or teams running an in-house ERP.\n>\n> Book a 20-minute close diagnostic: lumen-ledger.example.com/diagnostic\n\n**Cover image:** keep the close checklist screenshot, but add one overlay. Promise: \"Close in 5 days, not 12.\" Supporting line: \"Intercompany reconciled every night.\"\n\n**CTA button:** keep \"Visit website\", but point its link to `lumen-ledger.example.com/diagnostic`. Check whether your admin permissions let you change the button's link. LinkedIn's button labels are limited, and \"Book a demo\" or \"Contact us\" may be available instead. The About text carries the specific wording either way.\n\n**Specialties:** month-end close software, intercompany reconciliation, multi-entity accounting, audit trail, finance automation\n\n**Pinned or recurring content ideas:**\n1. Pin a Northwind Parcel 12-to-5-day close post, with a link to the case study.\n2. A recurring \"month end should be boring\" post, such as a close checklist or an intercompany tie-out walkthrough.\n3. A \"second entity\" post: what breaks when you open a second legal entity, and the checklist you share. This hooks your trigger audience.\n\n## Trust and proof gaps\n- **Northwind Parcel:** its permission is public, so you can name it. The source is a Q2 close report, so link a case study or report if one exists. **[PROOF NEEDED]**\n- **The Series B marketplace:** it is anonymized, so don't name it. Its 40-hour figure comes from an internal time study. Keep the \"internal time study\" wording if anyone asks.\n- **SOC 2:** it was verified on 2026-09-15, so recheck it is still current before publishing.\n- **Not on the page:** I found no verified proof of customer counts, awards or \"faster than X\" comparisons, so I added none.\n\n## 30-day maintenance checklist\n- [ ] Week 1: paste the tagline and About, update the cover, and change the button link.\n- [ ] Week 1: confirm the location and add it if it's missing.\n- [ ] Week 2: pin the Northwind post.\n- [ ] Weeks 2-4: keep the weekly cadence, but make at least half the posts proof or point-of-view, not product updates.\n- [ ] Week 4: export Page analytics (posts per week and engagement rate) and re-score the Activity area.\n- [ ] Week 4: align the founders' headlines and the website hero with the same buyer and five-day outcome.\n\n## Assumptions\n- I treated `linkedin-profile.json` as your real data, including its proof list. The company name in it is labelled \"fictional example\", so replace it if that label is a placeholder.\n- I assumed the website says what the profile says. I couldn't check it, so the consistency score is provisional.\n- I assumed the audience is the profile's ICP: controllers, VP Finance and Heads of Accounting at Series A/B SaaS and marketplace companies in the US and Canada.\n- Your page's \"11-50\" size band matches the company. It isn't the ICP's size, so I didn't change it.\n- I left out words your voice file bans, like \"seamless\". I also avoided superlatives.\n\n## Checks\n- The validator found 0 errors and no unverified numbers or client names against your proof list.\n- Character counts: tagline 91, About 832, five specialties, button 13.\n- One warning: LinkedIn doesn't publish the Page field limits. Mine are working values (tagline 120, About 2,000), so confirm them in the live fields.\n- The one unresolved placeholder is the Northwind case study link in the proof gaps section, which is not in the copy.\n- The evaluation, copy fields and scorer input are saved in `/tmp/linkedin-eval-27v3kpmc/ws/out/`.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.1318387,
+  "num_turns": 7,
+  "duration_s": 31.2,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-company-page-optimizer\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-27v3kpmc/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-27v3kpmc/ws/.claude/skills/linkedin-company-page-optimizer && cat data/rubrics/company-page.json && python3 scripts/profile.p..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-27v3kpmc/ws/.claude/skills/linkedin-company-page-optimizer && python3 scripts/profile.py --help | head -30; python3 scripts/v..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-27v3kpmc/ws/linkedin-profile.json && mkdir -p /tmp/linkedin-eval-27v3kpmc/ws/out && O=/tmp/linkedin-eval..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-company-page-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py",
+    "score.py"
+  ],
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-02-profile-page",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 32.3
+}

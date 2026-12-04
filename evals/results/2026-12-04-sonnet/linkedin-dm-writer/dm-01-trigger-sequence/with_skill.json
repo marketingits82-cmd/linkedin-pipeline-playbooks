@@ -1,0 +1,43 @@
+{
+  "result": "Rachel is a strong fit. She's a Controller at a Series B marketplace with about 180 people in Canada, and she just opened a second legal entity, which is one of your listed triggers. The UK entity post is the hook for all three messages.\n\n## Opening DM (send now, since her post is only three days old)\n\n**Option A: post-accept opener (recommended)**\n> Hi Rachel, congrats on opening the UK entity. The \"slightly terrified\" part about month end is fair, intercompany is usually where it shows up first. No pitch here. Which part are you most worried about: intercompany, FX, or just the extra close calendar?\n\n**Option B: softer, no question**\n> Hi Rachel, saw your note about the UK entity. Congrats, and good luck with the first close. We work with controllers at marketplaces right after a second entity goes live, so I have a few thoughts on where month end tends to bend. Happy to share them if useful, and no worries if you have it covered.\n\n## Follow-up 1: value (send 4–5 days after the opener, if no reply)\n> Rachel, one thing I see after a second entity opens: intercompany balances get tied out once, at month end, by hand. A Series B marketplace we work with removed 40 hours a month of manual reconciliation by doing it nightly instead. I can send the checklist we use for the first UK close, no call needed. Want it?\n\n## Follow-up 2: graceful breakup (send about a week after follow-up 1)\n> Rachel, last note from me. If the first UK close goes smoothly, ignore this. If it turns into weekends, we run a 20-minute close diagnostic that walks through where the time goes, and it's free of any obligation. Either way, congrats on the launch.\n\nIf she replies to the opener, skip the sequence and answer her point. Offer the diagnostic only after a real exchange.\n\n**Why this angle:** her own words (\"slightly terrified about month end\") name the exact problem you solve. Leading with her post, not your product, keeps it warm. The 40-hour proof stays anonymized, as its permission requires.\n\n## Assumptions\n- **No pitch in message one.** The breakup is the only place the diagnostic appears. Follow-up 1 offers a checklist instead of a call, which matches your DM example.\n- **The checklist exists.** Your sample DM mentions one, so I assumed you have a UK or second-entity version. If not, edit follow-up 1 to offer something you can send.\n- **Her entity is a new second entity.** I assumed her Toronto entity is the existing one and the UK is her second. This clears your \"single entity\" disqualifier. I haven't checked whether Harborline uses an in-house ERP, which is another disqualifier, so look at that before you send.\n- **Proof.** I used only the anonymized Series B marketplace result, with no client name. I left out Northwind and the 12-to-5-day claim, because pushing a headline number at someone who is only \"slightly terrified\" would read as a pitch.\n- **Format.** Messages are plain text with no emojis or hashtags, in your plain, dry voice.\n- **Name.** Your profile marks Lumen Ledger as fictional. I wrote the messages without the company name and used \"we\".\n\n## Checks\n- The validator reported 0 errors and 0 warnings on all four messages, including the proof check against your profile.\n- The profile script didn't find `linkedin-profile.json` by default, so I pointed it at the file in this folder.\n- No slots are left to fill.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.09016950000000001,
+  "num_turns": 7,
+  "duration_s": 20.1,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-dm-writer\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-4gl4w9tv/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-4gl4w9tv/ws/.claude/skills/linkedin-dm-writer && python3 scripts/profile.py missing --for linkedin-dm-writer --json; ls\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 scripts/profile.py --help 2>&1 | head -30; grep -n \\\"environ\\\\|linkedin-profile\\\" scripts/*.py | head\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-4gl4w9tv/ws/linkedin-profile.json && mkdir -p /tmp/msgs && cd /tmp/msgs\\ncat > m1a.txt <<'E'\\nHi Rachel,..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-dm-writer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-dm-writer",
+  "case": "dm-01-trigger-sequence",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 21.2
+}

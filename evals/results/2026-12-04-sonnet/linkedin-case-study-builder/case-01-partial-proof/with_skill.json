@@ -1,0 +1,39 @@
+{
+  "result": "# Kestrel Robotics case study: draft for LinkedIn\n\nI left Tom's quote out of every piece below because he hasn't approved it. Everything else is built only from your notes.\n\n## Assumptions I made\n1. **Naming Kestrel is fine.** You said they allowed it. I assumed that covers the company name, the numbers and a description of the work.\n2. **Tom is \"their VP Sales,\" not named in the post.** Naming him would imply his sign-off on the post, and he hasn't given it. You can add his name once he approves.\n3. **The 30% duplicates figure is a kickoff guess, not a measurement.** I describe it as \"leadership's rough guess.\" I don't claim a before-and-after number, and \"way down\" stays unquantified.\n4. **The 90 to 30 minute drop is client-reported.** It came from Tom on a wrap-up call. I labeled it that way and gave no time window.\n5. **Audience and call to action.** The audience is RevOps and sales leaders at B2B companies. The call to action is a low-pressure \"compare notes.\"\n6. **Timeline and tooling.** I stated no timeline, and I added no tools beyond HubSpot.\n\n## Full post (1,276 characters)\nKestrel Robotics had 14 deal stages across 3 pipelines, and nobody agreed which one was real.\n\nKestrel is a 140-person B2B company. Their forecast meeting ran 90 minutes, and a lot of that time went to arguing about whose numbers to believe.\n\nThe stage count was a symptom. The real problem was that no one trusted the HubSpot data, so every number needed a debate.\n\nWhat we changed:\n- Merged 3 pipelines into 1, with 6 stages\n- Set up dedupe rules, so duplicates stop coming back\n- Rebuilt the lifecycle stage logic\n- Trained the SDR team to work in the new setup\n\nWhere they are now:\n- 6 deal stages in 1 pipeline, down from 14 across 3\n- Duplicates are \"way down,\" per their ops lead. At kickoff, leadership's rough guess was that about 30% of contacts were duplicates. We didn't run a before-and-after count, so I won't put a number on the improvement.\n- Their VP Sales told us the weekly forecast meeting went from 90 minutes to 30. That figure is client-reported, not something we measured.\n\nThe lesson: cutting stages was the easy part. If a stage can't be defined in one sentence, reps will guess, and the forecast will be guesswork too.\n\nIf your team spends forecast meetings debating the data instead of the deals, I'm happy to compare notes.\n\n#HubSpot #RevOps #CRM\n\n**Two lines to check against what you know:**\n- \"A lot of that time went to arguing about whose numbers to believe\" is my inference from the 90-minute meeting. Soften or cut it if it isn't true.\n- The lesson about stage definitions is my framing, not something from your notes. Edit it if it doesn't match your view.\n\n## Short proof post\nKestrel Robotics went from 14 deal stages across 3 pipelines to 6 stages in 1.\n\nTheir VP Sales says the weekly forecast meeting dropped from 90 minutes to 30.\n\nSame team, same deals. The difference was a CRM they could agree on.\n\n#HubSpot #RevOps\n\n\"Same team, same deals\" is an assumption. Delete it if headcount or deal mix changed.\n\n## Featured section\n- **Title:** Case study: Kestrel Robotics HubSpot cleanup\n- **Description:** 14 deal stages across 3 pipelines became 6 stages in 1. How we rebuilt Kestrel's HubSpot so the team could agree on the data.\n\n## Three proof snippets\n1. Kestrel Robotics (140 employees, B2B): consolidated 14 deal stages across 3 pipelines into 6 stages in 1 HubSpot pipeline.\n2. After our cleanup, Kestrel's VP Sales reported the weekly forecast meeting went from 90 minutes to 30.\n3. Scope at Kestrel: pipeline merge, dedupe rules, lifecycle stage rebuild and SDR training.\n\n## Carousel outline\n1. Hook: 14 stages, 3 pipelines, no agreement on which was real.\n2. Who: Kestrel Robotics, 140 people, B2B.\n3. The cost: 90-minute forecast meetings.\n4. Diagnosis: nobody trusted the data.\n5. Fix 1: one pipeline, 6 stages.\n6. Fix 2: dedupe rules and rebuilt lifecycle logic.\n7. Fix 3: SDR training so it holds.\n8. Results: 6 stages, duplicates \"way down,\" meeting 90 to 30 minutes (client-reported).\n9. Takeaway and call to action.\n\n## Evidence ledger\n| Claim | Source | Status |\n|---|---|---|\n| 14 stages across 3 pipelines before | Your notes | Verified |\n| 1 pipeline with 6 stages after | Your notes | Verified |\n| Work done: merge, dedupe rules, lifecycle rebuild, SDR training | Your notes | Verified |\n| 140 employees, B2B | Your notes | Verified |\n| About 30% duplicates before | Tom's guess on the kickoff call | Estimate only, labeled as such |\n| Duplicates \"way down\" | Kestrel's ops lead | Qualitative, no number |\n| Forecast meeting 90 to 30 minutes | Tom, wrap-up call | Client-reported, one source, no window |\n| \"Northbeam made our CRM something the team actually trusts.\" | Tom, written for you | **Not approved, not used** |\n\n## Permission checklist before posting\n- [ ] Get Tom's written approval for the quote. Then add it as a closing line, or lead with it.\n- [ ] Ask Tom to confirm in writing that you can cite the 90 to 30 minute figure and say \"their VP Sales\" said it.\n- [ ] Ask the ops lead whether you can cite \"way down.\" A real before-and-after duplicate count would be much stronger, if a HubSpot report can produce one.\n- [ ] Tell Kestrel when the post goes live, as a courtesy.\n- [ ] Validator warnings: the post and short post had 0 errors and 0 warnings. The profile proof check was skipped because no profile exists, so I verified every number against your notes by hand. The Featured title and description each gave a warning that their character limits are working values LinkedIn hasn't confirmed. Check the limits in the live field.\n\n## Save to your profile\nNo Northbeam profile exists yet. I can create one with `profile.py init` and add the 14-to-6 stage result and the client permission. I'd add the 90-to-30 figure only after Tom confirms it. Do you want me to?",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.09846859999999999,
+  "num_turns": 6,
+  "duration_s": 28.0,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-case-study-builder\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-iqp66rfn/ws/.claude/skills/linkedin-case-study-builder && python3 scripts/profile.py missing --for linkedin-case-study-builde..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/cs && cd /tmp/cs && cat > post.txt <<'EOF'\\nKestrel Robotics had 14 deal stages across 3 pipelines, and nobody agreed which one was r..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-iqp66rfn/ws/.claude/skills/linkedin-case-study-builder\\ncat > /tmp/cs/f.json <<'EOF'\\n{\\\"featured_title\\\": \\\"Case study: Kest..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-case-study-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-case-study-builder",
+  "case": "case-01-partial-proof",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 29.2
+}

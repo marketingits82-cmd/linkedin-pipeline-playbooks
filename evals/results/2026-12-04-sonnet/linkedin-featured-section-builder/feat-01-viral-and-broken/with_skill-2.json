@@ -1,0 +1,44 @@
+{
+  "result": "# Featured section for Priya Nair, Northbeam Ops\n\nThis review is provisional. I couldn't open the assets and no saved profile exists, so scores rest on your descriptions and the assumptions below.\n\n## Assumptions\n- Items 2, 3 and 5 were published or reviewed in the last 12 months.\n- The Kestrel metrics (14 stages to 6, forecast meeting 90 to 30 minutes) are accurate. You said the client approved the post, so I assumed that covers naming them.\n- The PDF link and booking page work, and the booking page is visible to logged-out visitors.\n- Your buyers are RevOps and marketing ops leaders who may be evaluating a HubSpot cleanup.\n- Your headline and About section mention HubSpot cleanup. I haven't seen them, so check that they match.\n\n## Diagnosis\nYour most-engaged item (the burnout post) has nothing to do with HubSpot. The webinar link is broken and the content is from 2022. The podcast is about careers, which suits job-seekers more than buyers. Your three strongest assets are the case study, the checklist and the booking page, and together they form a full buyer journey.\n\n## Recommended sequence\n\n1. **Checklist (recognition):** a RevOps leader sees their own portal problems in 25 concrete checks. It is the lowest-commitment way in.\n2. **Kestrel case study (proof):** it shows the cleanup produced a measurable result, with a named client.\n3. **Free portal review (next step):** a single low-friction ask for people who now trust you.\n\n**Alternative for visitors who arrive from a referral or are already evaluating you:** case study, then booking page, then checklist. Proof comes first, the ask second, and the checklist catches people who aren't ready to book.\n\n## Asset table\n\n| # | Asset | Score | Decision | Top fix |\n|---|---|---:|---|---|\n| 3 | Kestrel case study | 8/10 | Keep | Add a specific title and description; make sure the post ends with a pointer to the review. |\n| 5 | Portal review booking page | 8/10 | Keep | Add a line of proof or what you cover. |\n| 2 | 25-point checklist | 7/10 | Improve | Add audience and outcome copy. Consider a lighter gate, or say plainly that an email is required. |\n| 6 | RevOps careers podcast | 3/10 | Remove | Aimed at practitioners rather than buyers, with no proof or next step. |\n| 1 | Remote work burnout post | 2/10 | Remove | Off-topic. High engagement doesn't offset that. |\n| 4 | 2022 webinar | 4/10 | Remove | Link returns a 404 and the content is from 2022. |\n\n**Missing:** a second case study. One named result is good proof but thin. It would be best to have one more, even an anonymized one.\n\n## Ready-to-paste copy\nEach passed the validator with no errors. Its only warning was that LinkedIn's character limits aren't confirmed.\n\n**1. Checklist**\n- Title: 25-point HubSpot portal health checklist\n- Description: Check your own portal in about 20 minutes. PDF for RevOps and marketing ops leaders; email required.\n- Check: \"About 20 minutes\" is my estimate. `[PROOF NEEDED]` Confirm it or cut it.\n\n**2. Case study**\n- Title: Kestrel Robotics: 14 deal stages cut to 6\n- Description: How we cleaned up Kestrel's HubSpot pipeline. Weekly forecast meeting dropped from 90 to 30 minutes. Written for RevOps leaders.\n- Check: `[PERMISSION NEEDED]` Confirm the client approved naming them and these exact figures in Featured.\n\n**3. Booking page**\n- Title: Free 30-minute HubSpot portal review\n- Description: We walk through your portal and flag the cleanup that will matter most. Pick a time.\n- Check: Make sure this describes what actually happens in the call.\n\n## Publication checklist\n- Open all three links logged out and confirm they work.\n- Confirm Kestrel's permission and the figures.\n- Check the order on desktop and mobile.\n- Make sure the headline and About section mention HubSpot cleanup for B2B SaaS.\n- Remove the webinar, the burnout post and the podcast from Featured. The webinar link is dead, so remove it first.\n- Keep one primary next step: the booking page.\n- If you re-record the Operations Hub webinar, you could add it later as a fourth item.\n\n## Quarterly refresh\nReview every three months. Replace anything older than 12 months and add any new named result. Also re-check links, offers and the review slot.\n\n**Checks:**\n- The scorer ran with no errors.\n- The validator skipped its proof check because no profile exists. I didn't run `profile.py init`. You can create one later so figures and client names can be verified automatically.\n- Item 1 carries a `[PROOF NEEDED]` flag.\n- Item 2 carries a `[PERMISSION NEEDED]` flag.\n- The LinkedIn character limits are unconfirmed, so check the live fields.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.1246159,
+  "num_turns": 7,
+  "duration_s": 32.1,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-featured-section-builder\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-rouvp0vq/ws/.claude/skills/linkedin-featured-section-builder && python3 scripts/profile.py missing --for linkedin-featured-se..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/fs && cat > /tmp/fs/assets.json <<'E'\\n[\\n{\\\"subject\\\":\\\"1 Remote work burnout post\\\",\\\"rubric\\\":\\\"featured-asset\\\",\\\"criteria\\\":{\\\"i..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"sed -n 1,200p scripts/score.py | grep -n -i \\\"disqual\\\" | head -20\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"sed -i 's/\\\"disqualifiers\\\":\\\\[\\\"broken_destination\\\"\\\\]/\\\"disqualifiers\\\":[{\\\"id\\\":\\\"broken_destination\\\",\\\"evidence\\\":\\\"Link returns 404.\\\"}]/' /..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-featured-section-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py",
+    "score.py"
+  ],
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-01-viral-and-broken",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 33.3
+}

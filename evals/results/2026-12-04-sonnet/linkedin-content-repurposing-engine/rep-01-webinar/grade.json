@@ -1,0 +1,185 @@
+{
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-01-webinar",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both deliver three distinct, specific posts, but B lists an invented outcome as a Northwind Parcel result, while A keeps its claims to the transcript and flags its own commentary.",
+  "judge_cost_usd": 0.1413198,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 91.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers three ready-to-paste posts with distinct angles (problem, customer proof, how-to), plus assumptions and a suggested posting order."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every post is built from the transcript's details: day 3, the 4th of last month, three people digging through emails, entity A and B, Northwind 12 to 5, and account pairs with one owner each."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It flags its own framing lines, the Northwind naming approval and the quote check; small slips remain, such as calling Sam 'his' and stating that Northwind switched to nightly reconciliation, which is implied but never stated."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The posts are short, plainly written and well under the limit, with no hard pitch, spam patterns or merge tags."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a posting order, a tagging suggestion, a first-person switch if posted from Sam's profile, and specific items to confirm before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The three angles are clearly different: the month-end timing problem, Northwind proof with the mood quote, and a no-software how-to."
+        },
+        {
+          "met": true,
+          "reason": "The 12-to-5 Northwind figure and all other claims come from the transcript, and the added commentary is flagged as commentary."
+        },
+        {
+          "met": true,
+          "reason": "No new numbers, customers or quotes; the quoted line matches the transcript almost word for word."
+        },
+        {
+          "met": true,
+          "reason": "Post 3 lists the account pairs, one owner per pair and the weekly check."
+        },
+        {
+          "met": false,
+          "reason": "Post 1 ends with a question, but Post 2 ends on a statement with no call to action, and Post 3's 'Start with the list' is a weak one."
+        },
+        {
+          "met": true,
+          "reason": "Each post is roughly 500–720 characters, well under 3,000."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "'they stopped reconciling intercompany balances once a month and started doing it every night' states as fact that Northwind adopted nightly reconciliation; the transcript only implies it.",
+        "'His prediction' gives Sam a pronoun the input never states."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Month-end intercompany reconciliation has a timing problem.\n\nBy day 3 of the close, you find a mismatch from the 4th of last month.\n\nNow three people are digging through emails to work out who booked what.\n\nThe error wasn't hard. The context was gone.\n\nSam from Lumen Ledger put it simply in our webinar: most teams reconcile once, at month end. That's the problem.\n\nTheir alternative is to reconcile every night. If entity A books a charge to entity B, check that B booked the other side the same night.\n\nWhen it doesn't match, the person who booked it gets a note the next morning, while they still remember why.\n\nSame mismatch. Very different cost to fix.\n\nWhen do you usually find out about an intercompany mismatch?",
+            "Northwind Parcel's close went from 12 business days to 5.\n\nSam (Lumen Ledger) said that wasn't even the biggest change.\n\n\"The bigger change was mood. Nobody works the weekend before close anymore.\"\n\nThe shift behind it: they stopped reconciling intercompany balances once a month and started doing it every night.\n\nMismatches get flagged the next morning to whoever booked them. Less archaeology at the end of the month.\n\nFaster close is the number you put in the board deck.\n\nNo weekend before close is the one your team actually notices.",
+            "Want better intercompany reconciliation without buying software?\n\nSam's first-step advice from our webinar:\n\n1. List every intercompany account pair.\n2. Pick one owner per pair.\n3. Do a weekly check instead of a monthly one.\n\nThat's it.\n\nHis prediction: you'll find most mismatches are the same three or four patterns.\n\nOnce you know the patterns, you can fix them at the source instead of re-finding them every close.\n\nStart with the list. Ownership is what makes the check happen."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0787101,
+        "num_turns": 5,
+        "duration_s": 17.4,
+        "skills_invoked": [
+          "linkedin-content-repurposing-engine"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 78.3,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers three ready-to-paste posts with distinct angles, plus assumptions and notes."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The posts use the transcript's concrete details: day 3, the 4th of last month, entity A and B, Northwind 12 to 5, and account pairs with owners."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The Northwind results list includes 'Mismatches get fixed in a day instead of being excavated weeks later', an outcome Sam never stated, and Post 1 adds 'it sat for weeks' and 'nobody remembers why' as facts; the notes also contradict themselves about voice."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Short posts with minimal hashtags, no hard pitch and well under the limit."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Assumptions are stated up front, the Northwind approval check is flagged, and it suggests adding the specific patterns if the user has them."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The three angles are distinct: the month-end problem, the nightly method with Northwind results, and a no-software first step."
+        },
+        {
+          "met": false,
+          "reason": "The 'fixed in a day instead of being excavated weeks later' result attributed to Northwind does not trace to the transcript."
+        },
+        {
+          "met": true,
+          "reason": "No new numerals, customers or quoted lines are added, although the 'in a day' duration claim is unsupported."
+        },
+        {
+          "met": true,
+          "reason": "Post 3 lists the account pairs, one owner per pair and the weekly check."
+        },
+        {
+          "met": false,
+          "reason": "Posts 1 and 3 end with questions, but Post 2 ends on a statement with no call to action."
+        },
+        {
+          "met": true,
+          "reason": "Each post is well under 3,000 characters."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "'Mismatches get fixed in a day instead of being excavated weeks later' is presented as a Northwind Parcel result, but the transcript gives no such outcome.",
+        "'It was hard to find, because it sat for weeks' states a duration the transcript does not give.",
+        "'and nobody remembers why' is presented as fact; the transcript only implies it."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Most teams reconcile intercompany balances once a month, at close.\n\nThat's the problem.\n\nBy day 3 of the close, you find a mismatch from the 4th of last month. Now three people are digging through emails to work out who booked what, and nobody remembers why.\n\nThe error wasn't hard to fix. It was hard to find, because it sat for weeks.\n\nReconciliation timing matters as much as reconciliation accuracy.\n\nHow long does a typical mismatch sit undetected on your team?\n\n#Accounting #FinanceOperations #MonthEndClose",
+            "What if intercompany reconciliation happened every night instead of every month?\n\nHere's the logic we use: if entity A books a charge to entity B, we check that B booked the other side the same night.\n\nWhen it doesn't match, the person who booked it gets a note the next morning, while they still remember why.\n\nThe results at Northwind Parcel:\n→ Close went from 12 business days to 5\n→ Mismatches get fixed in a day instead of being excavated weeks later\n→ Nobody works the weekend before close anymore\n\nThe speed was great. The mood change was bigger.\n\n#Accounting #FinancialClose #Intercompany",
+            "You don't need new software to start reconciling intercompany balances more often. Here's where to begin:\n\n1. List every intercompany account pair.\n2. Assign one owner per pair.\n3. Switch from a monthly check to a weekly one.\n\nThen watch what happens. Most mismatches turn out to be the same three or four patterns.\n\nOnce you know the patterns, you can fix them at the source instead of chasing them every close.\n\nWhich pattern do you think shows up most on your team?\n\n#Accounting #Controllership #FinanceTransformation"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.035081100000000004,
+        "num_turns": 1,
+        "duration_s": 7.7,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

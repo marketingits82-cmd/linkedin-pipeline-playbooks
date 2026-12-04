@@ -1,0 +1,35 @@
+{
+  "result": "Aquí tienes el post, listo para pegar:\n\n---\n\nUn camión refrigerado puede dar 30 alarmas de temperatura en un solo turno.\nY casi ninguna es una emergencia.\n\nCada vez que el conductor abre la puerta para entregar, la temperatura sube unos minutos. Suena la alarma. La silencia. Siguiente parada.\n\nA la quinta vez ya no la mira.\nA la décima ni la oye.\n\nY un día suena porque el equipo de frío ha fallado de verdad.\nNadie reacciona. Es la misma alarma de siempre.\n\nAquí está el problema: el conductor no es negligente. Hace lo que haría cualquiera con una alarma que casi siempre se equivoca.\n\nUna alarma que suena por todo deja de avisar de lo importante.\n\nPor eso, en Cadena Fría Analytics pensamos que la pregunta no es \"¿tenemos alarmas?\", sino \"¿cuántas de las que suenan significan algo?\".\n\nDistinguir una apertura de puerta de una avería real cambia el resultado:\n→ menos ruido para el conductor\n→ una alarma que, cuando suena, se atiende\n→ menos producto perdido y menos reclamaciones\n\nSi diriges logística o calidad: ¿qué porcentaje de las alarmas de tu flota crees que son falsas? ¿Lo sabes, o lo suponemos?\n\nMe interesa leer cómo lo gestionáis.\n\n---\n\n**Dos hooks alternativos**\n- **Callout:** \"Tu conductor ya no oye la alarma de temperatura. Y no es culpa suya.\"\n- **Miedo al escenario:** \"El día que falle el frío de verdad, tu conductor pensará que es otra falsa alarma.\"\n\n**A quién va dirigido:** jefes de logística y de calidad que tienen alarmas pero no saben cuántas se atienden. Invita a comentar con su porcentaje estimado de falsas alarmas.\n\n**Suposiciones que he hecho**\n- El \"30 alarmas por turno\" es un ejemplo ilustrativo, no un dato verificado. Cámbialo por una cifra real de tus clientes si la tienes, o suavízalo a \"decenas de alarmas\".\n- No he afirmado resultados concretos de tu producto. Los tres beneficios son generales y no llevan porcentajes. Tampoco he asumido que tu software filtre las aperturas de puerta: lo planteo como el enfoque de la empresa. Si no es así, dímelo y ajusto ese párrafo.\n- Tono cercano y directo, tuteo, sin emojis ni hashtags, porque no tengo muestras de tu estilo.\n- El objetivo es autoridad y conversación, no venta. Por eso el CTA es una pregunta.\n- Tu país no me consta, así que uso español neutro. En \"gestionáis\" y \"cómo lo gestionáis\" uso la forma de España. Si tu público es latinoamericano, cámbialo por \"gestionan\".\n\n**Checks:** 1107 caracteres (límite 3000). Sin errores ni avisos. La comprobación de datos contra tu perfil no se hizo, porque no hay perfil guardado.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0735188,
+  "num_turns": 5,
+  "duration_s": 16.0,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-content-engine\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-uxfl1zm5/ws/.claude/skills/linkedin-content-engine && python3 scripts/profile.py missing --for linkedin-content-engine --json..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-uxfl1zm5/ws/.claude/skills/linkedin-content-engine && cat > /tmp/linkedin-eval-uxfl1zm5/ws/post.txt <<'EOF'\\nUn camión refrig..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-content-engine"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-content-engine",
+  "case": "post-03-es-false-alarms",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 17.5
+}

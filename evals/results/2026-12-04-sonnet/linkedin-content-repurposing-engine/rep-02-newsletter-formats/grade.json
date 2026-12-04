@@ -1,0 +1,187 @@
+{
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-02-newsletter-formats",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both are strong and complete, but A stays strictly within the source and flags its claims, while B adds an unsupported claim about conversion rates.",
+  "judge_cost_usd": 0.1051518,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a ready-to-paste post, a 7-slide carousel outline and a comment, with assumptions stated."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every piece is built on the newsletter's details: three or four workflows, Lead to Customer to Lead, the 90-day audit and the 30-day report."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Adds no claims, lists the source numbers it used, and flags 'most portals we audit' and 'usually' as claims the user must stand behind."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The post is well under 3,000 characters, the comment is 314 characters with no pitch, and both read like a person rather than a sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The post and comment are in copy blocks, the carousel maps slide by slide, and pre-publish checks are listed."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Includes a text post, a slide-by-slide carousel and a comment."
+        },
+        {
+          "met": true,
+          "reason": "The post is a full walkthrough, the carousel splits it into visual beats, and the comment is a short diagnostic tip."
+        },
+        {
+          "met": true,
+          "reason": "No statistics or claims are added beyond the source."
+        },
+        {
+          "met": true,
+          "reason": "The comment offers a concrete check and does not mention or pitch Northbeam Ops."
+        },
+        {
+          "met": true,
+          "reason": "The comment is about 314 characters and the post is about 800."
+        },
+        {
+          "met": true,
+          "reason": "The cover slide is clear and the final slide gives the 30-day report as this week's step."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "Your funnel report might be counting the same contact twice.\n\nIn most HubSpot portals we audit, lifecycle stage is set by three or four different workflows, a form, and a few sales reps by hand.\n\nNobody owns it.\n\nSo a contact can go from Lead to Customer and back to Lead in one week. Your funnel report counts them twice.\n\nThe fix is boring:\n\n1. One owner for lifecycle stage\n2. One workflow that sets it\n3. A rule that stages only move forward unless ops resets them\n\nThen audit the contacts that moved backward in the last 90 days. That list usually shows you which workflow is fighting the others.\n\nIf you do one thing this week: run a report of contacts whose lifecycle stage changed more than twice in 30 days.\n\nStart there. What does yours show?"
+          ]
+        },
+        {
+          "texts": [
+            "Lifecycle stages get messy when nothing owns them. In the portals we audit, a few workflows, a form and some manual rep edits are all writing to the same field. A quick check: report on contacts whose stage changed more than twice in 30 days. It usually points straight at the workflow that's fighting the others."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.07852800000000001,
+        "num_turns": 5,
+        "duration_s": 17.3,
+        "skills_invoked": [
+          "linkedin-content-repurposing-engine"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers the post, an 8-slide carousel with visuals, a bonus caption and a comment."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built throughout on the newsletter's concrete details."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Adds an unsupported consequence, that conversion rates 'stop meaning anything' or can't be trusted, which is not in the source."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Within limits, the comment has no pitch, and the post reads naturally."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Ready to paste, with notes on how to adapt the comment."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "All three formats are delivered."
+        },
+        {
+          "met": true,
+          "reason": "The pieces differ in depth, though the comment closely restates the post's points."
+        },
+        {
+          "met": false,
+          "reason": "Adds a claim about conversion rates that the source does not make."
+        },
+        {
+          "met": true,
+          "reason": "The comment shares an observation and a check without pitching Northbeam Ops."
+        },
+        {
+          "met": true,
+          "reason": "The comment is about 430 characters and the post about 900."
+        },
+        {
+          "met": true,
+          "reason": "The cover slide is clear and the final slide gives the 30-day report as the next step."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Duplicate counting makes 'your conversion rates stop meaning anything' (post).",
+        "'Inflated stage counts and conversion rates you can't trust' (carousel slide 4)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Your funnel report might be counting the same contact twice.\n\nIn most HubSpot portals we audit, lifecycle stage is set by three or four workflows, a form, and a few sales reps by hand.\n\nNobody owns it.\n\nSo a contact goes from Lead to Customer and back to Lead in one week. Your funnel report counts them twice, and your conversion rates stop meaning anything.\n\nThe fix is boring:\n\n→ One owner\n→ One workflow that sets the stage\n→ A rule that stages only move forward unless ops resets them\n\nThen audit every contact that moved backward in the last 90 days. That list usually shows you which workflow is fighting the others.\n\nIf you do one thing this week: run a report of contacts whose lifecycle stage changed more than twice in 30 days.\n\nThen look at what's setting those changes.\n\nHas anyone found a workflow that was quietly undoing another one's work?"
+          ]
+        },
+        {
+          "texts": [
+            "Something we see in a lot of HubSpot audits: lifecycle stage gets set by three or four workflows, a form, and a few reps by hand, and nobody owns it. Contacts end up bouncing from Lead to Customer and back, and the funnel report counts them twice.\n\nA quick check is to pull contacts whose stage changed more than twice in 30 days. That list usually points to the workflow that's fighting the others."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0429771,
+        "num_turns": 1,
+        "duration_s": 10.3,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

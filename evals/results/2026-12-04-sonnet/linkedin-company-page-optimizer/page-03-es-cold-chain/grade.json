@@ -1,0 +1,199 @@
+{
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-03-es-cold-chain",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A meets all six expectations, with a scored audit and a tagline that names food distributors; B gives no overall score, its taglines leave out the audience, and it adds an unsupported 20-minute demo and a button LinkedIn does not offer.",
+  "judge_cost_usd": 0.1350878,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a scored diagnosis, prioritized fixes, and paste-ready tagline, About, specialties, button and cover text, all aimed at getting demos."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the input: food distributors, cold rooms and trucks, out-of-range alerts, the door-opening filter and the 7 clients in Spain."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It invents no clients or results, marks missing proof with [PRUEBA NECESARIA], and flags the '24/7' wording and the 'what we don't do' line as assumptions to check."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Recommends 'Contactar', a button LinkedIn actually offers, keeps the tagline at 97 characters and the About copy short, and reads like a company page rather than a sales sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives the top three fixes, text to paste, a 30-day maintenance list and a proof checklist."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Written entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Gives a 4/14 (Débil) score with a per-area table and three prioritized fixes."
+        },
+        {
+          "met": true,
+          "reason": "Option A names food distributors and temperature monitoring of cold rooms and trucks in 97 characters."
+        },
+        {
+          "met": true,
+          "reason": "The About uses only the facts given (sensors, software, alerts, door filter, 7 clients in Spain) and invents no clients or results."
+        },
+        {
+          "met": true,
+          "reason": "Proposes monitorización de temperatura, cadena de frío, camiones refrigerados, alertas de temperatura and sensores IoT."
+        },
+        {
+          "met": true,
+          "reason": "Recommends 'Contactar' linked to a demo request page, with the demo as the only call to action."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'Vigilada 24/7' in the cover text (flagged as needing confirmation)",
+        "'No hacemos software a medida ni consultoría de digitalización genérica' (flagged as an assumption)",
+        "'primeros 15 minutos' in the guide idea"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Monitorización de temperatura para cámaras y camiones frigoríficos de distribuidores de alimentos",
+            "Alertas cuando tu cámara o camión frigorífico se sale de rango",
+            "Sensores y software que cuidan la cadena de frío de tu distribuidora"
+          ]
+        },
+        {
+          "texts": [
+            "Ayudamos a distribuidores de alimentos a vigilar la temperatura de sus cámaras frigoríficas y camiones refrigerados.\n\nUna rotura de frío se descubre tarde: cuando el producto ya está dañado o el cliente lo rechaza. Nuestros sensores y nuestro software miden la temperatura de forma continua y avisan en el momento en que algo se sale de rango.\n\nEl software filtra las aperturas de puerta, para que las alertas sean excursiones de temperatura reales y no ruido de la carga y descarga.\n\nTrabajamos con 7 clientes en España.\n\nNo hacemos software a medida ni consultoría de digitalización genérica: nos centramos en el control de temperatura en la cadena de frío.\n\nSi tienes cámaras o flota refrigerada, pide una demo: te enseñamos cómo se vería en tu operación."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 4,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.11832039999999999,
+        "num_turns": 6,
+        "duration_s": 28.9,
+        "skills_invoked": [
+          "linkedin-company-page-optimizer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 68.3,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Covers every field with priorities, but gives no overall score and neither tagline says who the product is for."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the door-opening filter, cold rooms and trucks, the 7 clients in Spain and the demo goal throughout."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags that the benefits need confirming, but it presents a '20-minute demo' and 'antes de perder mercancía' and 'sin falsas alarmas' as fact without support."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "Its first choice is a 'Solicitar demo' button, which LinkedIn's fixed button options do not include (it mentions 'Contactar' only as an alternative), and the About copy leaves a [enlace] placeholder."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a clear priority order and a week-by-week plan, including UTM tracking for demo requests."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Written entirely in Spanish."
+        },
+        {
+          "met": false,
+          "reason": "Prioritizes the changes but gives no overall score or level."
+        },
+        {
+          "met": false,
+          "reason": "Neither tagline mentions food distributors, so they do not say who the product is for."
+        },
+        {
+          "met": true,
+          "reason": "The About uses the facts given and the 7 clients and invents no clients or results, and it flags the benefit claims for confirmation."
+        },
+        {
+          "met": true,
+          "reason": "Proposes monitorización de temperatura, cadena de frío, transporte refrigerado, logística alimentaria, alertas de temperatura and others."
+        },
+        {
+          "met": true,
+          "reason": "Makes switching the button to a demo request the top priority, pointing to a demo page."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "'demo de 20 minutos'",
+        "'reducir mermas, tener registro de temperaturas y dejar de depender de revisiones manuales' (flagged for confirmation)",
+        "'te avisamos antes de perder mercancía'",
+        "'sin falsas alarmas' as an absolute claim"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Vigilamos la temperatura de tus cámaras y camiones y te avisamos antes de perder mercancía",
+            "Control de temperatura en cámaras y camiones frigoríficos, sin falsas alarmas"
+          ]
+        },
+        {
+          "texts": [
+            "Sensores y software que vigilan la temperatura de tus cámaras frigoríficas y camiones refrigerados, y te avisan al momento cuando algo se sale de rango.\n\nNuestro sistema filtra las aperturas de puerta, para que las alertas sean las que importan y no ruido que acaba ignorándose.\n\nTrabajamos con distribuidores de alimentos en España (ya son 7) que quieren reducir mermas, tener registro de temperaturas y dejar de depender de revisiones manuales.\n\n¿Quieres verlo con tus propias cámaras o tu flota? Pídenos una demo de 20 minutos: [enlace]"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 3,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0524458,
+        "num_turns": 1,
+        "duration_s": 21.0,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

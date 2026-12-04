@@ -1,26 +1,29 @@
 {
-  "result": "I've written the Sales Navigator filters and Boolean strings to **`sales-navigator-search.md`** in this folder. I haven't run any of the strings in Sales Navigator, so check the first page of results before you rely on them.\n\n**Core lead search filters:**\n- **Current job title:** paste Boolean A from the file\n- **Function:** Finance, Accounting\n- **Seniority:** CXO, VP, Director, Experienced Manager\n- **Geography:** United States, Canada\n- **Company headcount:** 51–200 and 201–500\n- **Company type:** Privately Held\n- **Industry:** Software Development; Technology, Information and Internet; Internet Marketplace Platforms; Online and Mail Order Retail\n\n**Title Boolean you can paste now:**\n```\n(\"controller\" OR \"financial controller\" OR \"corporate controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President Finance\" OR \"Vice President of Finance\" OR \"Head of Accounting\" OR \"Head of Finance\" OR \"Director of Accounting\" OR \"Accounting Director\" OR \"Chief Accounting Officer\") NOT (\"assistant\" OR \"intern\" OR \"project controller\" OR \"stock controller\" OR \"credit controller\" OR \"inventory controller\" OR \"quality controller\" OR \"financial controls\" OR \"game\" OR \"air traffic\" OR \"sales\" OR \"FP&A\")\n```\n\n**Also in the file:**\n- A strict title string with only your three roles, plus an optional French version for Quebec.\n- Keyword strings for multi-entity fit, close pain and accounting tools, and audit readiness, plus an optional NOT to filter out in-house ERPs.\n- Six saved searches, one for each trigger:\n  - **Second legal entity:** multi-entity keywords\n  - **New CFO:** \"Senior leadership changes in last 3 months\"\n  - **First audit:** audit keywords\n  - **Newly hired Controller or VP Finance:** \"Changed jobs in past 90 days\"\n  - **Series A/B:** \"Funding events in past 12 months\"\n- An optional account list to scope every lead search, and a checklist for what you have to confirm by hand.\n\n**Assumptions:**\n1. **Series A/B has no filter in Sales Navigator.** I used \"Funding events in past 12 months\" plus the headcount range instead, so you'll need to confirm the stage by hand.\n2. **\"Multi-entity\" has no filter either.** I used keywords like intercompany and subsidiaries, which miss some companies. That's why the core search leaves them out and only the trigger searches use them.\n3. **I added close equivalents to your three roles,** such as Corporate Controller, Director of Accounting and Head of Finance. The strict string sticks to your three.\n4. **\"Controller\" brings in noise,** like project, stock and credit controllers, so the NOT clause removes those titles. I also excluded FP&A; delete that term if you want FP&A leaders too.\n5. **Your disqualifiers:** \"Fewer than 20 employees\" is already covered by the 51+ headcount floor. \"Single entity\" and \"in-house ERP\" can't be filtered reliably, so they're on the manual checklist.",
+  "result": "I've turned your ICP into a Sales Navigator search pack in **`sales-navigator-search.md`**, saved in this folder. I haven't run these searches in Sales Navigator, so the filter names and result counts aren't confirmed yet. The two parts of your ICP that matter most can't be filtered directly: funding stage and having more than one legal entity. The file works around both, but you'll need to check those by hand.\n\n**How it works:**\n1. **Account search:** 51–500 employees, headquartered in the US or Canada, in software and marketplace industries, with funding in the past 12 months and a finance team of at least 3. It includes keyword strings for \"SaaS or marketplace\" and for signs of more than one entity. Save the results as an Account List.\n2. **Lead search:** limited to that Account List, with a Boolean string for current job title. It covers Controller, VP Finance and Head of Accounting plus close variants, and excludes look-alikes such as Credit Controller, Project Controller and Air Traffic Controller.\n3. **Trigger searches:**\n   - **New CFO:** a separate account view using the filter for senior leadership changes in the past 3 months, plus a CFO title string paired with \"changed jobs in past 90 days\".\n   - **Second entity:** keyword strings for intercompany, multi-entity and consolidation.\n   - **First audit:** keyword strings for audit readiness.\n   - **High-intent list:** a combined string for a smaller, sharper list.\n4. **Regular LinkedIn:** one combined string you can use without Sales Navigator.\n\n**Assumptions I made:**\n- **Stage:** \"Funding events in past 12 months\" plus the headcount range stands in for Series A/B, which isn't a filter. For an exact list, upload a Crunchbase or PitchBook CSV as an Account List.\n- **Multi-entity:** there's no filter for this. Keywords about international offices and subsidiaries make it more likely, but you'll need to check each company before reaching out.\n- **In-house ERP:** this disqualifier can't be filtered. There's only a light NOT on \"custom/in-house ERP\", so it also needs a manual check.\n- **Industries:** \"Software\" and \"E-commerce\" map to LinkedIn's current industry names (Software Development, Internet Marketplace Platforms and similar). If LinkedIn has renamed any, swap in the closest match.\n- **Second tier:** Assistant Controller and Accounting Manager are in an optional second search, not the main one.\n- **Language:** the search is English only. There's an optional French title string for Québec.\n\nIf Sales Navigator rejects a long Boolean string, split it in two and run both. AND, OR and NOT must be uppercase, and wildcards (`*`) don't work.",
   "model": "claude-opus-5-5",
-  "cost_usd": 0.21609699999999998,
+  "cost_usd": 0.2239938,
   "num_turns": 3,
-  "duration_s": 50.2,
+  "duration_s": 55.4,
   "is_error": false,
   "tool_calls": [
     {
       "tool": "Bash",
-      "input": "{\"command\": \"ls -la && cat linkedin-profile.json\", \"description\": \"List folder and show ICP file\"}"
+      "input": "{\"command\": \"ls -la && cat linkedin-profile.json\"}"
     },
     {
       "tool": "Write",
-      "input": "{\"file_path\": \"/tmp/linkedin-eval-ywb4f4s1/ws/sales-navigator-search.md\", \"content\": \"# Sales Navigator search pack: Lumen Ledger ICP\\n\\nBuilt from `linkedin-pr..."
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-eat2a1m3/ws/sales-navigator-search.md\", \"content\": \"# Sales Navigator search pack: Lumen Ledger ICP\\n\\nSource: `linkedin-profi..."
     }
   ],
   "skills_invoked": [],
   "scripts_run": [],
+  "files_saved": [
+    "sales-navigator-search.md"
+  ],
   "skill": "linkedin-icp-finder",
   "case": "icp-02-profile-searches",
   "run": "without_skill",
   "condition": "without_skill",
   "exit_code": 0,
-  "wall_s": 51.4
+  "wall_s": 56.9
 }

@@ -1,0 +1,204 @@
+{
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-03-es-starter",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "B meets every expectation, ending the sequence at the demo and dropping the funding post, and is more careful about proof, while A puts the funding post after the demo and adds an unsupported demo length.",
+  "judge_cost_usd": 0.1119598,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Decides on all four items, gives an order, and supplies a title and description for each, ready to paste."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the 90-second video, the form-free HACCP checklist, the funding post and the demo page, and explains why each fits a buyer with no published case studies."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It adds a '[20] minutos' demo length and implies capabilities and plans ('en tiempo real', 'antes de que se pierda el producto', 'qué vamos a construir') that the input does not state, though it tells the user to replace or delete any [X]."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Titles and descriptions are short, natural and suited to Featured cards, with no spammy patterns."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a clear order and texts plus concrete tweaks (CTA in the video, a last PDF page linking to the demo, UTM tags, what to do once a case study exists)."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Each of the four items gets a position and a reason."
+        },
+        {
+          "met": true,
+          "reason": "The funding post goes fourth because it speaks to investors, not buyers, despite its reactions."
+        },
+        {
+          "met": false,
+          "reason": "The proposed order puts the funding post after the demo, so the sequence does not end at the demo."
+        },
+        {
+          "met": true,
+          "reason": "It says the user has no case studies, does not invent one, and plans where to place it once it exists."
+        },
+        {
+          "met": true,
+          "reason": "It writes a title and description for every recommended item."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "A 20-minute demo length (shown as a placeholder, but the number does not appear in the input).",
+        "Real-time alerts and monitoring in the demo description.",
+        "Plans for using the funding round ('Qué vamos a construir con ella')."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Así llega una alerta de temperatura a tu móvil",
+            "Checklist APPCC para cámaras frigoríficas",
+            "Pide una demo de Cadena Fría Analytics",
+            "Cerramos nuestra ronda de financiación"
+          ]
+        },
+        {
+          "texts": [
+            "90 segundos: de la desviación en la cámara al aviso en el móvil, antes de que se pierda el producto.",
+            "Guía gratuita en PDF, sin formulario. Para revisar tus cámaras punto por punto.",
+            "Te enseñamos en [20] minutos cómo monitorizar tus cámaras y recibir alertas en tiempo real.",
+            "Qué vamos a construir con ella para los distribuidores de alimentos."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 8,
+        "validator_errors": 0,
+        "validator_warnings": 8,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0420595,
+        "num_turns": 1,
+        "duration_s": 13.6,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Gives a clear decision (three items, funding post left out), the order, and texts for each recommended item."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the input details (90 s, no form, 500 reactions, no case studies) and ties each choice to the food-distribution buyer."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It flags the missing case study with [PROOF NEEDED] and states its assumptions and pending items, though the /10 scores and the system/validator remarks are internal process detail with no basis in the input."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Short texts suited to Featured, with advice to check the order on mobile and desktop and to confirm the character limit."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives pasteable texts, a pre-publishing checklist and review triggers, although the English labels (Keep/Remove) and the validator noise add clutter."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Written in Spanish (with a few English labels in the table)."
+        },
+        {
+          "met": true,
+          "reason": "The table and the text give a decision for all four items."
+        },
+        {
+          "met": true,
+          "reason": "It leaves out the funding post because it does not speak to the buyer, despite its 500 reactions."
+        },
+        {
+          "met": true,
+          "reason": "The sequence is video, then checklist, then demo, ending at the demo."
+        },
+        {
+          "met": true,
+          "reason": "It marks the case study as Missing with [PROOF NEEDED] and invents none."
+        },
+        {
+          "met": true,
+          "reason": "It writes a title and description for each of the three recommended items."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Numeric /10 scores and 'el sistema lo marca como Remove', which have no basis in the input.",
+        "That the video shows what information the alert contains and how to respond to it."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Así llega un aviso de temperatura a tu móvil (90 s)",
+            "Checklist APPCC para cámaras frigoríficas (PDF)",
+            "Pide una demo de Cadena Fría Analytics"
+          ]
+        },
+        {
+          "texts": [
+            "Vídeo corto: una cámara se sale de rango y el responsable recibe la alerta en el móvil. Verás qué información incluye y cómo se actúa.",
+            "Lista de comprobación para revisar tus cámaras frigoríficas. Descarga directa, sin formulario.",
+            "Reserva una demo para ver el control de temperatura aplicado a tu distribución de alimentos."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 6,
+        "validator_errors": 0,
+        "validator_warnings": 6,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.09967749999999999,
+        "num_turns": 6,
+        "duration_s": 23.3,
+        "skills_invoked": [
+          "linkedin-featured-section-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py",
+          "score.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

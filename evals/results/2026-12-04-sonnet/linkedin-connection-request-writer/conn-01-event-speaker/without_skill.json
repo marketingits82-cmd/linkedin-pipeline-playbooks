@@ -1,0 +1,17 @@
+{
+  "result": "**Recommended (about 173 characters):**\n\n> Hi Dana, I was in the audience at last week's RevOps meetup and your CRM hygiene talk stuck with me. I work on HubSpot cleanups, so I'd love to connect and follow your work.\n\n**Alternative (about 165 characters, a bit warmer):**\n\n> Hi Dana, enjoyed your CRM hygiene talk at last week's RevOps meetup. I clean up HubSpot instances for a living, so it hit home. Would love to connect and swap notes.\n\n**Assumptions**\n- **Length:** Free accounts cap connection notes at 200 characters, so both options stay under that. Free accounts also get only a limited number of personalized notes per month, so spend one on a prospect like Dana.\n- **No pitch:** A 90-person company's RevOps head will likely ignore a cold sales note. Both versions only mention your HubSpot work and ask to connect.\n- **No invented details:** I don't know which points in her talk landed for you, so I didn't quote any. If you remember one specific point, such as a tactic or a stat, swap it in for \"stuck with me\". For example: \"your point about [X] stuck with me\". That does more than anything else to make the note read as genuine.\n- **Her stack:** I didn't assume she uses HubSpot. If you know she does, say so. If not, the wording still works as a statement about your own work.\n- **Tone:** Casual first-name, no emojis, no \"I'd love to pick your brain\".\n\n**Next step:** Once she accepts, wait a few days before messaging. Then send something useful, like a short checklist or an observation from the meetup, rather than a call request.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0429363,
+  "num_turns": 1,
+  "duration_s": 12.4,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-01-event-speaker",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 13.7
+}

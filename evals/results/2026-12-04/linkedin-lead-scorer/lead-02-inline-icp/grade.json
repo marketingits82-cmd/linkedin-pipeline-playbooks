@@ -96,6 +96,7 @@
         "item_verdicts_same": 6,
         "item_points_same": 6,
         "repeatable": true,
+        "verdicts_repeatable": true,
         "extract": {
           "run1": {
             "overall": {
@@ -246,6 +247,7 @@
         "item_verdicts_same": 2,
         "item_points_same": 6,
         "repeatable": false,
+        "verdicts_repeatable": false,
         "extract": {
           "run1": {
             "overall": {

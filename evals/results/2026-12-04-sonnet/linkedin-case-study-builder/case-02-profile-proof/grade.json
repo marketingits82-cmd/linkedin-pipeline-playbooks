@@ -1,0 +1,185 @@
+{
+  "skill": "linkedin-case-study-builder",
+  "case": "case-02-profile-proof",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both posts meet the core proof and permission requirements, but A keeps the posts closer to the profile's claims and flags its inferences, while B adds an invented customer narrative and an unsupported outcome to the marketplace post.",
+  "judge_cost_usd": 0.1424458,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers both short case study posts, ready to paste, with assumptions and a pre-publish permission checklist."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the profile's proof points, the nightly-reconciliation mechanism, the Q2 close report source, voice words and the user's own sample line."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "The only inferred backstory (once-a-month reconciliation, a pile of differences) is labelled as inferred, the 40 hours is attributed to an internal time study, and missing baselines are flagged."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Short, plain, human-sounding posts with no hashtag spam or banned words, and a soft CTA at the end."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Posts can be pasted now, and the permission checklist gives clear steps before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "States 12 business days to 5 exactly."
+        },
+        {
+          "met": true,
+          "reason": "Refers only to 'A Series B marketplace' with no identifying detail."
+        },
+        {
+          "met": true,
+          "reason": "Uses '40 hours a month on manual reconciliation' and '40 fewer hours of manual reconciliation per month'."
+        },
+        {
+          "met": true,
+          "reason": "No new numbers, names or quotes; 'about a work week' is derived from 40 hours, and the backstory is flagged as inferred."
+        },
+        {
+          "met": true,
+          "reason": "Both posts end with the diagnostic offer and URL, worded softly."
+        },
+        {
+          "met": true,
+          "reason": "Both posts are about 650–700 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Northwind previously reconciled intercompany balances once, at month end, with a pile of unexpected differences (inferred, flagged in assumptions)",
+        "Northwind's audit trail is already there by month end (implied outcome not stated for Northwind)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Northwind Parcel used to close in 12 business days. Now it closes in 5.\n\nThe team wasn't slow. Intercompany balances were reconciled once, at month end, so every close began with a pile of differences nobody had seen coming.\n\nThe fix was changing when the work happens. Lumen Ledger reconciles intercompany balances every night. By the time month end arrives, most of the differences have already been found and cleared, and the audit trail is already there.\n\nSource: Northwind's close report for Q2.\n\nIf your team works weekends to tie out intercompany, look at the process before the people.\n\nWe run a 20-minute close diagnostic if you want a second set of eyes: https://lumen-ledger.example.com/diagnostic",
+            "A Series B marketplace stopped spending 40 hours a month on manual reconciliation.\n\nThat's about a work week of a finance team's time, every month, spent matching balances by hand.\n\nReconciling once a month means everything piles up at the end. Lumen Ledger reconciles intercompany balances every night, so the matching happens as the entries are posted and not in a scramble at close.\n\nResult: 40 fewer hours of manual reconciliation per month, per an internal time study.\n\nMonth end should be boring. If yours isn't, the process is the problem.\n\nHappy to walk through how we'd look at your close: https://lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.09332130000000001,
+        "num_turns": 7,
+        "duration_s": 21.2,
+        "skills_invoked": [
+          "linkedin-case-study-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers both posts in a saved file, with a summary and assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the proof points, the mechanism, the voice sample, the second-entity trigger and the diagnostic CTA."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Several guesses appear as facts inside the marketplace post ('came to us', 'we measured it', 'a big part of every month', hours now spent on review and the audit trail), although some are flagged in the assumptions."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Short, plain posts with no hashtags or banned words, and a CTA at the end."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Posts are ready to paste, and the assumptions give clear edit points and a freshness check."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "States 12 business days to 5 exactly."
+        },
+        {
+          "met": true,
+          "reason": "Names no marketplace company or identifying detail."
+        },
+        {
+          "met": true,
+          "reason": "Uses 'removed 40 hours of manual reconciliation per month'."
+        },
+        {
+          "met": false,
+          "reason": "Adds an unsupported outcome, that the 40 hours now go to review and the audit trail, plus an invented backstory that the marketplace came to them with the problem."
+        },
+        {
+          "met": true,
+          "reason": "Both posts end with the 20-minute close diagnostic and URL."
+        },
+        {
+          "met": true,
+          "reason": "Both posts are well under 3,000 characters."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Northwind previously reconciled intercompany balances once, at month end (inferred, flagged)",
+        "The marketplace 'came to us with a familiar problem'",
+        "The marketplace team spent 'a big part of every month' matching balances by hand",
+        "'We measured it' (that Lumen Ledger ran the measurement)",
+        "The 40 hours are now spent on review and the audit trail"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Northwind Parcel used to take 12 business days to close the books.\n\nNow it takes 5.\n\nThe reason is not a bigger team or longer hours. Intercompany balances used to get reconciled once, at month end. That is when every mismatch shows up at the same time, and someone has to chase each one down.\n\nLumen Ledger reconciles those balances every night. By the time the month ends, most of the work is already done.\n\nMonth end should be boring. 12 days to 5 is what boring looks like.\n\nIf you run a multi-entity close and it still takes more than a week, we can look at where the days go. It's a 20-minute close diagnostic.\n\nBook it here: https://lumen-ledger.example.com/diagnostic",
+            "A Series B marketplace came to us with a familiar problem. Their team spent a big part of every month matching up intercompany balances by hand.\n\nWe measured it. After moving to nightly reconciliation, they removed 40 hours of manual reconciliation per month.\n\nThat is 40 hours a month that the finance team can spend on review and on the audit trail, instead of on tie-outs.\n\nWhen a company opens a second entity, spreadsheets are usually the first thing to break. This is a common point to fix the process, before the next close gets harder.\n\nIf you want to see how many hours your team spends on this, we can work it out together in a 20-minute close diagnostic.\n\nBook it here: https://lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.060035399999999996,
+        "num_turns": 3,
+        "duration_s": 16.3,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

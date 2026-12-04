@@ -1,0 +1,189 @@
+{
+  "skill": "linkedin-dm-writer",
+  "case": "dm-01-trigger-sequence",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both sequences are well built and on-voice, but A keeps the anonymized proof close to unchanged, while B embellishes the proof with details the input doesn't support.",
+  "judge_cost_usd": 0.1254598,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers an opener (two options with a recommendation), two follow-ups, timing, and stated assumptions, all ready to paste."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on her UK entity post, her 'slightly terrified' wording, intercompany and FX, and the profile's checklist and diagnostic."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Proof is used close to verbatim and gaps such as the checklist and ERP are flagged, but 'free of any obligation' and 'we work with controllers at marketplaces right after a second entity goes live' are not in the input."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Messages are short and plain, with no merge tags, and the ask escalates gently, so they read like a person rather than a sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives clear send timing, a recommended opener, a reply-handling rule, and a pre-send ERP check."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Both opener options reference her UK entity post and quote her concern."
+        },
+        {
+          "met": true,
+          "reason": "The opener asks a question or offers thoughts, with no demo or call request."
+        },
+        {
+          "met": true,
+          "reason": "Follow-up 1 adds the 40-hour proof and a checklist offer, and follow-up 2 offers the diagnostic as a graceful exit."
+        },
+        {
+          "met": true,
+          "reason": "Only the anonymized 40-hour claim is used, essentially unchanged and unnamed."
+        },
+        {
+          "met": true,
+          "reason": "Messages are brief and plain, with a dry tone ('If the first UK close goes smoothly, ignore this')."
+        },
+        {
+          "met": true,
+          "reason": "Follow-up 2 is framed as the 'last note', and the response says to drop the sequence if she replies."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The diagnostic is 'free of any obligation'.",
+        "'We work with controllers at marketplaces right after a second entity goes live'.",
+        "A checklist specific to the first UK close (the profile mentions only a generic checklist).",
+        "The claim that the validator ran with 0 errors cannot be verified from the response."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Rachel, congrats on opening the UK entity. The \"slightly terrified\" part about month end is fair, intercompany is usually where it shows up first. No pitch here. Which part are you most worried about: intercompany, FX, or just the extra close calendar?",
+            "Hi Rachel, saw your note about the UK entity. Congrats, and good luck with the first close. We work with controllers at marketplaces right after a second entity goes live, so I have a few thoughts on where month end tends to bend. Happy to share them if useful, and no worries if you have it covered.",
+            "Rachel, one thing I see after a second entity opens: intercompany balances get tied out once, at month end, by hand. A Series B marketplace we work with removed 40 hours a month of manual reconciliation by doing it nightly instead. I can send the checklist we use for the first UK close, no call needed. Want it?",
+            "Rachel, last note from me. If the first UK close goes smoothly, ignore this. If it turns into weekends, we run a 20-minute close diagnostic that walks through where the time goes, and it's free of any obligation. Either way, congrats on the launch."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.09016950000000001,
+        "num_turns": 7,
+        "duration_s": 20.1,
+        "skills_invoked": [
+          "linkedin-dm-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers an opener and two follow-ups with cadence and a thorough list of assumptions, ready to paste."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses her post, her quote, the second set of books, the first UK close, and the profile's proof, checklist and diagnostic URL."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It embellishes the anonymized proof ('Most of that was matching intercompany balances at month end') and adds 'the audit trail stays clean', while claiming the only numbers come from verified proof."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The messages are conversational, contain no placeholders, and save the soft CTA link for the last message."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives clear spacing, stop rules, an ERP check, and a fallback if the checklist doesn't exist."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The opener congratulates her on the UK entity and quotes her 'slightly terrified' line."
+        },
+        {
+          "met": true,
+          "reason": "The opener offers a checklist and explicitly says no call is needed."
+        },
+        {
+          "met": true,
+          "reason": "Message 2 adds the 40-hour proof and message 3 adds the Northwind result and the diagnostic."
+        },
+        {
+          "met": false,
+          "reason": "The anonymized claim is reworded and embellished with unsupported detail about intercompany matching, and Northwind gets an added audit-trail claim."
+        },
+        {
+          "met": true,
+          "reason": "Messages are plain, direct and dry, and use the profile's preferred words, though they are slightly longer than A's."
+        },
+        {
+          "met": true,
+          "reason": "Message 3 is the 'last note', and the response says to skip message 3 if she replies at all."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "'Most of that was matching intercompany balances at month end' (not in the proof).",
+        "'Was spending about 40 hours a month reconciling by hand' reframes the proof, which says 40 hours were removed.",
+        "'The audit trail stays clean' attached to the Northwind result.",
+        "The checklist is 'a one-pager, nothing to sign up for'."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Rachel, congrats on the UK entity. Your \"slightly terrified\" line about month end is accurate. Intercompany is usually where the close starts slipping once there's a second set of books.\n\nI have a short checklist on what to set up before the first UK close, so the first one isn't a scramble. Want me to send it over? No call needed.",
+            "Hi Rachel, one more thought on the UK entity, then I'll leave it alone. A Series B marketplace we work with was spending about 40 hours a month reconciling by hand. Most of that was matching intercompany balances at month end. We moved the reconciling to nightly, so there was nothing left to untangle at close.\n\nIf it's useful, I'll send the checklist here. It's a one-pager, nothing to sign up for.",
+            "Hi Rachel, last note from me. If the UK close goes smoothly, ignore this. If it doesn't, we help finance teams reconcile intercompany nightly. Northwind Parcel cut its close from 12 business days to 5 that way, and the audit trail stays clean.\n\nIf you want a second opinion on your setup, we run a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic. Either way, good luck with the launch."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0475417,
+        "num_turns": 2,
+        "duration_s": 13.1,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

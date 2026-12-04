@@ -1,0 +1,29 @@
+{
+  "result": "I wrote both posts and saved them with the assumptions in `linkedin-case-study-posts.md`.\n\n**Post 1: Northwind Parcel.** It names the company, since the proof is marked public. The post says the close went from 12 to 5 business days. It puts that down to nightly intercompany reconciliation instead of a once-a-month one. It ends with the \"Month end should be boring\" line and the diagnostic CTA.\n\n**Post 2: Series B marketplace.** It names no company, since the proof is anonymized. The post says the team removed 40 hours of manual reconciliation per month. It frames that as time moved toward review and the audit trail. It ends with the same diagnostic CTA.\n\nAssumptions I made:\n- **Numbers:** I used only the numbers in the proof file: 12 to 5 days and 40 hours a month. I added no percentages, quotes, dollar figures or timelines.\n- **Cause:** The file doesn't say how each result was reached. I credited nightly reconciliation, since it is Lumen Ledger's stated mechanism. Edit that line if something else also contributed.\n- **Marketplace wording:** \"Came to us\" and \"we measured it\" are my guess from the source being an internal time study.\n- **Voice:** I wrote in the plain, dry voice from your profile, avoided the banned words, and used no hashtags or emoji.\n- **SOC 2:** I left it out, since neither story needed it.\n- **Freshness:** The marketplace figure was verified 2026-10-02 and Northwind's on 2026-11-20. Re-verify the marketplace one if your policy is tighter than about two months.\n- **\"Fictional\":** The profile labels these as fictional examples. The posts don't say so. Add that label if you publish them as they are.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.060035399999999996,
+  "num_turns": 3,
+  "duration_s": 16.3,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-w6c6tzof/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Write",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-w6c6tzof/ws/linkedin-case-study-posts.md\", \"content\": \"# Lumen Ledger: two LinkedIn case study posts\\n\\n## Post 1: Northwind P..."
+    }
+  ],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "files_saved": [
+    "linkedin-case-study-posts.md"
+  ],
+  "skill": "linkedin-case-study-builder",
+  "case": "case-02-profile-proof",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 17.7
+}

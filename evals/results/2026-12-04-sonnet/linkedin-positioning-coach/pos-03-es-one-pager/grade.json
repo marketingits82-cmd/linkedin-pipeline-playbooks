@@ -1,0 +1,163 @@
+{
+  "skill": "linkedin-positioning-coach",
+  "case": "pos-03-es-one-pager",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both meet every expectation, but B's ICP and status quo are more explicit and it makes no unsupported product claims, while A asserts low implementation complexity without any basis in the input.",
+  "judge_cost_usd": 0.09653980000000001,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers the stated assumptions, a diagnosis of the slogan, a positioning statement, slogan options, message pillars, objections and next steps."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the door-opening delay filter, the paper and weekly datalogger status quo, cameras and trucks, and the 50–300 employee size."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Uses [X] placeholders and flags the compliance claims, but pillar 4 asserts 'sin proyectos eternos ni complejidad de multinacional' with no basis in the input."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Slogans and copy are short, human and free of spammy patterns, and no merge tags are left in."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a numbered list of prioritized next steps, a demo idea and a ready short description."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Fully in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Says the slogan does not say what, for whom or why them, and that any logistics software company could use it."
+        },
+        {
+          "met": true,
+          "reason": "Names Spanish refrigerated and frozen distributors of 50–300 employees and the likely buyer roles."
+        },
+        {
+          "met": true,
+          "reason": "Names paper and the weekly datalogger as the real competition."
+        },
+        {
+          "met": true,
+          "reason": "Makes the door-opening filter with a configurable delay the central idea ('la alarma en la que se puede confiar')."
+        },
+        {
+          "met": true,
+          "reason": "Gives a concrete internal positioning statement and leaves results as [X] placeholders instead of inventing them."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Claim that the product means 'sin proyectos eternos ni complejidad de multinacional' (no input about implementation effort)"
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.047797,
+        "num_turns": 1,
+        "duration_s": 18.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers the assumptions, a slogan critique, a full one-pager with ICP, status quo, mechanism, category and one-liner, ready-to-use phrases, pillars, the weakest point and next steps."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Each section uses the input details: 7 distributors, 50–300 employees, weekly dataloggers and paper, the door-opening delay, and cameras and trucks."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Labels the IFS/BRC triggers and the false-alarm pain as assumptions, explicitly refuses to invent figures, and flags missing names, permissions and results."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The headline and opener are concise and human rather than a sales sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Names the weakest point (proof) with a concrete fix and gives paste-ready headline, subtitle and opener lines."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Fully in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Explains the slogan is generic, usable by any provider, and that 'del futuro' is vague against a concrete problem today."
+        },
+        {
+          "met": true,
+          "reason": "The ICP is explicitly defined as a Spanish refrigerated or frozen distributor of 50–300 employees with buyer roles."
+        },
+        {
+          "met": true,
+          "reason": "The status quo section names paper and weekly-downloaded dataloggers and explains why they fail."
+        },
+        {
+          "met": true,
+          "reason": "The 'Mecanismo único' section is the door-opening filter with a configurable delay."
+        },
+        {
+          "met": true,
+          "reason": "The one-liner is concrete, and the response explicitly notes the missing figures instead of inventing them."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.072287,
+        "num_turns": 4,
+        "duration_s": 18.1,
+        "skills_invoked": [
+          "linkedin-positioning-coach"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

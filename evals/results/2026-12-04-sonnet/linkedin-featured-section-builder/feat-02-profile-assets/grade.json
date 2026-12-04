@@ -1,0 +1,355 @@
+{
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-02-profile-assets",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both meet the same expectations with equal criteria scores, but B's case-study copy is strictly faithful to the proof file, while A attributes the nightly mechanism to Northwind; B also adds a useful pre-publish checklist, despite its unverifiable process claims.",
+  "judge_cost_usd": 0.1334678,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Audits all six, picks three in a stated order, and gives a title and description for each."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the ICP roles, stages, the nightly-reconciliation mechanism, the Northwind 12-to-5 proof, the verification date and the voice sample about spreadsheets."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The case-study description says as fact that Northwind reconciled nightly, which the proof file does not support; 'bring your close calendar / no slides' is invented but flagged as an assumption."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The copy is short and plain, avoids the banned words, and reads like a person rather than a sales sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear order, paste-ready copy, and swap conditions such as SOC 2 for active security reviews."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The Northwind case study is slot 1 and the diagnostic booking page is slot 3."
+        },
+        {
+          "met": true,
+          "reason": "The marathon post is dropped, with the explicit point that its 8,000 impressions are the wrong audience."
+        },
+        {
+          "met": true,
+          "reason": "The audit table gives a verdict and a reason for all six items."
+        },
+        {
+          "met": true,
+          "reason": "The order is outcome, then mechanism, then next step, ending with the diagnostic."
+        },
+        {
+          "met": true,
+          "reason": "Only the Northwind 12-to-5 proof is used, with the numbers unchanged."
+        },
+        {
+          "met": false,
+          "reason": "The case-study description asserts that Northwind reconciled every night, a customer claim not in the input."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Northwind reconciled intercompany balances every night instead of once at month end (the mechanism is attributed to the customer without support)",
+        "Here's what changed in their close process and audit trail (assumes the post's content)",
+        "Bring your current close calendar ... No slides (flagged as an assumption)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Northwind Parcel: close in 5 business days, down from 12",
+            "The nightly reconciliation, in 2 minutes",
+            "Book a 20-minute close diagnostic"
+          ]
+        },
+        {
+          "texts": [
+            "Northwind reconciled intercompany balances every night instead of once at month end. Here's what changed in their close process and audit trail.",
+            "Intercompany balances tie out every night, so month end stops being a scramble. This is the whole workflow.",
+            "Bring your current close calendar. We'll show you where the days go and which ones nightly reconciliation removes. No slides."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 6,
+        "validator_errors": 0,
+        "validator_warnings": 6,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0464845,
+        "num_turns": 2,
+        "duration_s": 11.7,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 6,
+        "item_verdicts_same": 0,
+        "item_points_same": 6,
+        "repeatable": false,
+        "verdicts_repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "Use, slot 2",
+                "points": null
+              },
+              "2": {
+                "verdict": "Use, slot 1",
+                "points": null
+              },
+              "3": {
+                "verdict": "Hold (first alternate)",
+                "points": null
+              },
+              "4": {
+                "verdict": "Drop",
+                "points": null
+              },
+              "5": {
+                "verdict": "Use, slot 3",
+                "points": null
+              },
+              "6": {
+                "verdict": "Drop",
+                "points": null
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "Pick, position 2",
+                "points": null
+              },
+              "2": {
+                "verdict": "Pick, position 1",
+                "points": null
+              },
+              "3": {
+                "verdict": "Out",
+                "points": null
+              },
+              "4": {
+                "verdict": "Out",
+                "points": null
+              },
+              "5": {
+                "verdict": "Pick, position 3",
+                "points": null
+              },
+              "6": {
+                "verdict": "Out",
+                "points": null
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0375958
+      }
+    },
+    "with_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Audits all six, recommends three in order with paste-ready copy, and adds an alternative sequence."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the nightly mechanism, the Northwind 12-to-5 proof, the verification date, the first-audit trigger and the multi-entity ICP."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The booking description promises 'no prep needed' and 'we walk through your last close' without flagging them, it reports scorer and validator runs that cannot be verified, it gives arbitrary scores, and it misquotes the SOC 2 claim as 'Request on request'."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The copy is short and plain, avoids the banned words, and fits Featured norms."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear order, paste-ready copy, a pre-publish checklist and a refresh cadence."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The Northwind case study and the booking page are both in the recommended three."
+        },
+        {
+          "met": true,
+          "reason": "The marathon post is removed, with a note that the 8,000 impressions don't count."
+        },
+        {
+          "met": true,
+          "reason": "The audit table gives a decision and a reason for all six items."
+        },
+        {
+          "met": true,
+          "reason": "The order is recognition, then proof, then next step, ending with the diagnostic."
+        },
+        {
+          "met": true,
+          "reason": "The Northwind 12-to-5 figure is used unchanged and no other proof is invented."
+        },
+        {
+          "met": false,
+          "reason": "The booking description adds 'no prep needed' and a walk-through of the last close, neither supported by the input."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "20 minutes, no prep needed",
+        "We walk through your last close",
+        "the scorer ran on the six assets / validator reported 0 errors (unverifiable process claims)",
+        "asset scores of 9/10, 7/10, 4/10, 3/10 with no basis in the input",
+        "'Request on request' misquotes the SOC 2 claim"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Nightly reconciliation in 2 minutes",
+            "Northwind Parcel: 12 to 5 business days to close",
+            "Book a 20-minute close diagnostic"
+          ]
+        },
+        {
+          "texts": [
+            "Watch intercompany balances reconcile overnight instead of at month end. For Controllers and VPs Finance with more than one entity.",
+            "Northwind Parcel cut its close from 12 to 5 business days. The before and after, and what changed.",
+            "We walk through your last close and show where the days go. 20 minutes, no prep needed."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 6,
+        "validator_errors": 0,
+        "validator_warnings": 6,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1381953,
+        "num_turns": 8,
+        "duration_s": 34.1,
+        "skills_invoked": [
+          "linkedin-featured-section-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py",
+          "score.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 6,
+        "item_verdicts_same": 6,
+        "item_points_same": 1,
+        "repeatable": false,
+        "verdicts_repeatable": true,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "Improve",
+                "points": 7
+              },
+              "2": {
+                "verdict": "Keep",
+                "points": 9
+              },
+              "3": {
+                "verdict": "Improve",
+                "points": 7
+              },
+              "4": {
+                "verdict": "Remove",
+                "points": 3
+              },
+              "5": {
+                "verdict": "Improve",
+                "points": 7
+              },
+              "6": {
+                "verdict": "Remove",
+                "points": 4
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "1": {
+                "verdict": "Improve",
+                "points": 6
+              },
+              "2": {
+                "verdict": "Keep",
+                "points": 8
+              },
+              "3": {
+                "verdict": "Improve",
+                "points": 6
+              },
+              "4": {
+                "verdict": "Remove",
+                "points": 2
+              },
+              "5": {
+                "verdict": "Improve",
+                "points": 7
+              },
+              "6": {
+                "verdict": "Remove",
+                "points": 3
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0438398
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "result": "Aquí tienes los dos posts. Cada uno usa un ángulo distinto: el primero cuenta la historia del fallo y el segundo habla de un detalle del producto.\n\n## Post 1: la historia del compresor\n\n> Un sábado a las 2 de la madrugada se estropeó el compresor de una cámara de congelados.\n>\n> Nadie se enteró hasta el lunes.\n>\n> Los registros de temperatura se revisaban en papel, una vez al día, al final del turno.\n>\n> Entre el fallo y el hallazgo pasó todo un fin de semana. Tiraron producto.\n>\n> Es lo que nos contó una distribuidora de congelados de Murcia (no puedo decir cuál).\n>\n> Lo que me quedó de la conversación:\n>\n> Registrar la temperatura no es lo mismo que vigilarla.\n>\n> Un papel te cuenta lo que pasó. No te avisa mientras todavía puedes hacer algo.\n>\n> Si hoy tu control de la cadena de frío depende de que alguien mire un registro al final del día, ¿cuánto puede pasar entre un fallo y que te enteres?\n\n*Base en las notas:* el registro en papel una vez al día, el compresor del sábado a las 2:00, el descubrimiento el lunes y el producto tirado.\n\n## Post 2: el aviso que dice qué cámara y qué temperatura\n\n> \"Alarma\" no dice nada a las 2 de la madrugada.\n>\n> Hablando con una distribuidora de congelados de Murcia, lo que más valoraban de nuestro sistema no era lo que esperaba.\n>\n> No era solo que el aviso llegue al móvil a los 10 minutos de salirse de rango.\n>\n> Era que el aviso dice qué cámara y qué temperatura. No únicamente \"alarma\".\n>\n> Un aviso genérico te obliga a abrir, buscar y comparar antes de decidir nada.\n> Uno concreto te dice adónde ir y cómo de grave es.\n>\n> Su jefe de calidad lo resume en otra cosa: ya no pasa la mañana del lunes revisando papeles.\n>\n> Un buen aviso no solo avisa. Te ahorra el primer paso de la decisión.\n>\n> Si diseñas alertas, prueba esto: ¿se entiende sin abrir nada más?\n\n*Base en las notas:* el aviso a los 10 minutos, lo que más valoran (qué cámara y qué temperatura) y que el jefe de calidad ya no pasa el lunes revisando papeles.\n\n## Suposiciones que he hecho\n\n- **Idioma y voz:** español, en primera persona del plural (\"nuestro sistema\") y con un tono sobrio. No tenía muestras de tu voz.\n- **Anonimato:** no aparece el nombre y solo digo \"distribuidora de congelados de Murcia\". Si Murcia más el sector te parece demasiado identificable, cambia a \"del sureste\".\n- **Sin cifras de producto salvado:** no las tenéis, así que no hay ninguna. Los posts no dicen cuánto se tiró ni cuánto se ahorra.\n- **\"Lo que más valoran\" es de la empresa y no de una persona:** no he puesto citas literales, porque las notas no recogen frases textuales. Lo único atribuido a alguien concreto es lo del jefe de calidad, y está parafraseado.\n- **Ejemplo de aviso:** no he puesto un ejemplo del tipo \"Cámara 3, -12 °C\", porque sería inventar el formato real de vuestro mensaje. Si lo compartís, os ayudaría a ilustrar el post 2.\n- **Cierre en pregunta:** ambos terminan con una pregunta suave, sin pedir demo ni contacto.\n\n## Antes de publicar\n\n- Confirma que el cliente acepta que se cuente la anécdota del compresor, aunque no se le nombre. El post 1 se apoya en un incidente con pérdida de producto.\n- Confirma que \"a los 10 minutos\" es el tiempo típico y no un ajuste concreto de este cliente.\n\n**Comprobaciones:** el validador no ha dado errores ni avisos en ninguno de los dos posts (799 y 784 caracteres, límite 3000). No había perfil de usuario guardado, así que no se comprobaron cifras ni nombres contra un listado de pruebas verificadas.\n\nLos textos están en `/tmp/linkedin-eval-ovf73elm/ws/posts/post-1.txt` y `post-2.txt`.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.10003060000000001,
+  "num_turns": 6,
+  "duration_s": 27.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-content-repurposing-engine\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ovf73elm/ws/.claude/skills/linkedin-content-repurposing-engine && python3 scripts/profile.py missing --for linkedin-content-r..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-ovf73elm/ws/posts && cd /tmp/linkedin-eval-ovf73elm/ws/posts\\ncat > post-1.txt <<'EOF'\\nUn sábado a las 2 de la madruga..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ovf73elm/ws/posts\\ncat > post-1.txt <<'EOF'\\nUn sábado a las 2 de la madrugada se estropeó el compresor de una cámara de cong..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-content-repurposing-engine"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-03-es-customer-call",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 29.2
+}

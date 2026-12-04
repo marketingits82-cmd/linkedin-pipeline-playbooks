@@ -1,0 +1,168 @@
+{
+  "skill": "linkedin-positioning-coach",
+  "case": "pos-02-profile-one-liner",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both are strong, but B names the spreadsheet status quo explicitly, gives a fuller ICP and message map, and pressure-tests the proof and mechanism more concretely, despite one invented competitor contrast.",
+  "judge_cost_usd": 0.1069438,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a sharpened positioning statement, three one-liner options with a recommendation, placement guidance and stated assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the profile's mechanism, outcome, ICP roles, triggers, voice examples and named proof."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It states 'Customers close in five days instead of twelve' as a general fact from a single customer result and adds an 'audit trail already built' feature claim, though it later flags the 5-day generalization."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Options are about 90–100 characters, fit a tagline or headline, use the plain dry voice and avoid banned words."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Names which option goes where (tagline, About opener, proof line, CTA) and lists concrete things to check before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Uses the offer, nightly intercompany reconciliation and the 5-instead-of-12-day outcome throughout."
+        },
+        {
+          "met": true,
+          "reason": "Targets Controllers, VP Finance and Heads of Accounting at Series A/B multi-entity SaaS and marketplaces."
+        },
+        {
+          "met": true,
+          "reason": "Names the status quo as intercompany tie-out saved for month end with weekend scrambles, though it does not mention spreadsheets."
+        },
+        {
+          "met": true,
+          "reason": "Gives three one-liner options and marks option 1 as recommended."
+        },
+        {
+          "met": true,
+          "reason": "Uses only the Northwind, anonymized Series B marketplace and SOC 2 proof from the file."
+        },
+        {
+          "met": true,
+          "reason": "Calls out that the current offer line only describes the category, and flags the risk of generalizing the 5-day claim from one customer."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Customers close in five days instead of twelve (generalized from a single customer result)",
+        "with an audit trail already built (feature claim not stated in profile)"
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0439658,
+        "num_turns": 2,
+        "duration_s": 9.0,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a full positioning one-pager, three headline options with a recommendation, About opener, content pillars and DM opener."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the exact ICP sizes, stages, regions, triggers, disqualifiers, proof, CTA and voice examples from the profile."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Handles proof permissions carefully and flags gaps, but adds an unsupported competitor contrast ('unlike tools that speed up the month-end tie-out') and asserts that the problem costs 'about 12 business days... and audit risk' for the ICP in general."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The recommended headline is about 200 characters, under the 220 limit, the other options are shorter, the voice is plain and banned words are avoided."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Picks a default, maps copy to headline, About section and DMs, and lists concrete steps to strengthen the weakest field (proof)."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "States the offer, the nightly reconciliation mechanism and the 12-to-5-day transformation explicitly."
+        },
+        {
+          "met": true,
+          "reason": "Defines the ICP with roles, size, stage, region, triggers and disqualifiers from the profile."
+        },
+        {
+          "met": true,
+          "reason": "Names the status quo as 'spreadsheets and a month-end scramble' and explains why it fails."
+        },
+        {
+          "met": true,
+          "reason": "Offers three headline options and picks the first as the default, with a reason."
+        },
+        {
+          "met": true,
+          "reason": "Uses only the Northwind, anonymized Series B and SOC 2 proof, and keeps the anonymized result unnamed."
+        },
+        {
+          "met": true,
+          "reason": "Identifies proof as the weakest field and the mechanism's missing 'why it matters' as the second weakness, with fixes for each."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "unlike tools that speed up the month-end tie-out (competitor framing not in profile)",
+        "That costs them about 12 business days, weekends of work, and audit risk (generalized as the ICP's cost)",
+        "errors get caught while they're still small (benefit inferred, not stated in profile)"
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0696504,
+        "num_turns": 5,
+        "duration_s": 14.2,
+        "skills_invoked": [
+          "linkedin-positioning-coach"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

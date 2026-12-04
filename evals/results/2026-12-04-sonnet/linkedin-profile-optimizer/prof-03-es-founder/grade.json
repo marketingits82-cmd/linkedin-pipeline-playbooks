@@ -1,0 +1,201 @@
+{
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-03-es-founder",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A meets every expectation, with section scores, audience-specific headlines and honestly flagged gaps, while B skips the scoring, leaves the audience out of its headlines and states invented anecdotes as fact.",
+  "judge_cost_usd": 0.17871979999999998,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It scores every section with a global total, gives three headlines, a full About, an Experience text and recommendations for every section, all ready to paste once the honest placeholders are filled."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the given details: 9 years in quality at a dairy distributor, cold rooms and refrigerated trucks, mobile alerts, door-opening filtering and 7 clients in Spain."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "No results are invented, missing proof and links are marked with [PROOF NEEDED] and [DETAIL NEEDED], and the illustrative 'sábado por la noche' and the other assumptions are stated openly."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The headlines and About are within the character limits and read like a person writing in first person, with a soft call to action and no spammy patterns."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It sets top-3 priorities, a 'Qué cambiar primero' section and an ordered list for Destacados, though it also points to a /tmp file the user cannot open."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Each section gets a 0-2 score in a table, with a global score of 1/14 and a level of Weak."
+        },
+        {
+          "met": true,
+          "reason": "The headlines say who it helps (food distributors) and with what (mobile temperature alerts without door false alarms), all under 220 characters."
+        },
+        {
+          "met": true,
+          "reason": "The About uses the 9 years in quality, the 7 clients and the door filtering, and marks the missing result with [PROOF NEEDED] instead of inventing one."
+        },
+        {
+          "met": true,
+          "reason": "It recommends a sharp portrait, a banner with a message and three specific Destacados items."
+        },
+        {
+          "met": true,
+          "reason": "It lists the top 3 fixes and says what to change first."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Demo duration of 20 minutes (not given in the input; offered as a proposal)",
+        "The 'sábado por la noche' scenario (labelled as illustrative in the assumptions)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Ayudo a distribuidores de alimentos a enterarse al instante de una rotura de cadena de frío | Alertas al móvil sin falsas alarmas de puerta | Cadena Fría Analytics",
+            "Alertas al móvil cuando una cámara o un camión refrigerado se sale de temperatura, sin ruido de aperturas de puerta | Cofundadora, Cadena Fría Analytics",
+            "Distribuidores de alimentos: controla la temperatura de cámaras y camiones desde el móvil | Cofundadora, Cadena Fría Analytics | Pide demo"
+          ]
+        },
+        {
+          "texts": [
+            "Si distribuyes alimentos refrigerados, sabes lo que pasa: una cámara sube de temperatura un sábado por la noche y te enteras el lunes, con la mercancía ya en duda.\n\nPasé 9 años en el departamento de calidad de una distribuidora de lácteos. Vi de cerca lo que cuesta una rotura de cadena de frío, y también lo que cuesta un sistema que avisa por todo: si cada apertura de puerta dispara una alarma, al final nadie hace caso a ninguna.\n\nPor eso cofundé Cadena Fría Analytics.\n\nQué hacemos:\n→ Vigilamos la temperatura de tus cámaras y camiones refrigerados.\n→ Te avisamos al móvil cuando algo se sale de rango.\n→ Filtramos las aperturas de puerta, para que solo te llegue lo que merece una reacción.\n\nHoy trabajamos con 7 clientes en España. **[PROOF NEEDED: un resultado verificable de un cliente, p. ej. incidencias evitadas o falsas alarmas reducidas, con permiso para citarlo]**\n\n¿Quieres ver cómo funcionaría con tus cámaras y tu flota? Escríbeme por mensaje directo o reserva una demo de 20 minutos aquí: **[DETAIL NEEDED: enlace a agenda o web]**"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 4,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1247259,
+        "num_turns": 6,
+        "duration_s": 32.4,
+        "skills_invoked": [
+          "linkedin-profile-optimizer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 68.3,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It rewrites most sections, but the diagnosis gives no scores or overall rating, and neither headline names who it helps."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the concrete input (dairy quality background, cold rooms and trucks, door filtering, 7 clients), plus a recommendation-request message and post ideas tied to the sector."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "No numbers are invented, but personal anecdotes (complicated audits, a phone ringing at 3 a.m.) and past job duties are stated as facts, and audit readiness is presented as a benefit."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "It stays within limits and the tone is human, but the About relies on Markdown bold, which LinkedIn will not render, and it has a heavy load of bracket placeholders."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear 'Orden de trabajo', ready-to-send recommendation messages and a posting plan."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": false,
+          "reason": "The diagnosis lists problems for each section but gives no scores and no overall rating."
+        },
+        {
+          "met": false,
+          "reason": "Both headlines are under 220 characters, but neither says who it helps (food distributors); they only describe the product or the problem."
+        },
+        {
+          "met": true,
+          "reason": "The About uses the 9 years, the 7 clients and the door filtering without inventing numeric results, although it adds anecdotes."
+        },
+        {
+          "met": true,
+          "reason": "It recommends a new photo and banner and proposes 3-4 Destacados items."
+        },
+        {
+          "met": true,
+          "reason": "It includes an ordered 'Orden de trabajo'."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "Personal anecdote of a complicated audit and a phone ringing at 3 a.m., presented as her experience",
+        "'Llegar a las auditorías con los registros listos' as a product benefit (only partly flagged)",
+        "Past job duties: 'gestión de la cadena de frío, registros de temperatura, incidencias y auditorías'",
+        "Alerts go to 'la persona adecuada' (routing not stated in the input)",
+        "Demo duration of 20 minutes"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Evito que se te pierda mercancía por roturas de frío | Cofundadora de Cadena Fría Analytics: alertas al móvil de temperatura en cámaras y camiones, sin falsas alarmas | Ex-Calidad en distribución de lácteos",
+            "Monitorización de temperatura para cámaras y camiones | Alertas al móvil sin falsas alarmas | Cofundadora, Cadena Fría Analytics"
+          ]
+        },
+        {
+          "texts": [
+            "En 9 años en el departamento de calidad de una distribuidora de lácteos aprendí lo que cuesta una rotura de frío: producto perdido, una auditoría complicada y un teléfono que suena a las 3 de la madrugada.\n\nTambién aprendí que muchas alarmas no sirven para nada. Una puerta abierta durante la carga dispara el aviso, la gente se acostumbra a ignorarlo y, el día que la avería es real, nadie reacciona.\n\nPor eso cofundé Cadena Fría Analytics. Es un software que vigila la temperatura de cámaras y camiones refrigerados y avisa directamente al móvil de la persona adecuada. **Filtra las aperturas de puerta**, así que solo suena cuando hay un problema de verdad.\n\n**Para quién:** distribuidores de alimentos con cámaras y flota refrigerada que quieren dormir tranquilos y llegar a las auditorías con los registros listos.\n\n**Qué cambia:**\n• Avisos solo cuando importa, no por cada apertura de puerta\n• Alertas al móvil en cámaras y en camiones\n• Registro de temperaturas disponible para auditorías `[confirma si exportáis informes APPCC]`\n\nHoy trabajamos con 7 distribuidores en España `[añade un dato: p. ej. nº de cámaras/vehículos monitorizados]`.\n\n👉 **¿Quieres verlo con tus propias cámaras y rutas? Reserva una demo de 20 minutos:** `[enlace]`\nO escríbeme por aquí."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 3,
+        "placeholders": 3,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0568086,
+        "num_turns": 1,
+        "duration_s": 25.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

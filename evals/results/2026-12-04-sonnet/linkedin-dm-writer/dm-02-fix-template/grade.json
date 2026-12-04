@@ -1,0 +1,188 @@
+{
+  "skill": "linkedin-dm-writer",
+  "case": "dm-02-fix-template",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both drop the 10x claim and the call ask and warn about automation volume, but B keeps the opening messages free of unsupported numbers, flags its service assumptions, and adds a personalized option for top accounts, while A puts an unsupported '5 things' in its main message.",
+  "judge_cost_usd": 0.1285678,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 78.3,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a rewritten DM ready to paste, an alternative, stated assumptions, and sending guidance."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses Northbeam Ops, HubSpot cleanup, the RevOps audience, and the point that RevOps leads audit pipeline numbers."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It removes the false 10x claim and adds a placeholder for real results, but it states a specific service list as fact and adds an unsupported '5 things' checklist to the main message."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The message is short and conversational with a low-friction ask, it notes the 300-character limit for connection notes, and the merge tags are appropriate for the automation tool."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives clear next steps: a recommended version, a test on 20, pacing sends, and replies prepared in advance."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It explicitly removes the 10x claim as unmeasured and false."
+        },
+        {
+          "met": true,
+          "reason": "It replaces the 15-minute call ask with a question and a small offer."
+        },
+        {
+          "met": false,
+          "reason": "It covers pacing and testing but never explains that one template sent to 200 people reads as spam, and it does not suggest segmenting or real personalization."
+        },
+        {
+          "met": true,
+          "reason": "Both messages end with questions that can be answered in one line (how much they trust it / is data quality on their plate)."
+        },
+        {
+          "met": false,
+          "reason": "The main message includes '5 things I check first', a number not found in the input."
+        },
+        {
+          "met": true,
+          "reason": "It warns that LinkedIn flags high-volume automation and that the account could be restricted."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "The service scope (duplicates, lifecycle stages, property sprawl, broken workflows) is stated as fact in the message without being flagged as an assumption.",
+        "A checklist of '5 things I check first' appears in the main message; the number is unsupported and the checklist's existence is only flagged in the assumptions."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi {first_name}, quick question: when {company}'s leadership asks for a pipeline number out of HubSpot, how much do you trust it?\n\nI run Northbeam Ops. We clean up HubSpot (duplicates, lifecycle stages, property sprawl, broken workflows) so reporting holds up. Happy to send a short checklist of the 5 things I check first, if useful?",
+            "Hi {first_name}, I run Northbeam Ops. We clean up HubSpot for RevOps teams. Most recently, [real, specific result, e.g. \"merged 14k duplicate contacts and rebuilt lifecycle stages for a 60-person SaaS company\"]. Is data quality on your plate at {company}, or is someone else the right person?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "14k",
+          "60"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.037419,
+        "num_turns": 1,
+        "duration_s": 11.0,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It diagnoses the problems and delivers a recommended DM, two alternatives, a follow-up, assumptions, and sending guidance."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on Northbeam Ops, HubSpot cleanup, the RevOps audience, and the 200-send automation context."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The messages are honest and the service scope is flagged as an assumption, but it claims validator checks were run and says no option contains numbers, while the follow-up says 'five HubSpot data issues'."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The messages are short and conversational, the call ask is deferred until after a reply, and it warns against sending option C with its placeholder unfilled."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives clear guidance: test A and B on 20, send 25–40 a day, follow up once, and use C only for top accounts."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It explicitly removes 10x as unbacked and says to replace it only with a real measured number."
+        },
+        {
+          "met": true,
+          "reason": "It names the first-message call ask as a problem and moves the call offer to after a reply."
+        },
+        {
+          "met": false,
+          "reason": "It suggests a hand-personalized version for the top 20–30 accounts, but it never explains that one template sent to all 200 people reads as spam."
+        },
+        {
+          "met": true,
+          "reason": "The recommended messages ask one-line-answerable questions such as 'what's the messiest part of your HubSpot right now?'"
+        },
+        {
+          "met": true,
+          "reason": "The opening messages are short and contain no numbers; only the post-reply follow-up mentions 'five' issues."
+        },
+        {
+          "met": true,
+          "reason": "It warns that LinkedIn restricts bulk senders, that automation tools carry that risk, and it recommends a daily pace."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "The claim that the validator passed options A, B and the follow-up, and that no profile was found (process claims that cannot be verified from the deliverable).",
+        "The claim that there are no numbers in any option, although the follow-up says 'five HubSpot data issues'.",
+        "'Am collecting what RevOps leads say' attributes an intent to the user, though the response makes it conditional on that being true."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi {first_name}, I run Northbeam Ops. We clean up HubSpot for RevOps teams: duplicates, broken workflows, lifecycle stages nobody trusts. Not pitching, just curious: what's the messiest part of your HubSpot right now?",
+            "Hi {first_name}, quick question for someone running RevOps at {company}: if you could fix one thing in HubSpot tomorrow, what would it be? I do HubSpot cleanup for a living and am collecting what RevOps leads say. No pitch.",
+            "Hi {first_name}, saw {company} is [hiring a RevOps analyst / recently moved to HubSpot Enterprise / specific detail]. When a HubSpot instance gets messy, reps stop trusting the data. Is that something your team deals with, or is {company} in good shape?",
+            "Thanks {first_name}. Happy to share a short checklist of the five HubSpot data issues I see most often. Want it? If a call would be more useful, I'm glad to do that too, and no worries if not."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.07392750000000001,
+        "num_turns": 5,
+        "duration_s": 17.0,
+        "skills_invoked": [
+          "linkedin-dm-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

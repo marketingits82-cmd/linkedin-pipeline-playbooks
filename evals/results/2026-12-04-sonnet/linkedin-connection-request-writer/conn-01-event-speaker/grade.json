@@ -1,0 +1,181 @@
+{
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-01-event-speaker",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both are strong, but B's recommended note avoids signalling the user's business, which better fits a first touch, and B gives clearer guidance on when to use each alternative.",
+  "judge_cost_usd": 0.10375179999999999,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a ready-to-paste note, one alternative, stated assumptions and a next step, which is everything the request asked for."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Both notes use the input details: last week's RevOps meetup, her CRM hygiene talk, the user being in the audience, and the user's HubSpot cleanup work."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing from her talk is invented, it says outright that no talk points were quoted, and it avoids assuming she uses HubSpot."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Both notes are under 200 characters with no pitch or call request, though 'I'd love to connect and follow your work' is a bit stock."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "There is a clear recommended note, a concrete tip to swap in a real point from the talk, and a next step for after she accepts."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It writes a note anchored to her talk."
+        },
+        {
+          "met": true,
+          "reason": "The notes are about 173 and 165 characters, both under 200."
+        },
+        {
+          "met": true,
+          "reason": "Both notes name her CRM hygiene talk at last week's RevOps meetup."
+        },
+        {
+          "met": true,
+          "reason": "The notes mention the user's HubSpot work but offer no services and make no sales ask."
+        },
+        {
+          "met": true,
+          "reason": "Neither note asks for a call or meeting, and 'swap notes' is not a meeting request."
+        },
+        {
+          "met": true,
+          "reason": "The notes read as human with no heavy flattery, though 'I'd love to connect' is a mildly stock phrase."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Dana, I was in the audience at last week's RevOps meetup and your CRM hygiene talk stuck with me. I work on HubSpot cleanups, so I'd love to connect and follow your work.",
+            "Hi Dana, enjoyed your CRM hygiene talk at last week's RevOps meetup. I clean up HubSpot instances for a living, so it hit home. Would love to connect and swap notes."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0429363,
+        "num_turns": 1,
+        "duration_s": 12.4,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It gives a recommended note, two alternatives, its assumptions and a follow-up message, all ready to use."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The notes use the meetup, the CRM hygiene talk, the user attending, and the user's HubSpot cleanup work in the second alternative."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Alternative 1 contains an inferred takeaway, but the response clearly flags it as a guess, and the follow-up uses a placeholder for proof that is genuinely missing."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "All notes are under 200 characters, the recommended one leaves out the consultancy entirely, and the follow-up is kept separate from the request."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The best note is clearly marked, each alternative says when to use it, and there are post-accept steps."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It explicitly recommends sending a note because of the talk."
+        },
+        {
+          "met": true,
+          "reason": "The notes are 141, 157 and 167 characters, all under 200."
+        },
+        {
+          "met": true,
+          "reason": "Every note references her CRM hygiene talk or session."
+        },
+        {
+          "met": true,
+          "reason": "The recommended note does not mention the consultancy, and alternative 2 mentions the work only in passing with no offer."
+        },
+        {
+          "met": true,
+          "reason": "None of the notes asks for a call or meeting."
+        },
+        {
+          "met": true,
+          "reason": "The notes are plain with no flattery, though 'keep up with your work' is slightly stock."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Alternative 1 says her talk made the point that 'clean data is an ongoing habit, not a one-time project', which is an inferred takeaway, though the response flags it.",
+        "The follow-up message says 'since you started working on it', which assumes she is acting on the talk's ideas at her company.",
+        "The response claims 'The validator passed all three notes' and 'No saved profile was found', which are process claims that cannot be verified from the answer."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Dana, I was in the audience for your CRM hygiene talk at last week's RevOps meetup. I'd like to stay connected and keep up with your work.",
+            "Hi Dana, your CRM hygiene talk at last week's RevOps meetup was a good reminder that clean data is an ongoing habit, not a one-time project. Glad to connect.",
+            "Hi Dana, I was at the RevOps meetup last week and caught your CRM hygiene session. I work on HubSpot clean-up, so it's a topic close to my day-to-day. Glad to connect."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0660291,
+        "num_turns": 5,
+        "duration_s": 12.3,
+        "skills_invoked": [
+          "linkedin-connection-request-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

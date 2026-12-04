@@ -1,0 +1,17 @@
+{
+  "result": "Supongo que \"octubre\" es el de 2026, que ya pasó (hoy es 4 de diciembre), y que su respuesta es de este verano. Si te contestó hace poco y se refería a octubre de 2027, mira el caso B.\n\n## Respuesta ahora (si aún no le has contestado)\n\n> Gracias por contestar, [Nombre]. Totalmente entendido, en plena temporada lo último que apetece es meterse en un proyecto nuevo. Lo dejamos para después y te escribo entonces. Que vaya muy bien el verano.\n\nEs corta y no insiste. No pidas llamada ni demo, y no adjuntes nada.\n\n## Cuándo volver a escribirle\n\n**Caso A: su respuesta es de este verano y octubre ya pasó.** Escríbele ya, porque la temporada ha terminado y es tu momento. Mejor la primera quincena de diciembre que esperar a enero.\n\n> Hola [Nombre], me dijiste que después de la temporada de verano podíamos retomarlo. Ahora que ha bajado el ritmo, ¿tiene sentido que te cuente en 15 minutos cómo lo plantean otras distribuidoras de frío para controlar la temperatura y tener los registros listos para auditorías? Si prefieres que lo dejemos para el año que viene, sin problema.\n\n**Caso B: su respuesta es reciente y se refería al próximo octubre.**\n1. Haz un toque ligero en febrero o marzo, justo antes de la temporada. Comparte algo útil, como un artículo sobre rotura de cadena de frío o requisitos de trazabilidad, sin pedirle nada.\n2. Escríbele a mediados de septiembre, para que tu mensaje ya esté ahí cuando baje la actividad. Así evitas que te lea justo cuando está apagando fuegos de fin de temporada.\n3. Haz el seguimiento firme la primera semana de octubre, citando su frase: \"me dijiste que octubre podía ser buen momento\".\n\n## Mientras tanto\n- Interactúa con alguna publicación suya o de su empresa, sin vender.\n- Apunta la fecha en tu CRM o calendario con una nota sobre lo que dijo.\n- Si no contesta a dos mensajes seguidos, para y reintenta en 3 meses.\n\nSi me pasas su perfil o algún dato de la empresa, afino el mensaje con un gancho más concreto.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0475591,
+  "num_turns": 1,
+  "duration_s": 12.4,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-dm-writer",
+  "case": "dm-03-es-not-now",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 13.8
+}

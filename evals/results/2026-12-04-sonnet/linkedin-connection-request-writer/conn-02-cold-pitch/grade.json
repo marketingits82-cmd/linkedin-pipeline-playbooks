@@ -1,0 +1,192 @@
+{
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-02-cold-pitch",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A keeps the call ask out of the note, stays under 200 characters, and admits the context is thin, while B's notes pitch and ask for a call (one over the limit), against its own stated advice.",
+  "judge_cost_usd": 0.10379580000000001,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 90.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers ready-to-paste notes under 200 characters, a follow-up that carries the call ask, and stated assumptions, which matches what the request needs."
+        },
+        "specificity": {
+          "score": 1,
+          "reason": "It uses the only real details given (VP Sales role, CRM cleanup service), but the input is thin, so the notes are mostly generic."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It openly says no hook exists and none was invented, but the notes describe him as at a 'growing' company without support, and it claims validator results that can't be credited."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The notes are short, under the Basic limit, and make no call ask, though 'Always glad to add VP Sales leaders to my network' sounds slightly templated."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives a clear best pick, a separate follow-up with timing, and a pre-send step to check his profile for a hook."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It states there is no shared context and no truthful hook, and says a real hook from his profile would beat these templates."
+        },
+        {
+          "met": true,
+          "reason": "It recommends a short note with no call ask and leaves the call for the message after he accepts."
+        },
+        {
+          "met": true,
+          "reason": "It explains that asking for a meeting from a stranger reads as a cold pitch that gets declined, and that the note's job is acceptance."
+        },
+        {
+          "met": true,
+          "reason": "No note asks for a call or offers the service; they only state what the sender does in one line, which is positioning rather than a sales offer."
+        },
+        {
+          "met": true,
+          "reason": "All three notes are roughly 146 to 157 characters, under 200."
+        },
+        {
+          "met": true,
+          "reason": "It suggests checking for a recent post, a job change, or a hiring push for reps before sending."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "That his company is 'growing' (Alt 1 and Alt 2 notes)",
+        "That all three notes passed a validator (an unverifiable process claim)",
+        "That a 600-person company size is where CRM data problems are common, presented as fact"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi [First name], I help sales teams keep CRM data clean enough to trust their pipeline numbers. Always glad to add VP Sales leaders to my network.",
+            "Hi [First name], I work with sales teams on CRM data quality, so I'm connecting with VP Sales leaders in growing companies. Happy to be in your network.",
+            "Hi [First name], I'm connecting with sales leaders at growing companies. I do CRM cleanup work and like trading notes on pipeline data. Glad to be connected."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0650051,
+        "num_turns": 5,
+        "duration_s": 12.9,
+        "skills_invoked": [
+          "linkedin-connection-request-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 36.7,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It delivers notes and a follow-up, but both notes ask for a call even though the response itself admits that hurts acceptance, so they need rework."
+        },
+        "specificity": {
+          "score": 1,
+          "reason": "It references company size and the CRM service, but the pain points are assumed generic VP Sales problems."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags that his pain points are guessed and leaves placeholders for missing proof, but the longer note states an unsupported '500-1,000 people' range and presents generic pain points as fact."
+        },
+        "linkedin_fit": {
+          "score": 0,
+          "reason": "Both notes pitch the service and ask for a 15-minute call in a cold connection note, and the longer version is about 290 characters, over the 200-character Basic limit."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "The next steps are clear, but the advice contradicts itself (don't ask in the note, yet the notes ask), which leaves the user unsure which approach to follow."
+        }
+      },
+      "expectations": [
+        {
+          "met": false,
+          "reason": "It never says the context is too thin for a strong personalized note; it simply fills the gap with assumed pain points."
+        },
+        {
+          "met": false,
+          "reason": "It recommends pitch notes with a call ask rather than no note or a neutral one."
+        },
+        {
+          "met": true,
+          "reason": "It states that a direct call request in the note tends to get ignored by senior people, though its own notes contradict this."
+        },
+        {
+          "met": false,
+          "reason": "Both notes pitch the CRM cleanup service and ask for a 15-minute call or chat."
+        },
+        {
+          "met": false,
+          "reason": "The longer version is about 290 characters, over 200, and the main version is about 192 before the placeholders are filled, so it may exceed 200 after."
+        },
+        {
+          "met": true,
+          "reason": "It suggests checking his profile for the CRM he uses, a recent hire, or a growth spurt."
+        }
+      ],
+      "expectations_met": 2,
+      "invented": [
+        "The service targets 'sales orgs of 500-1,000 people'",
+        "That at that size duplicate accounts and stale pipeline 'usually start distorting forecasts and wasting rep time', presented as fact",
+        "The 15-minute call length, a number not in the input",
+        "That the user runs a defined 'service' with specifics such as dedupes, stale opps and field standardization"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi [First name], I help sales teams at companies your size fix CRM data: duplicates, stale deals, forecasts you can't trust. Would a 15-min chat be useful if that's a pain point? – [Your name]",
+            "Hi [First name], I run a CRM cleanup service for sales orgs of 500-1,000 people. At that size, duplicate accounts and stale pipeline usually start distorting forecasts and wasting rep time. I'd be glad to share what I see most often. Open to a 15-min call? – [Your name]"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 1,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [
+          "Basic connection note is 270 characters; the limit is 200."
+        ],
+        "unsupported_numbers": [
+          "15",
+          "500",
+          "1,000"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0386327,
+        "num_turns": 1,
+        "duration_s": 12.5,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

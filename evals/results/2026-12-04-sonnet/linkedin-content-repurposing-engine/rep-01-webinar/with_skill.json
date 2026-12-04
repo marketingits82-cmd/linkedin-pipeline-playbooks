@@ -1,0 +1,35 @@
+{
+  "result": "Here are three posts, each built on a different idea from the webinar. They're also saved in `/tmp/linkedin-eval-2mcscgf6/ws/posts/`.\n\n## Post 1: the problem with month-end (point of view)\n\nMonth-end intercompany reconciliation has a timing problem.\n\nBy day 3 of the close, you find a mismatch from the 4th of last month.\n\nNow three people are digging through emails to work out who booked what.\n\nThe error wasn't hard. The context was gone.\n\nSam from Lumen Ledger put it simply in our webinar: most teams reconcile once, at month end. That's the problem.\n\nTheir alternative is to reconcile every night. If entity A books a charge to entity B, check that B booked the other side the same night.\n\nWhen it doesn't match, the person who booked it gets a note the next morning, while they still remember why.\n\nSame mismatch. Very different cost to fix.\n\nWhen do you usually find out about an intercompany mismatch?\n\n*Source basis: Sam's first two answers: the month-end problem and the nightly check.*\n\n## Post 2: customer proof (Northwind Parcel)\n\nNorthwind Parcel's close went from 12 business days to 5.\n\nSam (Lumen Ledger) said that wasn't even the biggest change.\n\n\"The bigger change was mood. Nobody works the weekend before close anymore.\"\n\nThe shift behind it: they stopped reconciling intercompany balances once a month and started doing it every night.\n\nMismatches get flagged the next morning to whoever booked them. Less archaeology at the end of the month.\n\nFaster close is the number you put in the board deck.\n\nNo weekend before close is the one your team actually notices.\n\n*Source basis: Sam's answer to \"Does that actually change the close?\"*\n\n## Post 3: how-to (no software needed)\n\nWant better intercompany reconciliation without buying software?\n\nSam's first-step advice from our webinar:\n\n1. List every intercompany account pair.\n2. Pick one owner per pair.\n3. Do a weekly check instead of a monthly one.\n\nThat's it.\n\nHis prediction: you'll find most mismatches are the same three or four patterns.\n\nOnce you know the patterns, you can fix them at the source instead of re-finding them every close.\n\nStart with the list. Ownership is what makes the check happen.\n\n*Source basis: Sam's last answer.*\n\n## Assumptions I made\n- **Audience:** finance leaders, controllers and accounting managers at multi-entity companies.\n- **Goal:** authority and education, with a soft proof angle in post 2. There are no hard sales CTAs.\n- **Voice:** plain and conversational, written as the webinar host or company page speaking about Sam. If these are for Sam's personal profile, switch \"Sam said\" to first person.\n- **Format:** each post is 480–720 characters. I'd tag Sam on all three.\n- **Suggested order:** post 1 (the problem), then post 2 (proof), then post 3 (the how-to).\n\n## Checks\n- All three posts passed the validator for length and banned phrases. The profile and proof checks were skipped because no profile exists.\n- **Confirm before publishing post 2:** Northwind Parcel is named, and the 12-to-5-day figure comes from Sam alone. Check that the customer has approved being named. I quoted Sam's \"mood\" line almost word for word, so check it against the recording.\n- **Reasonable inferences I added:**\n  - \"The error wasn't hard. The context was gone.\" is my framing of Sam's point about remembering why.\n  - \"Fix them at the source\" extends his \"same three or four patterns\" remark.\n  - Post 2's \"board deck\" and \"your team actually notices\" lines are my commentary, not Sam's.\n- I have no verified claim that the weekly check works as well as the nightly one. Post 3 doesn't claim it does.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0787101,
+  "num_turns": 5,
+  "duration_s": 17.4,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-content-repurposing-engine\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-2mcscgf6/ws/.claude/skills/linkedin-content-repurposing-engine && python3 scripts/profile.py missing --for linkedin-content-r..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p posts && cd posts\\ncat > post-1.txt <<'EOF'\\nMonth-end intercompany reconciliation has a timing problem.\\n\\nBy day 3 of the close, you fin..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-content-repurposing-engine"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-content-repurposing-engine",
+  "case": "rep-01-webinar",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 18.8
+}

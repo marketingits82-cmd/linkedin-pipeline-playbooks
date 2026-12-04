@@ -1,0 +1,48 @@
+{
+  "result": "I've scored the page and checked the new copy. Here are the results.\n\n## Diagnosis\nYour page is discoverable but says nothing specific or provable. It names \"finance teams\" and \"close faster\" without the five-day result, the nightly intercompany method, or any customer proof you already have. The CTA button and About text also point to different actions. The score is **7/14, \"Needs work\"**.\n\n## Scorecard\n| Area | Score | Evidence |\n|---|---|---|\n| Completeness | 1/2 | Logo, cover, button, industry, size, About and specialties are present. Location wasn't supplied, so I treated it as unverified. |\n| Positioning | 1/2 | \"Finance teams\" is a vague buyer, and there is no outcome or mechanism. |\n| Discoverability | 2/2 | \"Month-end close\" is in the tagline, and the five specialties are accurate. |\n| Trust | 0/2 | \"Close faster\" has no proof on the page, though you have Northwind and SOC 2. |\n| Conversion | 1/2 | The button says \"Visit website\" and About says \"Book a demo\". Neither matches the diagnostic. |\n| Consistency | 1/2 | The page is generic, while your company file targets multi-entity teams with a five-day close. I didn't review the website. |\n| Activity | 1/2 | There is no analytics export. The feed is about weekly, but it is mostly product updates. |\n\n**Total: 7/14 (50%), Needs work.**\n\n## Top three fixes\n1. **Trust:** add the Northwind result, the anonymized marketplace result and SOC 2 to About.\n2. **Positioning:** name the multi-entity buyer, the five-day outcome and nightly reconciliation.\n3. **Conversion:** use one next step, the 20-minute close diagnostic, in both About and the button.\n\n## Ready-to-paste copy\n\n**Tagline options** (use #1):\n1. Close the books in 5 days, not 12. Month-end close software for multi-entity finance teams.\n2. Close the books in 5 days, not 12, with nightly intercompany reconciliation\n3. Month end should be boring. Reconcile intercompany nightly, not monthly.\n\n**About:**\n> Lumen Ledger is month-end close software for controllers and finance leaders at multi-entity B2B SaaS and marketplace companies.\n>\n> If your team works weekends to tie out intercompany, the process is the problem, not the people. Balances pile up all month and get reconciled in one rush at the end.\n>\n> We reconcile intercompany balances every night instead of once at month end, so the close is mostly done before the month is. Every match leaves an audit trail.\n>\n> What that looks like:\n> - Northwind Parcel cut its close from 12 to 5 business days.\n> - A Series B marketplace removed 40 hours of manual reconciliation per month.\n> - SOC 2 Type II report available on request.\n>\n> Who it is not for: single-entity companies, teams under 20 people, or companies running an in-house ERP.\n>\n> Next step: book a 20-minute close diagnostic at https://lumen-ledger.example.com/diagnostic\n\n**Cover image:** keep the close checklist screen, and overlay one promise with one supporting line.\n- Promise: \"Close in 5 days, not 12.\"\n- Supporting line: \"Intercompany reconciled every night.\"\n\n**CTA button:** keep \"Visit website\", but point its URL to `https://lumen-ledger.example.com/diagnostic`. That makes the button and About match.\n\n**Specialties:** month-end close, intercompany reconciliation, multi-entity accounting, audit readiness, finance automation.\n\n**Content ideas to pin or repeat:**\n1. A Northwind close story: 12 to 5 days, and what changed.\n2. A \"nightly vs. month-end intercompany\" checklist, in the same dry tone as your sample posts.\n3. A short post on the triggers: second entity, new CFO, first audit. Offer the diagnostic.\n\n## Trust and proof gaps\n- The Northwind result is public and verified, but there is no case-study link. **[PROOF NEEDED]:** a case-study URL to attach.\n- The 40-hour result comes from an internal time study and is anonymized, so I didn't name the company.\n- SOC 2 was last verified 2026-09-15. Re-check it before posting.\n\n## 30-day checklist\n- [ ] Paste the tagline and About, and set the button URL.\n- [ ] Update the cover image.\n- [ ] Add the location, if it's missing.\n- [ ] Turn two of the next four posts into proof or point-of-view posts.\n- [ ] Export Page analytics at day 30 to re-score Activity properly.\n- [ ] Check that your website and founder headlines use the same five-day multi-entity message.\n\n## Checks\n- **Tagline:** 91 characters. **About:** 864 characters. **Specialties:** 5 items. **Button:** 13 characters.\n- There were 0 errors and no banned phrases or invented proof.\n- The character limits are working values, not confirmed by LinkedIn Help. Confirm them in the live fields.\n\n## Assumptions\n- Your `linkedin-profile.json` is your real data, even though it says \"(fictional example)\". I loaded it with an environment variable because the tool didn't find it automatically.\n- I assumed there was no location on the page, and that the website matches the current page.\n- I assumed the button URL can be edited on your page. That may depend on your admin permissions.\n- The \"not for\" line comes from your disqualifiers. Remove it if you'd rather not state those publicly.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.13784829999999998,
+  "num_turns": 8,
+  "duration_s": 32.1,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-company-page-optimizer\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-g1tqoiu7/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-g1tqoiu7/ws/.claude/skills/linkedin-company-page-optimizer && ls; cat data/rubrics/company-page.json; python3 scripts/profile..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-g1tqoiu7/ws/.claude/skills/linkedin-company-page-optimizer && python3 scripts/profile.py --help 2>&1 | head -30; grep -n \\\"en..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-g1tqoiu7/ws/linkedin-profile.json && mkdir -p /tmp/work && cat > /tmp/work/eval.json <<'E'\\n{\\\"subject\\\"..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"export LINKEDIN_PROFILE=/tmp/linkedin-eval-g1tqoiu7/ws/linkedin-profile.json && cat > /tmp/work/f.json <<'E'\\n{\\\"company_page_tagline\\\":\\\"Close the..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-company-page-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "score.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-company-page-optimizer",
+  "case": "page-02-profile-page",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 33.3
+}

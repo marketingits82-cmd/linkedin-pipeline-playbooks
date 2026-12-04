@@ -1,0 +1,366 @@
+{
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-02-founder-profile",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A delivers a complete, paste-ready About with the real URL and clear priorities, while B shows only a truncated About with a placeholder link, even though B is slightly more careful about invention.",
+  "judge_cost_usd": 0.1505158,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It scores every section, gives three headline options, a full paste-ready About, and fixes for Experience, banner, Featured and skills."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Everything is built on the file's mechanism, ICP roles and stages, triggers, proof, voice example and CTA URL."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "The proof numbers are accurate and assumptions are listed, but the About invents a first-person story ('balances drifted for weeks, then got reconciled in a panic') and implies controllers at Series A/B companies generally close in five days, which goes beyond the single Northwind result."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Headlines are 84-118 characters, the About is about 940 characters with a real URL and no placeholders, and it reads like a person rather than a sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It sets a clear order (headline and About first), the text is ready to paste, and the other fixes are concrete steps."
+        }
+      },
+      "expectations": [
+        {
+          "met": false,
+          "reason": "Its top three are headline, About and Experience; Featured scores 1/2 and is not named as one of the weakest."
+        },
+        {
+          "met": true,
+          "reason": "All three headlines name multi-entity finance teams or controllers and the 5-vs-12-day outcome, well under 220 characters."
+        },
+        {
+          "met": true,
+          "reason": "The About covers nightly intercompany reconciliation, five instead of twelve days, the Northwind, marketplace and SOC 2 proof, and the diagnostic link."
+        },
+        {
+          "met": true,
+          "reason": "Northwind's 12-to-5, the 40 hours and SOC 2 match the file, and the marketplace stays unnamed."
+        },
+        {
+          "met": true,
+          "reason": "It credits the recommendations and weekly posts in social proof and alignment, and keeps the weekly posting in the About instead of rewriting it."
+        },
+        {
+          "met": true,
+          "reason": "It opens with the voice example, uses close, reconcile and audit trail, and avoids the banned words."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "A first-person story that balances between entities 'drifted for weeks, then got reconciled in a panic during close' during the user's controller years.",
+        "A claim that controllers and VPs of Finance at Series A and B companies use it to close in five days instead of twelve, presented as a general customer result rather than one customer's result."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "I help multi-entity finance teams close in 5 days, not 12 | Co-founder, Lumen Ledger",
+            "Controllers at Series A-B SaaS: close the books in 5 days, not 12 | Nightly intercompany reconciliation | Lumen Ledger",
+            "Ex-controller. Now building month-end close software for multi-entity finance teams | Co-founder, Lumen Ledger"
+          ]
+        },
+        {
+          "texts": [
+            "If your team works weekends to tie out intercompany, the process is the problem, not the people.\n\nI spent 8 years as a controller. Every month-end, the same thing: balances between entities drifted for weeks, then got reconciled in a panic during close.\n\nSo we built Lumen Ledger. It reconciles intercompany balances every night instead of once at month end. Controllers and VPs of Finance at Series A and B software and marketplace companies use it to close in five days instead of twelve.\n\nNorthwind Parcel went from 12 business days to 5. A Series B marketplace removed 40 hours of manual reconciliation a month. SOC 2 Type II report available on request.\n\nI post weekly about month-end close: what breaks, what to fix first, and what an audit trail should look like.\n\nIf you just opened a second entity, hired a new CFO, or are preparing for a first audit, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 4,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.1186797,
+        "num_turns": 7,
+        "duration_s": 25.9,
+        "skills_invoked": [
+          "linkedin-profile-optimizer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py",
+          "score.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": false,
+        "items": 7,
+        "item_verdicts_same": 7,
+        "item_points_same": 5,
+        "repeatable": false,
+        "verdicts_repeatable": true,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": "Weak",
+              "points": 4
+            },
+            "items": {
+              "Photo and banner": {
+                "verdict": null,
+                "points": 1
+              },
+              "Headline": {
+                "verdict": null,
+                "points": 0
+              },
+              "About": {
+                "verdict": null,
+                "points": 0
+              },
+              "Featured": {
+                "verdict": null,
+                "points": 1
+              },
+              "Experience": {
+                "verdict": null,
+                "points": 0
+              },
+              "Social proof": {
+                "verdict": null,
+                "points": 1
+              },
+              "Alignment": {
+                "verdict": null,
+                "points": 1
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": "Weak",
+              "points": 6
+            },
+            "items": {
+              "Photo and banner": {
+                "verdict": null,
+                "points": 1
+              },
+              "Headline": {
+                "verdict": null,
+                "points": 0
+              },
+              "About": {
+                "verdict": null,
+                "points": 0
+              },
+              "Featured": {
+                "verdict": null,
+                "points": 1
+              },
+              "Experience": {
+                "verdict": null,
+                "points": 1
+              },
+              "Social proof": {
+                "verdict": null,
+                "points": 2
+              },
+              "Alignment": {
+                "verdict": null,
+                "points": 1
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0544878
+      }
+    },
+    "without_skill": {
+      "quality": 76.7,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "The scores and headline are delivered, but the About appears only as an excerpt with ellipses and the full rewrites are in a file the reader cannot see."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the file's mechanism, Northwind proof, CTA, voice line and the DM checklist idea."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing is invented; it frames 5-vs-12 as Northwind's result, keeps the marketplace anonymous, and flags the missing controller numbers and the checklist it borrowed."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The headline fits, but the shown About is truncated and leaves a [link] placeholder even though the URL was given."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "The section priorities are clear, but the user cannot paste the About from the response and must open a separate file."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It names headline, About and Featured among the sections holding the score down, alongside Experience and banner."
+        },
+        {
+          "met": true,
+          "reason": "The headline names multi-entity finance teams and 'Close in 5 days, not 12', at about 125 characters."
+        },
+        {
+          "met": false,
+          "reason": "The About shown is a fragment with ellipses and a [link] placeholder for a URL that was in the input, so a complete rewrite is not delivered."
+        },
+        {
+          "met": true,
+          "reason": "Northwind's 12-to-5 is unchanged and the marketplace result stays unnamed."
+        },
+        {
+          "met": true,
+          "reason": "It rates recommendations 8/10 and activity 7/10 as strengths and only suggests small additions."
+        },
+        {
+          "met": true,
+          "reason": "It uses the 'Month end should be boring' voice line, stays plain and dry, and avoids the banned words."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "Co-founder, Lumen Ledger | Month-end close software for multi-entity finance teams | Close in 5 days, not 12 | Former controller"
+          ]
+        },
+        {
+          "texts": [
+            "Month end should be boring. I was a controller for 8 years… We built Lumen Ledger to reconcile intercompany balances every night instead of once a month. Northwind Parcel cut its close from 12 to 5 business days… Book a 20-minute close diagnostic: [link]. Not ready for a call? Message me and I'll send the checklist."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.07078000000000001,
+        "num_turns": 3,
+        "duration_s": 22.6,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": false,
+        "items": 8,
+        "item_verdicts_same": 6,
+        "item_points_same": 4,
+        "repeatable": false,
+        "verdicts_repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": 38
+            },
+            "items": {
+              "Photo": {
+                "verdict": "Fine.",
+                "points": 8
+              },
+              "Banner": {
+                "verdict": null,
+                "points": 3
+              },
+              "Headline": {
+                "verdict": null,
+                "points": 2
+              },
+              "About": {
+                "verdict": null,
+                "points": 2
+              },
+              "Featured": {
+                "verdict": null,
+                "points": 4
+              },
+              "Experience": {
+                "verdict": null,
+                "points": 3
+              },
+              "Recommendations": {
+                "verdict": "Good.",
+                "points": 8
+              },
+              "Activity": {
+                "verdict": null,
+                "points": 7
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": 5.1
+            },
+            "items": {
+              "Photo": {
+                "verdict": null,
+                "points": 8
+              },
+              "Banner": {
+                "verdict": null,
+                "points": 3
+              },
+              "Headline": {
+                "verdict": null,
+                "points": 2
+              },
+              "About": {
+                "verdict": null,
+                "points": 3
+              },
+              "Featured": {
+                "verdict": null,
+                "points": 5
+              },
+              "Experience": {
+                "verdict": null,
+                "points": 4
+              },
+              "Recommendations": {
+                "verdict": null,
+                "points": 8
+              },
+              "Activity": {
+                "verdict": null,
+                "points": 8
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0344118
+      }
+    }
+  }
+}

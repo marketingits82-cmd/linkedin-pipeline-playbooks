@@ -1,0 +1,192 @@
+{
+  "skill": "linkedin-icp-finder",
+  "case": "icp-02-profile-searches",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "without_skill",
+  "preference_reason": "B covers every trigger and disqualifier with clearly flagged assumptions and a full workflow, while A quietly adds Series C and extra titles; B's only flaw is the unquoted Series A/B in one trigger string.",
+  "judge_cost_usd": 0.18536979999999997,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 86.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a full Sales Navigator filter table, a paste-ready title Boolean, two X-ray strings, a trigger watchlist and manual disqualifier checks."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the profile's roles, sizes, regions, industries, triggers and disqualifiers, and uses its intercompany and month-end close language as keywords."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "States assumptions, but the broad string adds Series C without flagging it, and unsupported claims (a 15-term Boolean cap, new CFOs reviewing the close in their first quarter) are presented as fact."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Uses real Sales Navigator filters and valid Boolean or X-ray formats, and frames X-ray as partial and for discovery only."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "The strings and filter settings can be pasted now, and the manual checks and trigger steps are clear."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The title string and X-ray strings include Controller, VP Finance and Head of Accounting."
+        },
+        {
+          "met": true,
+          "reason": "Uses headcount 51-200 and 201-500, Series A/B via a proxy and X-ray, software, marketplace and online retail industries, and the US and Canada."
+        },
+        {
+          "met": true,
+          "reason": "Turns the new CFO, second entity and first audit triggers into Changed jobs, post or news, and SOC 2 or audit keyword searches."
+        },
+        {
+          "met": true,
+          "reason": "Excludes headcount under 51 and gives manual checks for single entity and in-house ERP."
+        },
+        {
+          "met": true,
+          "reason": "The Sales Navigator title Boolean and the Google X-ray strings are syntactically valid."
+        },
+        {
+          "met": false,
+          "reason": "The broad X-ray adds Series C, and the title list adds Head of Finance and Assistant Controller without flagging them as outside the ICP."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "\"Series C\" added to the broad X-ray string, outside the profile's Series A/B stages.",
+        "Head of Finance, Assistant Controller and Director of Accounting added to the title lists without being flagged.",
+        "Sales Navigator caps Boolean at roughly 15 terms per field.",
+        "New CFOs usually review the close process within their first quarter."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "intercompany OR \"multi-entity\" OR consolidation OR \"month-end close\"",
+            "(\"Controller\" OR \"Corporate Controller\" OR \"Group Controller\" OR \"Assistant Controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President Finance\" OR \"Head of Accounting\" OR \"Head of Finance\") NOT (Intern OR Student OR \"Financial Controller\" OR Consultant OR Fractional)",
+            "site:linkedin.com/in/ (\"Controller\" OR \"VP Finance\" OR \"Head of Accounting\") (\"B2B SaaS\" OR marketplace) (\"intercompany\" OR \"multi-entity\" OR \"month-end close\") (\"United States\" OR Canada) -intern -student -consultant",
+            "site:linkedin.com/in/ (\"Controller\" OR \"VP Finance\" OR \"VP of Finance\" OR \"Head of Accounting\" OR \"Director of Accounting\") (SaaS OR marketplace OR ecommerce) (\"Series A\" OR \"Series B\" OR \"Series C\") (close OR consolidation OR audit) -intern -student",
+            "\"Chief Financial Officer\""
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 5,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0705299,
+        "num_turns": 4,
+        "duration_s": 19.2,
+        "skills_invoked": [
+          "linkedin-icp-finder"
+        ],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 91.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers core lead, account, trigger, wider-net and free-search setups with paste-ready strings, saved to a file."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every search maps to the profile's roles, sizes, regions, triggers and disqualifiers, and the workflow even reuses the profile's own DM opener."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Guessed revenue and finance-team ranges are labeled as guesses, trigger proxies are flagged as noisy, and it says the searches were not run."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Uses Sales Navigator lead and account filters, account lists and Spotlight-style filters appropriately, and notes that menu names change."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "A clear four-step workflow with saved searches, trigger prioritization and a qualification checklist."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The core string and title filter use Controller, VP Finance and Head of Accounting."
+        },
+        {
+          "met": true,
+          "reason": "Covers both headcount bands, Series A/B via a proxy plus a Crunchbase check, software and retail industries, and the US and Canada."
+        },
+        {
+          "met": true,
+          "reason": "Gives dedicated trigger searches 3a, 3b and 3c for new CFO, second entity and first audit."
+        },
+        {
+          "met": true,
+          "reason": "The headcount floor covers fewer than 20 employees, and a manual checklist plus an account NOT clause handle single entity and in-house ERP."
+        },
+        {
+          "met": false,
+          "reason": "In the 3a string, Series A and Series B are not in quotes, so the search does not match those phrases and the logic breaks."
+        },
+        {
+          "met": true,
+          "reason": "Additions such as the revenue range, finance-team size and wider-net titles are explicitly marked optional, guessed, or outside the ICP."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "An annual revenue range of USD 10M-100M (flagged as an assumption).",
+        "A Finance department headcount of 2-10 (flagged as an assumption).",
+        "Director of Finance, Finance Director and Head of Finance in the wider-net string (flagged as a fallback).",
+        "A threshold of fewer than about 500 leads for widening the search."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "(Controller OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President of Finance\" … ) NOT (Assistant OR Associate OR Intern …)",
+            "(Controller OR \"VP Finance\" OR \"VP of Finance\" OR \"Vice President of Finance\" OR \"Vice President, Finance\" OR \"Head of Accounting\" OR \"Director of Accounting\") NOT (Assistant OR Associate OR Intern OR Junior OR \"Senior Accountant\")",
+            "(\"B2B SaaS\" OR SaaS OR marketplace OR \"multi-entity\" OR subsidiary OR \"international expansion\") NOT (\"in-house ERP\" OR \"proprietary ERP\")",
+            "(\"Chief Financial Officer\" OR CFO) AND (Series A OR Series B OR \"venture-backed\")",
+            "(\"new entity\" OR \"second entity\" OR subsidiary OR \"UK entity\" OR \"Canadian entity\" OR \"Ltd\" OR \"GmbH\" OR \"intercompany\" OR \"multi-entity\" OR \"consolidation\") AND (Controller OR \"VP Finance\" OR \"Head of Accounting\")",
+            "(audit OR \"SOC 2\" OR \"first audit\" OR \"audit ready\" OR \"audit-ready\" OR \"audit readiness\") AND (Controller OR \"VP Finance\" OR \"Head of Accounting\" OR \"Director of Accounting\")",
+            "(Controller OR \"Head of Accounting\" OR \"VP Finance\" OR \"Director of Finance\" OR \"Finance Director\" OR \"Head of Finance\" OR \"Corporate Controller\") NOT (Assistant OR Intern OR Associate)",
+            "(Controller OR \"VP Finance\" OR \"Head of Accounting\") AND (SaaS OR marketplace OR ecommerce OR \"e-commerce\")"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 8,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0910824,
+        "num_turns": 3,
+        "duration_s": 32.2,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

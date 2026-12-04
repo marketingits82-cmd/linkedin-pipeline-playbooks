@@ -1,0 +1,22 @@
+{
+  "result": "Aquí tienes la nota (281 caracteres, dentro del límite de 300):\n\n> Hola Marta, leí tu artículo sobre cómo reducir la merma de frescos revisando la cadena de frío en tienda; muy interesante. Soy cofundadora de Cadena Fría Analytics, donde vigilamos la temperatura de cámaras y camiones. Me encantaría conectar y seguir tus publicaciones. ¡Un saludo!\n\n**Suposiciones que he hecho:**\n- **Tono:** cercano y profesional, con tuteo, que es lo habitual en LinkedIn en España.\n- **Sin venta directa:** la nota solo pide conectar. Tu servicio se menciona como contexto, no como oferta, porque una propuesta comercial en la primera nota suele reducir la tasa de aceptación.\n- **Sin detalles inventados:** solo sé que el artículo trata de reducir la merma de frescos revisando la cadena de frío. No he citado cifras ni conclusiones concretas. Si recuerdas alguna que te llamara la atención, cambiar \"muy interesante\" por ella haría la nota más personal.\n- **Firma:** no he puesto tu nombre, porque LinkedIn ya lo muestra en la solicitud.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0411834,
+  "num_turns": 2,
+  "duration_s": 8.0,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 -c \\\"\\nt='Hola Marta, leí tu artículo sobre cómo reducir la merma de frescos revisando la cadena de frío en tienda; muy interesante. Soy co..."
+    }
+  ],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-connection-request-writer",
+  "case": "conn-03-es-premium-article",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 9.2
+}

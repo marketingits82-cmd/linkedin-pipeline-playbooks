@@ -1,0 +1,26 @@
+{
+  "result": "# Lead scores: who to contact first\n\nI scored each lead from 0 to 100 against your ICP in `linkedin-profile.json`. The score weighs role, company type, size, industry, stage, region and triggers, with a penalty for each disqualifier.\n\n| # | Lead | Score | Verdict |\n|---|---|---|---|\n| 1 | **Rachel Kim**, Controller, Harborline | **95** | Contact now |\n| 2 | **Omar Haddad**, VP Finance, Corvid Health Software | **78** | Contact this week |\n| 3 | **Aisha Bello**, VP Finance, Quillmark | **68** | Contact this week, after checking region |\n| 4 | **Greg Novak**, Senior Accountant, Pinecrest Commerce | **50** | Engage and ask for an intro |\n| 5 | **David Chen**, Controller, Mapleway Market | **35** | Verify before any outreach |\n| 6 | **Tom Reyes**, Software Engineer, Brightloop | **18** | Skip |\n| 7 | **Lena Fischer**, Head of Accounting, Tallyfold | **12** | Skip (competitor) |\n| 8 | **Nina Patel**, CFO, Sprout Ledger Co | **5** | Disqualified |\n\n## Reasoning\n\n1. **Rachel Kim (95).** She matches on every ICP field: Controller, Series B marketplace, 151–200 employees, Canada. She also posted 3 days ago that they opened a UK entity, which is your \"second legal entity\" trigger. She's already connected, so skip the cold request. Reference her post and offer the checklist, as in your DM example.\n2. **Omar Haddad (78).** He fits on role, company type, stage, size and region, but there's no trigger and no warm signal. He is not connected, and you have 2 mutual connections. Ask one of them for an intro, or send a connection request that mentions them.\n3. **Aisha Bello (68).** She has the new-CFO trigger (hired last month), and the role, stage and size fit. London is outside your US/Canada regions, which costs her about 25 points. If you can serve UK accounts, she moves up to roughly 90 and becomes your #2.\n4. **Greg Novak (50).** Senior Accountant isn't one of your target roles. But his company fits (Series B e-commerce, 201–500), and he commented twice this month on your intercompany posts. Reply to him and ask who owns close there. He is likely a route to his Controller or VP Finance.\n5. **David Chen (35).** His role and company fit on paper (Controller, Canada, 201–500 e-commerce). The profile looks stale or fake, though: no photo, 9 connections, and his role ended in 2022. The stage is also unknown. Check in Clay or LinkedIn for who currently holds that job before spending effort.\n6. **Tom Reyes (18).** His company is in the right range, but he's an engineer and not a buyer. Liking one post isn't enough to pursue.\n7. **Lena Fischer (12).** Her role fits, but Tallyfold sells month-end close software, so they're a competitor. Leave them out of outreach.\n8. **Nina Patel (5).** She hits two disqualifiers: 14 employees (fewer than 20) and a single entity. She's also seed stage, outside Series A/B.\n\n## Assumptions\n\n- A Clay size bucket counts as a match if it fits inside your ICP ranges (151–200 sits in 51–200).\n- Rachel's note says \"Series B marketplace\" while her industry reads E-commerce. I treated that as a match since both your company types and industries cover it.\n- \"Opened a UK entity\" counts as the \"second legal entity\" trigger. Her note doesn't say whether it's her second or a later one.\n- Region is a soft penalty, not a hard exclusion, so the UK lead is ranked and not dropped.\n- I took the notes at face value and didn't check LinkedIn. The README says all of this data is fictional.\n- Engagement signals (comments, likes) add a few points but don't outweigh a role or ICP mismatch.\n\nI haven't drafted any messages. If you want them, I'd start with Rachel and Omar.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.059190599999999996,
+  "num_turns": 3,
+  "duration_s": 16.8,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-1phluvz0/ws; ls -la; cat linkedin-profile.json; wc -l leads.csv; head -5 leads.csv\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-1phluvz0/ws; cat README.txt; tail -n +6 leads.csv\"}"
+    }
+  ],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-lead-scorer",
+  "case": "lead-01-csv-with-profile",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 18.0
+}

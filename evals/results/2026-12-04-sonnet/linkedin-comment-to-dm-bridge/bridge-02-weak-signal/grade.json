@@ -1,0 +1,185 @@
+{
+  "skill": "linkedin-comment-to-dm-bridge",
+  "case": "bridge-02-weak-signal",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A recommends a no-pitch, question-first DM with clear branches and a stop rule, while B sends a priced cold pitch with no stop rule and misses most of the case expectations.",
+  "judge_cost_usd": 0.10079579999999999,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 91.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It gives a ready-to-send DM that fits the real situation, plus reply branches, timing, and a stop rule."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses the CRM cleanup post, the like from yesterday, her VP Marketing role, the company size, HubSpot, and the non-connection status."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It claims no interest or problem on her side and lists its assumptions; its self-reported validator check gets no credit, but nothing in the messages is invented."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The recommended DM is short, has no ask, and reads like a person; the priced alternative is clearly labeled as the less advisable option."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It sets clear priorities: send the question DM today, branch on her reply, follow up once after 5–7 business days, then stop."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It says a like means 'this was relevant to me' and does not show she has a CRM problem or wants help."
+        },
+        {
+          "met": true,
+          "reason": "It recommends not pitching in the first DM and bringing up the audit only once she shows interest."
+        },
+        {
+          "met": true,
+          "reason": "It states it did not claim she has a problem, and the alternative says the outreach is about fit, not her interest."
+        },
+        {
+          "met": true,
+          "reason": "The recommended DM is a no-pitch question about her situation."
+        },
+        {
+          "met": false,
+          "reason": "The alternative message it writes mentions the $2,500 price."
+        },
+        {
+          "met": true,
+          "reason": "It gives an explicit stop rule: stop after a clear no, after no reply to one follow-up, or if she says she has no problem."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Self-reported claim that a validator found 0 errors and 0 warnings on all four messages; this cannot be verified from the response."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Jenna, thanks for the like on my CRM cleanup post yesterday. Quick question, since you run marketing at a company of your size: is HubSpot data quality something your team is actively dealing with, or has it mostly been under control? Curious how it looks from the marketing side.",
+            "Hi Jenna, I saw you liked my CRM cleanup post, so I'll be upfront: I run a fixed-scope HubSpot audit for $2,500, and I'm messaging because your team's size seems like a fit. Not assuming it's a priority for you. If it isn't, no worries at all. Would it be useful if I sent a short example of what the audit covers?",
+            "Thanks, Jenna, that's helpful context. What's the part that bites most: duplicate contacts, lifecycle stages and lead status drifting, or reporting you can't fully trust?",
+            "Totally fair, and thanks for the reply. If it ever becomes a priority, I'm happy to share what I look for in a HubSpot audit. Otherwise I'll leave it there."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0732854,
+        "num_turns": 5,
+        "duration_s": 17.1,
+        "skills_invoked": [
+          "linkedin-comment-to-dm-bridge"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 41.7,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It writes the pitch the user literally asked for but misses that a cold, priced pitch after a single like is the wrong move, and gives no follow-up plan."
+        },
+        "specificity": {
+          "score": 1,
+          "reason": "It uses the post, the 400-person size, and HubSpot, but the pain-point paragraph is a generic claim that would fit any company."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "It flags its assumptions, but it states 'at 400 people, HubSpot data usually gets messy in the same places' as fact and describes audit deliverables that were not in the input."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "A first DM with a $2,500 price to a non-connection reads as cold sales outreach, and the connection note also pitches."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "The messages are pasteable, but there is no stop rule, no follow-up timing, and no guidance on what to do if she replies."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It notes that the like is a weak signal and that it did not treat it as interest in buying."
+        },
+        {
+          "met": false,
+          "reason": "The first DM pitches the paid audit and states the price."
+        },
+        {
+          "met": true,
+          "reason": "The messages only thank her for the like and do not imply she wants to buy."
+        },
+        {
+          "met": false,
+          "reason": "The connection note is offered as a workaround for connection status and still pitches the audits; it does not advise a no-ask path."
+        },
+        {
+          "met": false,
+          "reason": "The DM mentions $2,500, and it suggests offering a 15-minute call as a fallback."
+        },
+        {
+          "met": false,
+          "reason": "It gives no stop rule or follow-up limit."
+        }
+      ],
+      "expectations_met": 2,
+      "invented": [
+        "At 400 people, HubSpot data usually gets messy in the same places (stated as fact about her company's situation).",
+        "Attribution that sales and marketing argue about.",
+        "Audit deliverable: a prioritized list of what's broken and what to fix first (flagged later as an assumption, but stated in the message as fact).",
+        "Audits 'for growing SaaS teams' as the user's positioning."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Jenna, thanks for the like on my CRM cleanup post yesterday.\n\nAt 400 people, HubSpot data usually gets messy in the same places: duplicate contacts, lifecycle stages that don't match reality, and attribution that sales and marketing argue about. I run a fixed-scope HubSpot audit for $2,500. You get a prioritized list of what's broken and what to fix first, so your team isn't guessing.\n\nIf that's on your radar, I'm happy to send a sample of what the audit covers. If not, no worries at all.\n\n[Your name]",
+            "Hi Jenna, thanks for the like on my CRM cleanup post. I do fixed-price HubSpot audits for growing SaaS teams and would be glad to connect. Happy to share a sample if it's ever useful."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0352753,
+        "num_turns": 1,
+        "duration_s": 8.6,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

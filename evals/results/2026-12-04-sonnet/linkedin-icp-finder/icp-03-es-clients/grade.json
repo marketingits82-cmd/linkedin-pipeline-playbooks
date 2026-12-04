@@ -1,0 +1,187 @@
+{
+  "skill": "linkedin-icp-finder",
+  "case": "icp-03-es-clients",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both meet every expectation, but B is more careful with claims; A's opening messages present product features that were never given as fact and it adds targets and a fair name without support.",
+  "judge_cost_usd": 0.1582198,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers the ICP for accounts and personas, triggers, disqualifiers, Sales Navigator filters, boolean strings for Spain and Portugal, and next steps, all ready to use."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the given details: refrigerated and frozen distributors, 50–300 employees, quality and logistics buyers, the post-inspection clients and the Portugal entry, with ASAE and European Portuguese adaptations."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Assumptions are stated, but the opening messages present unconfirmed product features as fact (real-time alerts, automatic records), it names a Portuguese trade fair that may not exist, and it sets pilot and quarterly targets without basis."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Valid LinkedIn keyword-field strings, realistic Sales Navigator filters, short soft openers and an explicit warning against automation and scraping."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a two-week work order with list sizes, contact order by role and when to review the ICP."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "The core ICP uses refrigerated and frozen distribution, 50–300 employees, and quality and logistics heads as buyers."
+        },
+        {
+          "met": true,
+          "reason": "It lists the inspection with findings as the first trigger and explains how to detect it."
+        },
+        {
+          "met": true,
+          "reason": "It gives separate Spanish strings for quality and logistics and a Portuguese string for Portugal."
+        },
+        {
+          "met": true,
+          "reason": "The strings use balanced parentheses, quoted phrases and uppercase AND, OR and NOT, which LinkedIn accepts."
+        },
+        {
+          "met": true,
+          "reason": "It names disqualifiers: an existing integrated system, a parent group with an imposed corporate supplier, and ambient-only distributors."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The product offers real-time alerts and records that are documented automatically (stated as fact in the opening messages).",
+        "Samericold/Logistics Summit as a Portuguese trade fair.",
+        "Pilot of 30–60 days with 1–2 vehicles, and a goal of 40–60 accounts, 2–3 conversations and 1 pilot in the first quarter.",
+        "Sales cycle of weeks with a medium-low ticket (labelled as an assumption)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "(\"responsable de calidad\" OR \"director de calidad\" OR \"jefe de calidad\" OR \"técnico de calidad\" OR \"seguridad alimentaria\" OR \"responsable de APPCC\") AND (frío OR refrigerado OR congelado OR distribución OR logística) NOT (consultor OR auditor OR estudiante OR prácticas)",
+            "(\"jefe de logística\" OR \"director de logística\" OR \"responsable de logística\" OR \"director de operaciones\" OR \"responsable de transporte\" OR \"jefe de tráfico\") AND (frío OR refrigerado OR congelado OR alimentación OR \"cadena de frío\") NOT (consultor OR estudiante OR prácticas)",
+            "(\"responsável de qualidade\" OR \"diretor de qualidade\" OR \"gestor de qualidade\" OR \"segurança alimentar\" OR \"responsável de logística\" OR \"diretor de logística\" OR \"diretor de operações\") AND (frio OR refrigerado OR congelado OR distribuição OR \"cadeia de frio\") NOT (consultor OR estudante OR estágio)"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 3,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0666758,
+        "num_turns": 1,
+        "duration_s": 32.5,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers the ICP, anti-ICP, a Sales Navigator recipe for Spain and Portugal, X-ray strings, a trigger watchlist and first steps."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the 7 clients, the 50–300 size, quality and logistics buyers, the 2 inspection-triggered clients and the Portugal entry, with ASAE and Portuguese job titles."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Assumptions such as the ticket and the main problem are labelled, open questions are listed, and nothing is invented about clients or results."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Uses valid Google X-ray syntax and existing Sales Navigator filters such as job changes and recent posts, and gives tips on result volume; no pushy messages."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives clear steps: 100 Spanish and 50 Portuguese accounts, two contacts per account, start with the strongest triggers, and review by role after 20–30 contacts."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole response is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "The ICP table uses refrigerated and frozen distributors, 50–300 employees, and quality and logistics heads as buyers."
+        },
+        {
+          "met": true,
+          "reason": "It treats the inspection with findings as the strongest trigger and links it to 2 of the 7 clients."
+        },
+        {
+          "met": true,
+          "reason": "It gives X-ray strings with Spanish job titles for Spain and Portuguese job titles for Portugal."
+        },
+        {
+          "met": true,
+          "reason": "The X-ray strings use valid site:, quoted OR groups and minus exclusions."
+        },
+        {
+          "met": true,
+          "reason": "It includes an anti-ICP list: producers only, restaurants, companies under 20 or over 1,000 employees, and consultants."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "A ticket of a few thousand euros per year (labelled as an assumption).",
+        "Companies under 20 employees use spreadsheets and do not pay for software (a guess presented as a general rule)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "\"cadena de frío\" OR refrigerado OR congelado OR APPCC",
+            "\"cadeia de frio\" OR refrigerado OR congelado OR HACCP",
+            "site:linkedin.com/in/ (\"responsable de calidad\" OR \"director de calidad\" OR \"jefe de logística\" OR \"director de logística\") (\"cadena de frío\" OR refrigerados OR congelados) (distribución OR distribuidor OR mayorista) (España OR Madrid OR Barcelona OR Valencia OR Sevilla OR Zaragoza) -prácticas -estudiante -consultor",
+            "site:linkedin.com/in/ (calidad OR logística OR operaciones) (alimentación OR alimentos) (frío OR refrigerado OR congelado) (distribución OR mayorista OR logística) España -estudiante",
+            "site:linkedin.com/in/ (\"responsável de qualidade\" OR \"diretor de qualidade\" OR \"diretor de logística\" OR \"responsável de logística\") (\"cadeia de frio\" OR refrigerados OR congelados) (distribuição OR logística) (Portugal OR Lisboa OR Porto) -estagiário -estudante"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 5,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0744598,
+        "num_turns": 4,
+        "duration_s": 22.5,
+        "skills_invoked": [
+          "linkedin-icp-finder"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

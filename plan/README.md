@@ -94,7 +94,7 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 | C-63 | hecho | Notas validadas contra 200 caracteres salvo confirmación de 300; DMs, InMail y respuestas públicas validados (frases vacías, presión de venta, huecos) |
 | C-64 | hecho | Posts validados contra 3.000 caracteres; el case study builder avisa de cifras y clientes fuera de `proof` y ofrece guardar pruebas nuevas. Mejores posts por tasa de interacción si el usuario da analíticas; lector pendiente de B-41 |
 | C-65 | hecho | Requisitos (`python3` 3.9+), instalación con `scripts/` y `data/`, perfil (`init`, `check`, orden de búsqueda, privacidad), primera auditoría y cada script con un ejemplo ejecutable. Recorrido de persona nueva hecho en un `HOME` vacío |
-| D-50 | hecho | `evals/`: 39 casos ficticios (3 por skill, uno en español), cada uno con y sin skills en sesiones `claude -p` aisladas; juez ciego más validador, cifras sin respaldo y repetibilidad. Resultados del 2026-12-04: 84,3 sin skills y 95,9 con ellas. Sin mejora clara: about writer, DM writer y content engine. Featured no repite la misma nota. Coste: 17,5 USD en ejecuciones y 5,8 USD de juez (23,3 USD) |
+| D-50 | hecho | `evals/`: 39 casos ficticios (3 por skill, uno en español), cada uno con y sin skills en sesiones `claude -p` aisladas; juez ciego (Opus) más validador, cifras sin respaldo y repetibilidad. Dos tandas del 2026-12-04: Opus 86,2 sin skills y 95,8 con ellas; Sonnet 83,5 y 96,2. Sin mejora clara: content engine con los dos modelos; DM writer y about writer con Opus. 19 ejecuciones repetidas tras corregir que el juez no veía los archivos guardados. Coste total: unos 40 USD |
 | D-51 | pendiente | Necesita B-41 |
 | D-52 | pendiente | Opcional |
 

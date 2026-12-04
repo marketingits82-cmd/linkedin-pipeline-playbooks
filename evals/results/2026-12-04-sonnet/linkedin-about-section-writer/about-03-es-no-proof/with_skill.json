@@ -1,0 +1,35 @@
+{
+  "result": "## Acerca de, versión recomendada (1.058 caracteres)\n\nUna cámara que se desvía unos grados de madrugada puede costarle a un distribuidor un lote entero. Y casi siempre se entera cuando ya es tarde.\n\nLo sé porque trabajé 9 años en calidad en una distribuidora de lácteos. Revisé registros, atendí alarmas a deshoras y vi lo difícil que es garantizar la cadena de frío con planillas y revisiones puntuales.\n\nPor eso cofundé Cadena Fría Analytics. Nuestro software vigila la temperatura de cámaras y camiones refrigerados y avisa al equipo en el momento en que algo se sale de rango, para actuar antes de perder producto.\n\nEstá pensado para distribuidores de alimentos: responsables de calidad, logística y operaciones que necesitan saber qué pasa en su cadena de frío sin estar pendientes de ella las 24 horas.\n\nLlevamos un año en el mercado y ya trabajamos con 7 clientes en España. **[PROOF NEEDED: resultado medido de algún cliente, con su permiso]**\n\nSi distribuyes alimentos refrigerados o congelados y quieres ver cómo funcionaría en tus cámaras y vehículos, escríbeme por mensaje privado y te preparo una demo.\n\n## Versión corta (398 caracteres)\n\n9 años en calidad en una distribuidora de lácteos me enseñaron lo caro que es enterarse tarde de que una cámara se ha desviado de temperatura.\n\nHoy soy cofundadora de Cadena Fría Analytics: un software que vigila cámaras y camiones refrigerados y avisa en cuanto algo sale de rango.\n\nUn año en el mercado, 7 clientes en España.\n\n¿Distribuyes alimentos refrigerados? Escríbeme y te enseño una demo.\n\n## Tres ganchos alternativos\n\n1. \"Nadie llama para avisar de que la cámara ha subido 4 °C. Lo descubres cuando abres la puerta.\"\n2. \"Pasé 9 años en calidad en lácteos. Lo que más me costaba era saber qué pasaba en la cámara cuando yo no estaba.\"\n3. \"La cadena de frío no falla a media mañana. Falla de noche, en fin de semana, en un camión en ruta.\"\n\n## Sobre el dato de resultados\n\nNo he añadido ninguna cifra inventada, como \"reducimos las mermas un 40 %\". Si un cliente o un posible cliente la comprobara, perderías credibilidad justo en un sector donde la confianza es lo que vendes. Además, en un perfil de calidad alimentaria una cifra sin respaldo pesa más en contra que su ausencia.\n\nLo que sí es verificable ya está en el texto: 9 años en calidad, un año en el mercado y 7 clientes.\n\n## Lista de pruebas pendientes\n\nCuando tengas alguno de estos datos, lo cambio por el marcador:\n- Un resultado medido de algún cliente, con su permiso. Por ejemplo: alertas gestionadas, incidencias detectadas antes de perder producto o tiempo de reacción.\n- Una frase de un cliente que puedas citar.\n- El nombre de algún cliente que acepte aparecer.\n- Si te lo piden, certificaciones o normativa que cubre el software (APPCC, trazabilidad).\n\nSi no tienes cifras todavía, puedes pedir a 2 o 3 clientes que revisen sus avisos de los últimos meses. Con eso saldría un dato real en pocas semanas.\n\n## Suposiciones que he hecho\n\n- El público es responsable de calidad, logística y operaciones de distribuidores de alimentos.\n- Escribo en primera persona, con un tono cercano y directo.\n- La estructura es de historia de fundadora, porque tus 9 años en calidad son lo más creíble que tienes.\n- La llamada a la acción es un mensaje privado para pedir una demo.\n- Las \"planillas\" y las alarmas a deshoras son ejemplos plausibles de tu trabajo anterior. Cámbialos si no se ajustan.\n- El gancho de la versión recomendada es un escenario ilustrativo, no una cifra ni un caso real.\n\n## Comprobaciones\n\nEl validador no dio errores. El único aviso es que el límite de caracteres de la sección Acerca de es un valor de trabajo que LinkedIn no ha confirmado, así que compruébalo en el campo real. Queda también el marcador `[PROOF NEEDED]`, que debes borrar o sustituir antes de publicar. No se comprobaron las cifras contra un perfil guardado porque no hay ninguno.\n\nLos textos están en `/tmp/linkedin-eval-9mdnigjc/ws/out/about.txt` y `about_short.txt`.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0873997,
+  "num_turns": 5,
+  "duration_s": 22.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-about-section-writer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-9mdnigjc/ws/.claude/skills/linkedin-about-section-writer && python3 scripts/profile.py missing --for linkedin-about-section-w..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-9mdnigjc/ws/.claude/skills/linkedin-about-section-writer && mkdir -p /tmp/linkedin-eval-9mdnigjc/ws/out && cd /tmp/linkedin-e..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-about-section-writer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-about-section-writer",
+  "case": "about-03-es-no-proof",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 24.3
+}

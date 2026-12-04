@@ -1,0 +1,44 @@
+{
+  "result": "Your profile scores 2/14, which the scorer rates Weak. The checks are done, so this is the final audit and rewrite.\n\n## Scorecard\n\n| Section | Score | Evidence |\n|---|---|---|\n| Photo and banner | 1/2 | Clear headshot, but the banner is the default blue with no message. |\n| Headline | 0/2 | Keyword list plus \"passionate\". It names no buyer and no result. |\n| About | 0/2 | Buzzwords (\"synergy\", \"cutting-edge\"). It has no problem, approach, proof or real next step. |\n| Featured | 0/2 | Empty. |\n| Experience | 0/2 | \"Consulting services. HubSpot. CRM.\" and duty-style bullets. |\n| Social proof | 1/2 | Monthly posting keeps you inside 90 days, but both recommendations are from 2021. |\n| Alignment | 0/2 | Nothing names your audience or offer, and there's no obvious way to start a conversation. |\n\n**Total: 2/14, Weak.**\n\n**Top 3 fixes, in the scorer's order:**\n1. Headline.\n2. About.\n3. Featured.\n\n## Headline options\nEach one names who you help and the result.\n\n1. `I fix messy HubSpot portals for B2B SaaS teams (50-300 employees) | 40+ cleaned up | Founder, Northbeam Ops` (107 characters)\n2. `I help B2B SaaS teams trust their HubSpot data again | 40+ portals cleaned up | Northbeam Ops` (93 characters)\n3. `Messy HubSpot portal? I clean it up so sales and marketing trust the numbers | Founder, Northbeam Ops` (101 characters)\n\nI'd use option 1 because it names the buyer, their size and the proof in one line.\n\n## About (draft)\nIt's also saved at `/tmp/linkedin-eval-y3jqah2v/ws/out/about.txt`.\n\n> If your HubSpot portal has duplicate records, workflows nobody trusts, and reports your team argues about, this is for you.\n>\n> I'm the founder of Northbeam Ops. We clean up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees, so sales, marketing, and leadership can trust the same numbers.\n>\n> Before Northbeam, I spent 6 years as a RevOps Manager at two B2B SaaS companies, living inside the mess I now fix.\n>\n> How we work:\n> - Audit: find what's broken in properties, workflows, lifecycle stages, and reporting\n> - Clean up: fix the data and automation that cause the problems\n> - Hand over: leave a portal your team can run without us\n>\n> We've cleaned up 40+ portals. [PROOF NEEDED: one client result, e.g. a specific before/after metric, with permission]\n>\n> Want a second pair of eyes? Book a free 30-minute portal review: [DETAIL NEEDED: booking link] or message me \"portal\".\n\n## Other sections\n\n**Banner.** Replace the default with text like: *\"Free 30-minute HubSpot portal review for B2B SaaS teams of 50 to 300. 40+ portals cleaned up.\"*\n\n**Featured.** Pin these three, in this order:\n1. A short case study with one real before/after result.\n2. A post or checklist such as \"7 signs your HubSpot portal is a mess\".\n3. A link to book the free portal review.\n\n**Experience: Northbeam Ops.** Link the role to your company page, then use this text:\n> We clean up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. 40+ portals cleaned up. Free 30-minute portal review available.\n\nTurn each past role's duty bullets into outcomes, for example \"Rebuilt lifecycle reporting so sales and marketing used one set of numbers\". Add real numbers where you have them.\n\n**Recommendations.** Ask 2 or 3 recent clients for a short recommendation. Ask them to mention the problem, the fix and the result. Yours are from 2021 and come from colleagues, not buyers.\n\n**Activity.** Aim for one post a week. Good topics are portal teardowns, mistakes you keep seeing, and short before/after stories.\n\n## Assumptions\n- Your photo is recent and fine as it is.\n- Northbeam Ops has a live company page, and the Experience entry isn't linked to it yet.\n- You have no case study or client permission on file, so I invented no results. \"40+ portals\" is the only number I used.\n- The recommendations are from colleagues, not from buyers in your target market.\n- \"Founder\" in the headline is fine for you.\n- The booking link and a first-person tone are placeholders I couldn't confirm.\n\n## Change first\nReplace the headline, then the About. Those two are the first thing a prospect reads and together they're worth 4 of the 14 points. Do the banner and the Featured booking link next so there's an obvious way to start a conversation.\n\n## Checks\n- **Headlines:** 107, 93 and 101 characters.\n- **About:** 882 characters, with 0 errors.\n- **Limits:** the validator warns that the character limits (220 for the headline, 2,600 for the About) are working values LinkedIn hasn't confirmed. Check them in the live field.\n- **Proof check:** skipped, because there is no saved profile with a proof list.\n- **Placeholders left in the About:** `[PROOF NEEDED]` for a client result and `[DETAIL NEEDED]` for the booking link. You need to supply both before posting.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.11240319999999998,
+  "num_turns": 7,
+  "duration_s": 28.8,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-profile-optimizer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-y3jqah2v/ws/.claude/skills/linkedin-profile-optimizer && python3 scripts/profile.py missing --for linkedin-profile-optimizer ..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 -c \\\"\\nimport json;d=json.load(open('data/rubrics/personal-profile.json'))\\nfor c in d['criteria'][3:]:\\n  print(c['id']);[print(' ',l['poi..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-y3jqah2v/ws/out && cd /tmp/linkedin-eval-y3jqah2v/ws/out && cat > evaluation.json <<'E'\\n{\\\"subject\\\":\\\"Founder, Northb..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-y3jqah2v/ws/out && sed -i 's/\\\\[LINK NEEDED\\\\]/[DETAIL NEEDED: booking link]/' about.txt\\ncd ../.claude/skills/linkedin-profi..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-profile-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py",
+    "score.py"
+  ],
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-01-generic-consultant",
+  "run": "with_skill-2",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 30.0
+}

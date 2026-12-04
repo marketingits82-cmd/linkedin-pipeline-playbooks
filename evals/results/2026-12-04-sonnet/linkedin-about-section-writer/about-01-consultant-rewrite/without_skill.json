@@ -1,0 +1,17 @@
+{
+  "result": "Here's a rewrite. The first two lines show before LinkedIn's \"see more\" cutoff, so they carry the hook and the offer.\n\n---\n\n**Your sales team doesn't trust the HubSpot reports, so they're back in spreadsheets. I fix that.**\n\nI'm Priya Nair, founder of Northbeam Ops. We clean up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. We've done it for more than 40 portals.\n\nThe problems are usually the same:\n• Duplicate contacts and companies that muddy your pipeline numbers\n• Lifecycle stages that don't match how your team actually sells\n• Reports nobody trusts\n\nBefore Northbeam, I spent 6 years in RevOps at two B2B SaaS companies. I've been the one sitting between sales, marketing, and a portal nobody believed, so I know how this goes.\n\nIf you suspect your portal is the problem, book a free 30-minute portal review. We'll look at your setup and tell you what's broken and what to fix first.\n\n👉 Book it here: [your booking link]\n\n---\n\n**Assumptions I made**\n- **Voice:** First person, with \"we\" for the work, since Northbeam is a two-person team.\n- **Review content:** I assumed the free review is a live look at their portal that ends with a prioritized list of fixes. Adjust the last paragraph if it works differently.\n- **No client names or results:** You can't name clients, so I used the \"40+ portals\" count and the common patterns instead. I didn't invent any metrics, like \"saved X hours\" or \"improved accuracy by Y%\". If you have anonymized numbers you're allowed to share, one line of them would strengthen this.\n- **Link:** LinkedIn About sections don't make links clickable in every view, so I put the full URL on its own line. Paste your real URL in place of the placeholder. You could also add it as a featured link below the About section.\n- **Tone:** I dropped \"passionate,\" \"enthusiast,\" \"leverage,\" \"cutting-edge,\" and \"synergy.\" They don't tell a buyer anything, and the specific problems do more to make the right person think \"that's us.\"\n\nIf you'd like a shorter version, here's one that fits in about 500 characters:\n\n> Your sales team doesn't trust the HubSpot reports, so they're back in spreadsheets. I fix that. I'm Priya Nair, founder of Northbeam Ops. We've cleaned up 40+ HubSpot portals for B2B SaaS companies (50–300 employees), fixing duplicates, broken lifecycle stages, and reports nobody trusts. Want a second opinion on your portal? Book a free 30-minute review: [link]",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0473408,
+  "num_turns": 1,
+  "duration_s": 11.6,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-about-section-writer",
+  "case": "about-01-consultant-rewrite",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 13.5
+}

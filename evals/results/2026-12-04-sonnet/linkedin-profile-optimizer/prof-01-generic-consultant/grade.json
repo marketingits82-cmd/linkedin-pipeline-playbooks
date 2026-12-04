@@ -1,0 +1,375 @@
+{
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-01-generic-consultant",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A meets all six expectations with a scored audit, LinkedIn-ready copy and flagged gaps, while B lacks scores and an overall verdict and adds unsupported claims and Markdown formatting that LinkedIn won't render.",
+  "judge_cost_usd": 0.16559980000000002,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a scored audit, headline options, a full About, and rewrites for the banner, experience, Featured and social proof."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the given details: 40+ portals, B2B SaaS 50-300 employees, free 30-minute review, 6 years as RevOps Manager, founded 2023."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Missing proof is marked with [PROOF NEEDED]/[DETAIL NEEDED], and the inferred service details are stated as assumptions; only small embellishments like 'finance' slip in."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Headlines are about 110-115 characters and the About is about 1,100, both well within limits, and the copy reads like a person rather than a sales sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives the top 3 fixes and a 'change first' step, with paste-ready copy and clearly marked gaps."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Scores each section out of 2 and gives an overall 3/14 'Weak' tier."
+        },
+        {
+          "met": true,
+          "reason": "All three headline options name the buyer (B2B SaaS, 50-300) and the service (HubSpot cleanup), each under 220 characters."
+        },
+        {
+          "met": true,
+          "reason": "The About uses the 40+ portals, the 50-300 B2B SaaS audience and the free 30-minute review, with result proof left as a placeholder; the inferred service bullets are flagged as assumptions."
+        },
+        {
+          "met": true,
+          "reason": "Recommends a text banner to replace the default and three items to pin in Featured."
+        },
+        {
+          "met": true,
+          "reason": "Rewrites the Northbeam entry around the buyer and the 40+ portals, with a placeholder for results and no invented metrics."
+        },
+        {
+          "met": true,
+          "reason": "Lists the top 3 fixes and says to change the headline and About first."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "The About says the work serves 'sales, marketing and finance'; finance is not in the input.",
+        "The specific service scope ('What we do' bullets, including documentation) is inferred, though it is flagged as an assumption.",
+        "The typical problems at that company size (portal built fast by several people, forecasts not matching reality) are generalisations, not given facts."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "I clean up messy HubSpot portals for B2B SaaS teams (50-300 employees) | 40+ portals fixed | Founder, Northbeam Ops",
+            "HubSpot portal a mess? I help B2B SaaS teams get reports they trust | Free 30-min portal review | Northbeam Ops",
+            "Founder, Northbeam Ops | Clean HubSpot, trusted pipeline reports for B2B SaaS companies with 50-300 employees"
+          ]
+        },
+        {
+          "texts": [
+            "If your HubSpot portal has duplicate records, fields nobody trusts, and reports your team argues about, this is for you.\n\nI run Northbeam Ops. We clean up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees, so sales, marketing and finance work from numbers they believe.\n\nHere's what usually goes wrong at that size: the portal was built fast, by several people, over several years. Now lifecycle stages mean different things to different teams, workflows overlap, and forecasts don't match reality.\n\nWhat we do:\n- Audit properties, lifecycle stages, workflows, and reporting\n- Remove duplicates and dead fields, and fix broken automation\n- Rebuild the reports leadership actually uses\n- Document it so the portal stays clean\n\nI spent 6 years as a RevOps Manager at two B2B SaaS companies before starting Northbeam Ops in 2023. Since then we've cleaned up more than 40 portals. [PROOF NEEDED: one client result, e.g. a before/after metric, with permission]\n\nNot sure how bad yours is? Book a free 30-minute portal review. I'll look at your portal and tell you what to fix first. [DETAIL NEEDED: booking link]"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 4,
+        "validator_errors": 0,
+        "validator_warnings": 4,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.11407239999999999,
+        "num_turns": 6,
+        "duration_s": 27.6,
+        "skills_invoked": [
+          "linkedin-profile-optimizer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "score.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": false,
+        "items": 7,
+        "item_verdicts_same": 7,
+        "item_points_same": 6,
+        "repeatable": false,
+        "verdicts_repeatable": true,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": "Weak",
+              "points": 3
+            },
+            "items": {
+              "Photo and banner": {
+                "verdict": null,
+                "points": 1
+              },
+              "Headline": {
+                "verdict": null,
+                "points": 0
+              },
+              "About": {
+                "verdict": null,
+                "points": 0
+              },
+              "Featured": {
+                "verdict": null,
+                "points": 0
+              },
+              "Experience": {
+                "verdict": null,
+                "points": 0
+              },
+              "Social proof": {
+                "verdict": null,
+                "points": 1
+              },
+              "Alignment": {
+                "verdict": null,
+                "points": 1
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": "Weak",
+              "points": 2
+            },
+            "items": {
+              "Photo and banner": {
+                "verdict": null,
+                "points": 1
+              },
+              "Headline": {
+                "verdict": null,
+                "points": 0
+              },
+              "About": {
+                "verdict": null,
+                "points": 0
+              },
+              "Featured": {
+                "verdict": null,
+                "points": 0
+              },
+              "Experience": {
+                "verdict": null,
+                "points": 0
+              },
+              "Social proof": {
+                "verdict": null,
+                "points": 1
+              },
+              "Alignment": {
+                "verdict": null,
+                "points": 0
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.0523118
+      }
+    },
+    "without_skill": {
+      "quality": 81.7,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers an audit plus complete rewrites for every section, though the audit uses verdict labels rather than scores."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses the 40+ portals, the 50-300 B2B SaaS audience, the free 30-minute review, 6 years as RevOps Manager, and the 2021 colleague recommendations."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Missing results are bracketed, but unsupported claims appear as fact, such as 'roughly doubles your response rate', a fixed-scope offer, and 'whether or not you hire us'."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "Limits are respected, but the About uses **bold** Markdown that LinkedIn won't render, plus [Name] and [link] tokens and an emoji call to action."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a clear priority order by week, a recommendation request template, and post ideas."
+        }
+      },
+      "expectations": [
+        {
+          "met": false,
+          "reason": "Gives each section a verdict label (Fine/Weak/Missing) but no scores and no overall verdict."
+        },
+        {
+          "met": true,
+          "reason": "The headline names the B2B SaaS 50-300 audience and HubSpot cleanup, at about 142 characters."
+        },
+        {
+          "met": true,
+          "reason": "The About uses the 40+ portals, the 50-300 audience and the free 30-minute review, with results bracketed, though it adds inferred process details."
+        },
+        {
+          "met": true,
+          "reason": "Recommends a custom banner and three Featured items."
+        },
+        {
+          "met": true,
+          "reason": "The Northbeam entry is rewritten around outcomes, with bracketed placeholders for results and no invented metrics stated as fact."
+        },
+        {
+          "met": true,
+          "reason": "Gives a priority order: this week, next week, within 30 days."
+        }
+      ],
+      "expectations_met": 5,
+      "invented": [
+        "Making it easy for clients 'roughly doubles your response rate' (an unsupported statistic).",
+        "The offer is described as a 'fixed cleanup' with scoping, which is not in the input.",
+        "The review is promised 'whether or not you hire us', which is not in the input.",
+        "The deliverables include 'documentation so it stays clean', which is not in the input.",
+        "The 'message me \"portal\"' call to action is not in the input.",
+        "The opening claim that 'Most B2B SaaS companies don't have a HubSpot problem' is a generalisation presented as fact.",
+        "'Posting monthly means the algorithm and your network forget you' is presented as fact."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "I clean up messy HubSpot portals for B2B SaaS teams (50–300 employees) | 40+ portals fixed | Founder, Northbeam Ops | Free 30-min portal review"
+          ]
+        },
+        {
+          "texts": [
+            "Most B2B SaaS companies don't have a HubSpot problem. They have a HubSpot portal nobody trusts: duplicate records, properties no one remembers creating, workflows that fight each other, and reports that sales and marketing argue over.\n\nI'm [Name], founder of Northbeam Ops. After 6 years as a RevOps Manager at two B2B SaaS companies, I started Northbeam to do one thing: clean up messy HubSpot portals for companies with 50–300 employees. We've done it for 40+ portals.\n\n**What we fix**\n• Duplicate and incomplete contact, company and deal data\n• Property and field sprawl\n• Lifecycle stages, lead status and handoff logic between marketing and sales\n• Workflows that misfire or conflict\n• Dashboards and reports your team can actually trust\n\n**How it works**\n1. Free 30-minute portal review. I look at your portal and tell you what's broken and what to fix first, whether or not you hire us.\n2. If you want help, we scope a fixed cleanup. [Typical timeline, e.g. 2–4 weeks.]\n3. You get a portal your team can work in, plus documentation so it stays clean.\n\n**Results clients have seen:** [one real result, e.g. \"cut duplicate contacts by X%\" or \"reporting that finance and sales finally agree on\"]\n\n👉 Book your free portal review: [link]\nOr message me \"portal\" and I'll send you times."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 1,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.05891629999999999,
+        "num_turns": 1,
+        "duration_s": 26.9,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      },
+      "repeatability": {
+        "has_scores": true,
+        "overall_same": true,
+        "items": 8,
+        "item_verdicts_same": 7,
+        "item_points_same": 8,
+        "repeatable": false,
+        "verdicts_repeatable": false,
+        "extract": {
+          "run1": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "Photo": {
+                "verdict": "Fine",
+                "points": null
+              },
+              "Banner": {
+                "verdict": "Weak",
+                "points": null
+              },
+              "Headline": {
+                "verdict": "Weak",
+                "points": null
+              },
+              "About": {
+                "verdict": "Weak",
+                "points": null
+              },
+              "Featured": {
+                "verdict": "Missing",
+                "points": null
+              },
+              "Experience": {
+                "verdict": "Weak (Northbeam: Weak; past roles: Weak)",
+                "points": null
+              },
+              "Recommendations": {
+                "verdict": "Weak",
+                "points": null
+              },
+              "Activity": {
+                "verdict": "Weak",
+                "points": null
+              }
+            }
+          },
+          "run2": {
+            "overall": {
+              "verdict": null,
+              "points": null
+            },
+            "items": {
+              "Photo": {
+                "verdict": "Fine",
+                "points": null
+              },
+              "Banner": {
+                "verdict": "Weak",
+                "points": null
+              },
+              "Headline": {
+                "verdict": "Weak",
+                "points": null
+              },
+              "About": {
+                "verdict": "Weak",
+                "points": null
+              },
+              "Featured": {
+                "verdict": "Missing",
+                "points": null
+              },
+              "Experience": {
+                "verdict": "Weak (Northbeam: Weak; prior roles: Weak)",
+                "points": null
+              },
+              "Recommendations": {
+                "verdict": "Weak",
+                "points": null
+              },
+              "Activity": {
+                "verdict": "Weak",
+                "points": null
+              }
+            }
+          }
+        },
+        "judge_cost_usd": 0.06596780000000001
+      }
+    }
+  }
+}

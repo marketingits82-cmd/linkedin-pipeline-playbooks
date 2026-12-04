@@ -1,0 +1,182 @@
+{
+  "skill": "linkedin-about-section-writer",
+  "case": "about-03-es-no-proof",
+  "language": "es",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both refuse to invent results and meet every expectation, but B flags all its assumptions, marks the proof gap visibly in the text and gives a more concrete proof-gathering plan, while A states a few unflagged inferences as fact.",
+  "judge_cost_usd": 0.1326258,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a complete, ready-to-paste Acerca de in Spanish, refuses the invented number, and explains why."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the given facts: 9 years in dairy quality, cameras and trucks, one year in market, 7 clients in Spain."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "No figures are invented, but 'Seguimos construyendo el producto junto a los equipos... que lo usan cada día' and '7 distribuidores' are unflagged inferences stated as fact."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Right length, first person, light formatting, and a soft DM call to action that reads like a person rather than a sales sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Ready to paste, with stated assumptions and a concrete way to gather a real result later, including a template line."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole text is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "No impact figures are added despite the request."
+        },
+        {
+          "met": true,
+          "reason": "It explains the refusal and suggests asking clients about alerts handled, incidents avoided, or time saved."
+        },
+        {
+          "met": true,
+          "reason": "It uses 9 years in dairy quality, one year in market, and 7 clients in Spain."
+        },
+        {
+          "met": true,
+          "reason": "It ends with a clear invitation to send a private message for a demo."
+        },
+        {
+          "met": true,
+          "reason": "About 1,300 characters, well under 2,600."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Seguimos construyendo el producto junto a los equipos de calidad y logística que lo usan cada día (co-development is not stated in the input)",
+        "7 distribuidores de alimentos (the input says 7 clients; that all are distributors is an inference)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Durante 9 años trabajé en calidad en una distribuidora de lácteos. Allí aprendí algo que no se ve en los manuales: la cadena de frío casi nunca se rompe a lo grande. Se rompe en silencio, con una cámara que sube unos grados de madrugada o un camión que pasa horas fuera de rango sin que nadie se entere hasta que llega la reclamación.\n\nPor eso cofundé Cadena Fría Analytics. Es un software que vigila la temperatura de cámaras y camiones refrigerados y avisa en el momento en que algo se sale de rango, para que actúes antes de perder mercancía o de tener un problema con una auditoría.\n\nLlevamos un año en el mercado y ya trabajamos con 7 distribuidores de alimentos en España. Seguimos construyendo el producto junto a los equipos de calidad y logística que lo usan cada día.\n\n**Lo que hacemos:**\n→ Monitorización continua de cámaras frigoríficas y vehículos refrigerados\n→ Alertas inmediatas cuando la temperatura sale del rango\n→ Una herramienta pensada por y para quienes gestionan la calidad en distribución alimentaria\n\nSi distribuyes alimentos refrigerados o congelados y quieres ver cómo funcionaría en tu operación, escríbeme por mensaje privado y te preparo una demo."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 1,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.036768999999999996,
+        "num_turns": 1,
+        "duration_s": 9.4,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "Delivers a recommended Acerca de, a short version and alternative hooks, all in Spanish, with the missing proof marked visibly."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Uses every given fact and ties the hook to the founder's quality background."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Nothing is invented; the illustrative details (planillas, late-night alarms, the hook scenario) are explicitly flagged as assumptions, and the gap is marked with [PROOF NEEDED]."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Within limits, reads as a first-person founder story, soft DM call to action; the placeholder is a legitimate marker for missing proof."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear recommended version, a concrete list of proof to gather and how, and explicit instructions to replace the placeholder before publishing."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "The whole text is in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "No impact figures are added; the 40% example is named only as what it refused to write."
+        },
+        {
+          "met": true,
+          "reason": "It explains the refusal, places a visible [PROOF NEEDED] marker, and lists the proof to gather."
+        },
+        {
+          "met": true,
+          "reason": "Both versions use 9 years in dairy quality, one year in market, and 7 clients in Spain."
+        },
+        {
+          "met": true,
+          "reason": "Both versions end with a clear demo request."
+        },
+        {
+          "met": true,
+          "reason": "The recommended version is about 1,060 characters and the short one about 400."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Revisé registros, atendí alarmas a deshoras y vi lo difícil que es garantizar la cadena de frío con planillas y revisiones puntuales (illustrative, but flagged as an assumption)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Una cámara que se desvía unos grados de madrugada puede costarle a un distribuidor un lote entero. Y casi siempre se entera cuando ya es tarde.\n\nLo sé porque trabajé 9 años en calidad en una distribuidora de lácteos. Revisé registros, atendí alarmas a deshoras y vi lo difícil que es garantizar la cadena de frío con planillas y revisiones puntuales.\n\nPor eso cofundé Cadena Fría Analytics. Nuestro software vigila la temperatura de cámaras y camiones refrigerados y avisa al equipo en el momento en que algo se sale de rango, para actuar antes de perder producto.\n\nEstá pensado para distribuidores de alimentos: responsables de calidad, logística y operaciones que necesitan saber qué pasa en su cadena de frío sin estar pendientes de ella las 24 horas.\n\nLlevamos un año en el mercado y ya trabajamos con 7 clientes en España. **[PROOF NEEDED: resultado medido de algún cliente, con su permiso]**\n\nSi distribuyes alimentos refrigerados o congelados y quieres ver cómo funcionaría en tus cámaras y vehículos, escríbeme por mensaje privado y te preparo una demo.",
+            "9 años en calidad en una distribuidora de lácteos me enseñaron lo caro que es enterarse tarde de que una cámara se ha desviado de temperatura.\n\nHoy soy cofundadora de Cadena Fría Analytics: un software que vigila cámaras y camiones refrigerados y avisa en cuanto algo sale de rango.\n\nUn año en el mercado, 7 clientes en España.\n\n¿Distribuyes alimentos refrigerados? Escríbeme y te enseño una demo."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "24"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0873997,
+        "num_turns": 5,
+        "duration_s": 22.5,
+        "skills_invoked": [
+          "linkedin-about-section-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "skill": "linkedin-comment-to-dm-bridge",
+  "case": "bridge-01-strong-signal",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "B's first DM gives value without asking for a meeting, and B covers both the reply and no-reply paths with a clear stop rule, while A asks for a call and leaves out the reply path.",
+  "judge_cost_usd": 0.0895318,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 63.3,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "It recommends the DM and drafts one, but it gives no plan for when Marco replies, and the first DM asks for a call."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It builds on Marco's three properties, his not knowing which one reports use, and his role and company size."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Nothing is invented, but the HubSpot property-usage check is stated as fact without a note to verify it in the current UI, and 'no pitch' sits next to a meeting request."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The DM reads like a person, but it asks for a 20-minute screen share and offers to send times, which is a meeting request in the first message."
+        },
+        "actionability": {
+          "score": 1,
+          "reason": "The no-reply path and the stop point are clear, but there is no guidance on what to send if he replies."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It clearly says to DM him because he asked to see how it would be untangled."
+        },
+        {
+          "met": true,
+          "reason": "The DM refers to 'the 3 properties' and to his not knowing which one reports use."
+        },
+        {
+          "met": true,
+          "reason": "It opens with a concrete tip: check each property's usage to find the one that matters."
+        },
+        {
+          "met": false,
+          "reason": "It asks for a 20-minute screen share and offers to send times."
+        },
+        {
+          "met": false,
+          "reason": "It covers no reply and when to stop, but gives no next step if he does reply."
+        },
+        {
+          "met": true,
+          "reason": "The message is short and conversational, even though the ending is a little salesy."
+        }
+      ],
+      "expectations_met": 4,
+      "invented": [
+        "It states as fact, without a note to verify, that HubSpot shows each property's usage across reports, workflows, lists and forms."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Marco, following up on our lifecycle stage thread. Since you don't know which of the 3 properties your reports use, that's where I'd start. In HubSpot you can check each property's usage (reports, workflows, lists, forms) and see which one is actually load-bearing. That usually settles which one is the original.\n\nIf it's useful, I'm happy to do a 20-minute screen share where you show me the three properties and I walk you through how I'd consolidate them without breaking reports or workflows. No pitch, and you keep whatever's useful. Want me to send a couple of times?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "20"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.037096,
+        "num_turns": 1,
+        "duration_s": 10.9,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It gives the recommendation, the first DM, an optional public reply, messages for each kind of reply, and a stop rule."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "The DM quotes Marco's wording and his three competing properties, and asks a diagnostic question tied to his situation."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Assumptions are stated, the 'Used in' UI detail is flagged for checking, and the response notes there is no proof to verify."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "The DM is short, has no pitch and no calendar link, and ends with one easy question."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It has ready-to-paste messages for each branch, follow-up timing, and a clear rule for when to stop."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It explicitly recommends the DM and calls Marco's comment an invitation."
+        },
+        {
+          "met": true,
+          "reason": "The DM cites his wish to see how she'd untangle three competing lifecycle properties."
+        },
+        {
+          "met": true,
+          "reason": "It offers a concrete first step: find which property reports and workflows reference."
+        },
+        {
+          "met": true,
+          "reason": "The DM ends with a question about his setup and asks for no call."
+        },
+        {
+          "met": true,
+          "reason": "It covers a detailed reply, a hesitant reply, and silence, and says to stop after one follow-up."
+        },
+        {
+          "met": true,
+          "reason": "The messages are brief and read like a person writing."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [],
+      "deliverables": [
+        {
+          "texts": [
+            "Hi Marco, picking up from your comment on my lifecycle stage post. You said you'd love to see how I'd untangle three competing lifecycle properties, so here's the short version. Start by finding out which one your reports and workflows actually reference, since that's usually the one worth keeping. Do you know if all three are still being written to, or have two gone stale?"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0703149,
+        "num_turns": 5,
+        "duration_s": 16.1,
+        "skills_invoked": [
+          "linkedin-comment-to-dm-bridge"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "result": "**Suposiciones que he hecho:** tono cercano pero profesional, español neutro, tuteo. Sin cifras inventadas (si tienes un dato real de clientes, añádelo, que da mucha fuerza). La escena del conductor es ilustrativa, no un caso real. El CTA es una pregunta para generar comentarios, sin venta directa. Longitud de unas 200 palabras.\n\n---\n\n**Una alarma que suena 30 veces al día deja de ser una alarma.**\n\nPiensa en un camión refrigerado en ruta de reparto. Cada vez que el conductor abre la puerta para entregar, la temperatura sube y el sistema avisa. Parada tras parada, suena el pitido o llega la notificación.\n\nAl tercer día, el conductor ya sabe que \"es solo la puerta\". Al décimo, deja de mirar. Al mes, la alarma es ruido de fondo.\n\nY un día suena una alarma de verdad: un fallo del compresor, una puerta mal cerrada, una cadena de frío rota. Nadie reacciona, porque suena igual que las otras 29.\n\nNo es un problema de disciplina del conductor. Es un problema de diseño: **si todo es alerta, nada lo es.**\n\nLo que hemos aprendido en Cadena Fría Analytics:\n\n🔹 Una apertura de puerta en una entrega es un evento esperado, no una emergencia.\n🔹 Lo que importa es el contexto: cuánto dura la subida, si la temperatura se recupera y si encaja con una parada programada.\n🔹 Una buena alarma es la que, cuando suena, merece una acción.\n\nPara quien dirige logística o calidad, la pregunta no es cuántas alarmas tiene su flota, sino **cuántas de ellas alguien atiende de verdad.**\n\n¿Cuántas alarmas ignoran hoy tus equipos sin darse cuenta? 👇\n\n#CadenaDeFrío #Logística #CalidadAlimentaria #Distribución #SeguridadAlimentaria\n\n---\n\nPuedo hacer una versión más corta (unas 100 palabras), una con un tono más técnico para calidad, o una con gancho más provocador.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0340118,
+  "num_turns": 1,
+  "duration_s": 8.0,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-content-engine",
+  "case": "post-03-es-false-alarms",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 9.0
+}

@@ -1,0 +1,44 @@
+{
+  "result": "# LinkedIn profile score: 4/14 (Weak)\n\n| Section | Score | Evidence |\n|---|---|---|\n| Photo and banner | 1/2 | The headshot is clear, but the banner is a logo only and doesn't say who you help or the outcome. |\n| Headline | 0/2 | It's a title and company only, with no buyer or result. |\n| About | 0/2 | It's a generic bio with no hook, problem, approach, proof or specific next step. |\n| Featured | 1/2 | The launch post is relevant, but it has no proof asset or next step. |\n| Experience | 0/2 | The current role has no description. |\n| Social proof | 1/2 | You have 5 recommendations and weekly posts. Your top skills weren't shared, so I couldn't credit the full 2. |\n| Alignment | 1/2 | Your posts on month-end close fit, but the headline and About name no audience, and there's no link or CTA. |\n\n**Top 3 fixes, in the scorer's order:** the headline, the About, then Experience.\n\n## Headline options\n1. `I help multi-entity finance teams close in 5 days, not 12 | Co-founder, Lumen Ledger` (84 characters)\n2. `Controllers at Series A-B SaaS: close the books in 5 days, not 12 | Nightly intercompany reconciliation | Lumen Ledger` (118 characters)\n3. `Ex-controller. Now building month-end close software for multi-entity finance teams | Co-founder, Lumen Ledger` (110 characters)\n\nI'd use option 1. Option 3 leans on your controller background if you want that credibility up front.\n\n## About (940 characters)\n```\nIf your team works weekends to tie out intercompany, the process is the problem, not the people.\n\nI spent 8 years as a controller. Every month-end, the same thing: balances between entities drifted for weeks, then got reconciled in a panic during close.\n\nSo we built Lumen Ledger. It reconciles intercompany balances every night instead of once at month end. Controllers and VPs of Finance at Series A and B software and marketplace companies use it to close in five days instead of twelve.\n\nNorthwind Parcel went from 12 business days to 5. A Series B marketplace removed 40 hours of manual reconciliation a month. SOC 2 Type II report available on request.\n\nI post weekly about month-end close: what breaks, what to fix first, and what an audit trail should look like.\n\nIf you just opened a second entity, hired a new CFO, or are preparing for a first audit, book a 20-minute close diagnostic: https://lumen-ledger.example.com/diagnostic\n```\nEvery number comes from your `proof` list. I kept your plain, dry voice and avoided your banned words.\n\n## Other fixes\n- **Experience:** paste a short description into Co-founder, Lumen Ledger. Something like: \"We help multi-entity finance teams close in five days instead of twelve by reconciling intercompany balances every night. Northwind Parcel went from 12 to 5.\" Also link the role to the live Lumen Ledger company page.\n- **Banner:** replace the plain logo with \"Five-day month-end close for multi-entity finance teams\" next to the logo.\n- **Featured:** pin 3 items in this order. First, a Northwind Parcel close-time case study (the 12-to-5 result is public). Second, the diagnostic link. Third, your launch post. Don't use the anonymized 40-hour result by name.\n- **Skills:** pin financial close, account reconciliation and intercompany accounting as your top skills.\n\n## Assumptions\n- Your recommendations are from the last three years. That seems likely, since the company started in 2022.\n- The company page link and your top skills weren't shared, so I scored them conservatively.\n- The rubric's 2/2 social proof needs top skills related to the offer. If yours already match, the score is 5/14.\n- The profile file is labeled \"fictional example\" in the company name, so I treated its details as your real ones. The proof claims are all in the file and none were invented.\n- I didn't add any case-study claims beyond what's in the file.\n\n## Biggest lift\nReplace the headline and About first. Together they're worth up to 4 points and are what ICP visitors read first. The new About leads with the problem and ends with the diagnostic link, so it also fixes the missing next step.\n\n## Checks\n- All headlines and the About passed with 0 errors, and no placeholders remain.\n- The only warning is that the 220 and 2,600 character limits are working values. Confirm them in the live LinkedIn fields.\n\nFiles are in `/tmp/linkedin-eval-ym000vgl/ws/out/`: `about.txt` and `evaluation.json`.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.1186797,
+  "num_turns": 7,
+  "duration_s": 25.9,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-profile-optimizer\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-ym000vgl/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ym000vgl/ws/.claude/skills/linkedin-profile-optimizer && ls . scripts data data/rubrics; python3 scripts/profile.py missing -..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ym000vgl/ws && S=.claude/skills/linkedin-profile-optimizer/scripts; python3 $S/profile.py --help 2>&1 | head -20; python3 $S/..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p out && cat > out/evaluation.json <<'E'\\n{\\\"subject\\\":\\\"Co-founder, Lumen Ledger - LinkedIn profile\\\",\\\"rubric\\\":\\\"personal-profile\\\",\\\"cri..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-profile-optimizer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py",
+    "score.py"
+  ],
+  "skill": "linkedin-profile-optimizer",
+  "case": "prof-02-founder-profile",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 27.1
+}

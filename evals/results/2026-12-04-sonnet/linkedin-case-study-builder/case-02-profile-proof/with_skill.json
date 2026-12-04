@@ -1,0 +1,43 @@
+{
+  "result": "Both posts are drafted and pass the validator with 0 errors and 0 warnings. I checked them against `linkedin-profile.json`, because the skill's own profile lookup didn't find it in this folder. They're saved as `northwind.txt` and `marketplace.txt` in `/tmp/linkedin-eval-nmipnfn_/ws/out/`.\n\n## Post 1: Northwind Parcel\n\n> Northwind Parcel used to close in 12 business days. Now it closes in 5.\n>\n> The team wasn't slow. Intercompany balances were reconciled once, at month end, so every close began with a pile of differences nobody had seen coming.\n>\n> The fix was changing when the work happens. Lumen Ledger reconciles intercompany balances every night. By the time month end arrives, most of the differences have already been found and cleared, and the audit trail is already there.\n>\n> Source: Northwind's close report for Q2.\n>\n> If your team works weekends to tie out intercompany, look at the process before the people.\n>\n> We run a 20-minute close diagnostic if you want a second set of eyes: https://lumen-ledger.example.com/diagnostic\n\n## Post 2: Series B marketplace (anonymized)\n\n> A Series B marketplace stopped spending 40 hours a month on manual reconciliation.\n>\n> That's about a work week of a finance team's time, every month, spent matching balances by hand.\n>\n> Reconciling once a month means everything piles up at the end. Lumen Ledger reconciles intercompany balances every night, so the matching happens as the entries are posted and not in a scramble at close.\n>\n> Result: 40 fewer hours of manual reconciliation per month, per an internal time study.\n>\n> Month end should be boring. If yours isn't, the process is the problem.\n>\n> Happy to walk through how we'd look at your close: https://lumen-ledger.example.com/diagnostic\n\n## Evidence ledger\n\n| Claim | Source | Permission | Verified on |\n|---|---|---|---|\n| Northwind cut its close from 12 to 5 business days | Customer close report, Q2 | public | 2026-11-20 |\n| A Series B marketplace removed 40 hours of manual reconciliation per month | Internal time study | anonymized | 2026-10-02 |\n| Reconciles intercompany balances nightly | Company mechanism in the profile | n/a | n/a |\n\n## Assumptions\n\n- **Length and angle:** I read \"short\" as about 650–700 characters each. Northwind is a before-and-after story. The marketplace is a single-metric proof post.\n- **Call to action:** both posts use the profile's close diagnostic link. The marketplace post words it as a softer offer to walk through their close.\n- **Voice:** plain and a little dry, using \"close\", \"reconcile\" and \"audit trail\". I avoided \"revolutionary\", \"seamless\" and \"synergy\". The \"month end should be boring\" line comes from your own example post.\n- **Northwind's problem:** \"once, at month end\" and \"a pile of differences\" are inferred from the nightly versus month-end mechanism. They aren't stated as Northwind facts in the profile.\n- **The 40 hours:** I described it as \"about a work week\" (40 hours is five 8-hour days). I didn't say who saved the time, how long the measurement ran, or what the baseline was.\n- **Fictional example:** the profile labels itself a \"fictional example\", and I wrote the posts as if the proof were real.\n\n## Permission checklist before publishing\n\n- **Northwind:** the profile says `public`, but confirm Northwind knows it's being named, since a public close report isn't the same as consent to a case study.\n- **Marketplace:** it must stay anonymous. Don't name it, and don't add details that would identify it, such as its vertical, region or exact funding date.\n- **Close report:** the Northwind post cites it. Confirm it can be cited, or delete the \"Source\" line.\n- **Time study:** it was done in-house and has no stated window or baseline. The post says \"per an internal time study\" so it doesn't overclaim.\n- **Cause and effect:** neither post says nightly reconciliation was the only cause. The 12-to-5 result and the 40 hours are reported as outcomes, not guaranteed effects. Add the Northwind measurement window (Q2, from the source) if you want it stronger.\n- **Not included:** I made no testimonial, so nothing is attributed to anyone. I didn't use the SOC 2 claim, since it doesn't fit these posts.\n\nI didn't add anything to your profile, since there's no new proof to save.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.09332130000000001,
+  "num_turns": 7,
+  "duration_s": 21.2,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-case-study-builder\"}"
+    },
+    {
+      "tool": "Read",
+      "input": "{\"file_path\": \"/tmp/linkedin-eval-nmipnfn_/ws/linkedin-profile.json\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-nmipnfn_/ws/.claude/skills/linkedin-case-study-builder && python3 scripts/profile.py locate; python3 scripts/profile.py missi..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"python3 scripts/validate.py --help | head -30\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/linkedin-eval-nmipnfn_/ws/out && cd /tmp/linkedin-eval-nmipnfn_/ws/out\\ncat > northwind.txt <<'EOF'\\nNorthwind Parcel used to close i..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-case-study-builder"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-case-study-builder",
+  "case": "case-02-profile-proof",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 22.7
+}

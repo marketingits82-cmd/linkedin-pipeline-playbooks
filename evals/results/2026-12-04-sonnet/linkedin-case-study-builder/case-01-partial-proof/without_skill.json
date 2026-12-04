@@ -1,0 +1,17 @@
+{
+  "result": "Here's the post, followed by the assumptions I made.\n\n---\n\n**Kestrel Robotics had 14 deal stages across 3 pipelines. Nobody could say which one was real.**\n\nKestrel Robotics is a 140-person B2B company. When we kicked off with them, their sales leadership estimated that about 30% of the contacts in HubSpot were duplicates. It was a gut-feel number, but nobody doubted it.\n\nThe bigger problem was that the pipeline data couldn't settle an argument. Three pipelines and 14 stages meant every forecast conversation began with \"which numbers are we using?\"\n\nWhat we did:\n\n→ Merged three pipelines into one, with 6 stages\n→ Set up dedupe rules so duplicates stop coming back\n→ Rebuilt the lifecycle stage logic so contacts move through stages for clear reasons\n→ Trained the SDR team on the new setup, because a clean CRM only stays clean if the people in it use it the same way\n\nThe results:\n\n→ 14 stages across 3 pipelines is now 6 stages in 1 pipeline\n→ Duplicates are \"way down,\" according to Kestrel's ops lead\n→ The weekly forecast meeting went from 90 minutes to 30\n\nThe meeting time is the result I like most. Those 60 minutes were never spent forecasting. They were spent reconciling data. Once the team trusted the pipeline, the meeting could be about deals again.\n\nMost HubSpot cleanups focus on the tidiness of the data. The real payoff is that people stop arguing about the data and start using it.\n\nThanks to the Kestrel team for letting us share this.\n\nIf your forecast meeting spends more time on \"which number is right?\" than on deals, let's talk.\n\n*Northbeam Ops cleans up HubSpot portals.*\n\n---\n\n**Assumptions and flags**\n\n- **I left out Tom's quote.** He hasn't approved it, so I didn't put it in the post. Once he signs off, add it above the closing line, ideally with his name and title. I also left Tom's name out of the post for now. Naming him would be a separate approval, since the client OK covers Kestrel as a company.\n- **The 30% duplicate figure is framed as an estimate.** It was Tom's guess at kickoff, not a measured number. I didn't set it against a \"before and after\" figure. If you can pull a real duplicate rate from HubSpot, that would make a much stronger stat.\n- **\"Way down\" is not quantified.** I quoted it as the ops lead's words and didn't invent a percentage.\n- **The 90 to 30 minute figure** came from Tom on a wrap-up call, so it's self-reported. I stated it as a result without a source name. You could add \"as reported by their sales leadership\" if you want to be strict.\n- **The tone is first-person plural** (\"we\"), written in a plain, practitioner voice with no hashtags. Add 2–3 if that's your style, such as #HubSpot and #RevOps.\n- **\"Three pipelines merged into one\"** assumes all three were folded into the single new pipeline, as your notes suggest.\n- **\"So contacts move through stages for clear reasons\"** is my paraphrase of rebuilding the lifecycle logic. Adjust it if the actual change was more specific.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0397392,
+  "num_turns": 1,
+  "duration_s": 12.5,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-case-study-builder",
+  "case": "case-01-partial-proof",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 13.8
+}

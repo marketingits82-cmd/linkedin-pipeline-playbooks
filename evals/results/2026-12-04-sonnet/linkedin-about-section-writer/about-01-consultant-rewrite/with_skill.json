@@ -1,0 +1,35 @@
+{
+  "result": "Here's your rewritten About section. I couldn't ask follow-up questions, so the assumptions are listed after the copy.\n\n## Recommended version (1,130 characters)\n\n> Your sales team doesn't trust HubSpot, so they're back in spreadsheets.\n>\n> That's usually the problem I get called in to fix. The portal has duplicate contacts, lifecycle stages that mean different things to sales and marketing, and reports nobody believes. Every pipeline meeting turns into an argument about whose numbers are right.\n>\n> I run Northbeam Ops, a two-person consultancy that cleans up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. In the last 2 years we've cleaned up more than 40 portals.\n>\n> Before that, I spent 6 years in RevOps at two B2B SaaS companies, so I know what a broken CRM costs a team from the inside.\n>\n> What we typically fix:\n> • Duplicate contacts and companies\n> • Lifecycle stages and sales handoff definitions\n> • Reports and dashboards your team will actually use\n>\n> The goal is a portal your sales team opens by choice and numbers leadership can take into a meeting without a disclaimer.\n>\n> Client work is confidential, so I can't name names. I'm glad to walk you through how we work.\n>\n> If this sounds like your portal, book a free 30-minute portal review: **[DETAIL NEEDED: booking link]**\n\n## Shorter version (442 characters)\n\n> Duplicate contacts. Broken lifecycle stages. Reports nobody trusts. Then sales goes back to spreadsheets.\n>\n> I run Northbeam Ops, a two-person team that cleans up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. We've done it for more than 40 portals, after I spent 6 years in RevOps at two B2B SaaS companies.\n>\n> If your team has stopped trusting the CRM, book a free 30-minute portal review: **[DETAIL NEEDED: booking link]**\n\n## Three alternative opening hooks\n1. Your sales team doesn't trust HubSpot, so they're back in spreadsheets. *(used above)*\n2. If every pipeline meeting starts with \"whose numbers are right?\", your portal is the problem.\n3. I've cleaned up more than 40 messy HubSpot portals. The pattern is almost always the same.\n\n## Proof-needed checklist\n- **Booking link:** paste your URL where the `[DETAIL NEEDED]` marker is.\n- **Optional anonymized outcome:** if you can verify one, add a line such as \"one team went from X to Y\". I didn't invent one. Possible examples are a duplicate-contact reduction, hours saved on reporting, or a team returning to HubSpot dashboards.\n- **Optional testimonial:** an unnamed quote (\"VP Sales at a 120-person SaaS company\") would work if the client approves it.\n\n## Why this structure\nI used a buyer-first, operator-style structure. Your buyer recognizes the problem in the first line, and your experience and 40+ portals back up the claim without turning the section into a resume.\n\n## Assumptions I made\n- The \"portals\" in \"40+ portals\" are HubSpot portals, and the 40+ covers your 2 years at Northbeam Ops. I wrote \"in the last 2 years\" on that basis, so tell me if it should be different.\n- \"Whose numbers are right?\" is shown as a typical situation, not a quote from a client.\n- \"We typically fix\" lists the three problems you named, plus \"sales handoff definitions\" as a natural extension of broken lifecycle stages. Cut it if that's not part of your work.\n- \"I know what a broken CRM costs a team from the inside\" is my inference from your 6 years in RevOps. Delete it if it doesn't fit.\n- Your tone is plain and direct, since you didn't supply voice samples. I dropped \"synergy\", \"cutting-edge\" and \"passionate\".\n- I kept \"Let's connect!\" out in favor of the single booking CTA.\n\n## Checks\n- No errors, but the validator couldn't check against a saved profile (none exists), so it didn't verify the numbers.\n- The 2,600-character limit it used is a working value that LinkedIn Help hasn't confirmed, and both versions are well under it. Confirm in the live field.\n- The only blocking marker is the booking link.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.08838270000000001,
+  "num_turns": 5,
+  "duration_s": 23.5,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-about-section-writer\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-ea4dbv63/ws/.claude/skills/linkedin-about-section-writer && python3 scripts/profile.py missing --for linkedin-about-section-w..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"mkdir -p /tmp/abt && cat > /tmp/abt/long.txt <<'EOF'\\nYour sales team doesn't trust HubSpot, so they're back in spreadsheets.\\n\\nThat's usually the..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-about-section-writer"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-about-section-writer",
+  "case": "about-01-consultant-rewrite",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 24.7
+}

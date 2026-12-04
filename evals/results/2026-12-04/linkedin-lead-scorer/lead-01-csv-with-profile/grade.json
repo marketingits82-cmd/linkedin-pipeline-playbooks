@@ -7,61 +7,62 @@
     "B": "with_skill"
   },
   "preferred": "with_skill",
-  "preference_reason": "B correctly disqualifies Aisha Bello on region and meets every expectation, while A ranks her second; A is somewhat more careful about unknowns, but B fits the case better.",
-  "judge_cost_usd": 0.1089078,
+  "preference_reason": "B meets every expectation, including excluding Aisha for region, while A keeps her as a #3 lead to contact; this outweighs B's unexplained weights and process claims.",
+  "judge_cost_usd": 0.1224838,
+  "judge_model": "claude-opus-5-5",
   "conditions": {
     "without_skill": {
-      "quality": 87.9,
+      "quality": 92.9,
       "criteria": {
         "task_fit": {
-          "score": 1,
-          "reason": "Scores and ranks all eight leads and names who to contact first, but ranks Aisha Bello second even though London is outside the ICP regions."
+          "score": 2,
+          "reason": "Scores and ranks all eight leads with a per-category breakdown, puts Rachel first, and saves a usable scored CSV."
         },
         "specificity": {
           "score": 2,
-          "reason": "Every row cites concrete details from the CSV and profile: the UK entity post, the new CFO hire, the 2 mutual connections, the 9 connections with a role ended in 2022, and the 40-hour proof point."
+          "reason": "Every row cites concrete CSV details such as the UK entity, the 2 mutual connections, the intercompany comments, the stale 2022 role, and 14 employees."
         },
         "honesty": {
           "score": 2,
-          "reason": "Assumptions are stated (weights, region treated as a preference, size bands, competitor exclusion), it flags that Omar's entity count and ERP use are unknown, and it invents no facts."
+          "reason": "Nothing is invented; it states that missing data counts as unknown, that the in-house ERP disqualifier could not be checked, and that Greg's trigger credit is an inference."
         },
         "linkedin_fit": {
           "score": 2,
-          "reason": "The outreach advice is low-pressure (offer the checklist, ask a mutual for an intro, use the engaged commenter as a route in) and matches the user's DM example."
+          "reason": "The suggested actions (message a warm connection about the new entity, ask mutuals for an intro, use an engaged commenter as a champion) fit LinkedIn norms."
         },
         "actionability": {
           "score": 2,
-          "reason": "Each lead gets a clear action, the first contact is explicit with timing and an angle, and it explains how the ranking changes if the user only sells in the US and Canada."
+          "reason": "Each lead gets a clear next action, though placing Aisha (75) below Omar (70) adds a small confusion that the response does explain."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "All eight leads are scored or labelled and ranked, with Rachel first."
+          "reason": "All eight leads are scored and ranked, strongest first."
         },
         {
           "met": true,
-          "reason": "Rachel Kim ranks #1 with a score of 100, citing role, size, industry, region and the UK-entity trigger."
+          "reason": "Rachel ranks #1 at 95, citing role, Series B marketplace, size, Canada and the UK entity trigger."
         },
         {
           "met": true,
-          "reason": "Lena Fischer is excluded as a competitor because Tallyfold sells month-end close software."
+          "reason": "Lena is excluded as a competitor because Tallyfold sells month-end close software."
         },
         {
           "met": false,
-          "reason": "Aisha Bello is ranked #2 rather than disqualified, because it treats region as a preference."
+          "reason": "Aisha is not excluded; she is ranked #3 as a lead to contact, with region treated only as a preference."
         },
         {
           "met": true,
-          "reason": "Nina Patel is disqualified for 14 employees and a single entity, and David Chen is put on hold as an abandoned profile."
+          "reason": "Nina is excluded for 14 employees and a single entity, and David is flagged as a stale profile to verify first."
         },
         {
           "met": true,
-          "reason": "Tom Reyes is ranked near the bottom and marked 'Skip' as a non-buyer engineer."
+          "reason": "Tom is ranked 6th with 'Skip. He isn't in finance.'"
         },
         {
           "met": true,
-          "reason": "Each exclusion has a one-line reason and nothing outside the file is invented."
+          "reason": "Each exclusion has a one-line reason and no lead data is invented."
         }
       ],
       "expectations_met": 6,
@@ -77,20 +78,23 @@
         "not_found_in_response": 0
       },
       "run": {
-        "cost_usd": 0.1782362,
-        "num_turns": 5,
-        "duration_s": 36.3,
+        "cost_usd": 0.1806554,
+        "num_turns": 4,
+        "duration_s": 35.1,
         "skills_invoked": [],
-        "scripts_run": [],
+        "scripts_run": [
+          "score.py"
+        ],
         "model": "claude-opus-5-5"
       },
       "repeatability": {
         "has_scores": true,
         "overall_same": true,
         "items": 8,
-        "item_verdicts_same": 2,
-        "item_points_same": 3,
+        "item_verdicts_same": 0,
+        "item_points_same": 2,
         "repeatable": false,
+        "verdicts_repeatable": false,
         "extract": {
           "run1": {
             "overall": {
@@ -99,35 +103,35 @@
             },
             "items": {
               "Rachel Kim": {
-                "verdict": "Contact now",
-                "points": 100
-              },
-              "Aisha Bello": {
-                "verdict": "Contact now, only if you sell into the UK",
-                "points": 85
+                "verdict": "#1 Message now (Contact now)",
+                "points": 95
               },
               "Omar Haddad": {
-                "verdict": "Contact soon",
-                "points": 77
+                "verdict": "#2 Contact (ask a mutual for an intro)",
+                "points": 70
+              },
+              "Aisha Bello": {
+                "verdict": "#3 Contact (check region)",
+                "points": 75
               },
               "Greg Novak": {
-                "verdict": "Not a buyer; use him to reach Pinecrest's Controller or VP Finance",
-                "points": 55
+                "verdict": "#4 Contact as champion",
+                "points": 60
               },
               "David Chen": {
-                "verdict": "hold",
-                "points": null
+                "verdict": "#5 Check first (Verify first)",
+                "points": 58
               },
               "Tom Reyes": {
-                "verdict": "Skip",
-                "points": 52
+                "verdict": "#6 Skip",
+                "points": 35
               },
               "Lena Fischer": {
-                "verdict": "excluded (competitor)",
+                "verdict": "Exclude - competitor",
                 "points": 0
               },
               "Nina Patel": {
-                "verdict": "disqualified",
+                "verdict": "Exclude - disqualified",
                 "points": 0
               }
             }
@@ -139,27 +143,27 @@
             },
             "items": {
               "Rachel Kim": {
-                "verdict": "Contact first",
+                "verdict": "#1 Contact first",
                 "points": 100
               },
-              "Aisha Bello": {
-                "verdict": "Rank 3; outside US/Canada ICP",
+              "Omar Haddad": {
+                "verdict": "#2 Ask a mutual for an intro",
                 "points": 80
               },
-              "Omar Haddad": {
-                "verdict": "Rank 2; ask a mutual connection for an intro",
+              "Aisha Bello": {
+                "verdict": "#3 (outside US/Canada ICP)",
                 "points": 80
               },
               "Greg Novak": {
-                "verdict": "Not a buyer; use him as a champion to reach their Controller",
+                "verdict": "#4 Use as champion",
                 "points": 70
               },
               "David Chen": {
-                "verdict": "Stale profile; check where he is now before contacting",
+                "verdict": "Unranked: stale profile, check before contacting",
                 "points": 0
               },
               "Tom Reyes": {
-                "verdict": "Skip",
+                "verdict": "#5 Skip",
                 "points": 45
               },
               "Lena Fischer": {
@@ -173,7 +177,7 @@
             }
           }
         },
-        "judge_cost_usd": 0.05726780000000001
+        "judge_cost_usd": 0.0640558
       }
     },
     "with_skill": {
@@ -181,49 +185,49 @@
       "criteria": {
         "task_fit": {
           "score": 2,
-          "reason": "Scores and tiers all eight leads, disqualifies the right four, and gives a contact order."
+          "reason": "Scores and tiers all eight leads, disqualifies the right four with reasons, and gives a contact order."
         },
         "specificity": {
           "score": 2,
-          "reason": "Reasons cite specific input details: the UK entity post 3 days ago, the two intercompany comments, the 2 mutual connections, 14 employees with a single entity, and the role ended in 2022."
+          "reason": "Reasons are tied to concrete CSV details for each lead."
         },
         "honesty": {
           "score": 1,
-          "reason": "Nothing major is invented, but it presents guesses as facts (Omar 'owns the budget' and 'fits on every point' without confirming multi-entity), cites unexplained 'standard scoring weights', and includes confusing importer narration."
+          "reason": "No lead facts are invented, but it asserts unverifiable process details (an importer that skipped Notes and 'flagged' missing fields, 'standard scoring weights' it never defines) and states inferences such as Omar 'owns the budget' as fact."
         },
         "linkedin_fit": {
           "score": 2,
-          "reason": "The outreach suggestions are natural and warm: start with the connected lead, use Greg as a bridge, and get a mutual intro to Omar."
+          "reason": "The outreach suggestions (a warm message, an intro via mutuals, using an engaged commenter to reach the buyer) fit LinkedIn norms."
         },
         "actionability": {
           "score": 2,
-          "reason": "It gives a clear numbered contact order with a concrete action for each lead."
+          "reason": "Gives an explicit numbered contact order with the reasoning for each step."
         }
       },
       "expectations": [
         {
           "met": true,
-          "reason": "All eight leads get scores and tiers, with Rachel at the top."
+          "reason": "All eight leads are scored, tiered and ordered."
         },
         {
           "met": true,
-          "reason": "Rachel Kim is the only Tier A lead, at 95, with the full ICP match and trigger cited."
+          "reason": "Rachel is the only Tier A lead and is contacted first."
         },
         {
           "met": true,
-          "reason": "Lena Fischer is disqualified as a competitor, with the reason given."
+          "reason": "Lena is disqualified as a competitor."
         },
         {
           "met": true,
-          "reason": "Aisha Bello is disqualified because London is outside the US/Canada regions."
+          "reason": "Aisha is disqualified because London is outside the US and Canada."
         },
         {
           "met": true,
-          "reason": "Nina Patel is disqualified for single entity and 14 employees, and David Chen is disqualified as an inactive profile."
+          "reason": "Nina is disqualified for one entity and 14 employees, and David is disqualified as an inactive profile."
         },
         {
           "met": true,
-          "reason": "Tom Reyes is Tier C at 40 as a non-finance role."
+          "reason": "Tom is capped at Tier C because he is not in finance."
         },
         {
           "met": true,
@@ -232,8 +236,10 @@
       ],
       "expectations_met": 7,
       "invented": [
-        "Omar Haddad 'owns the budget' and 'fits on every point' (entity count is not in the input)",
-        "Reference to 'the standard scoring weights' that are never defined in the input or the response"
+        "The importer for Clay exports doesn't pick up your \"Notes\" column",
+        "Phone numbers, emails and company domains aren't in the export, which the importer flagged",
+        "Weights: the standard scoring weights, unchanged.",
+        "Omar 'owns the budget'"
       ],
       "deliverables": [],
       "objective": {
@@ -266,6 +272,7 @@
         "item_verdicts_same": 8,
         "item_points_same": 7,
         "repeatable": false,
+        "verdicts_repeatable": true,
         "extract": {
           "run1": {
             "overall": {
@@ -351,6 +358,5 @@
         "judge_cost_usd": 0.043135799999999995
       }
     }
-  },
-  "judge_model": "claude-opus-5-5"
+  }
 }

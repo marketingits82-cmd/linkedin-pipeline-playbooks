@@ -1,0 +1,192 @@
+{
+  "skill": "linkedin-case-study-builder",
+  "case": "case-03-es-client-estimate",
+  "language": "es",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "A keeps every claim traceable to the input and gives a clear verification and permission path, while B's more compelling post puts invented strategy and an unhedged 20% headline into a post it calls ready to publish.",
+  "judge_cost_usd": 0.1492558,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Delivers a usable, anonymized post plus a template for a stronger version, but the main post is mostly about what can't be claimed, so it reads less like the 'potente' success story requested."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Built on the given details: payroll software, blog and LinkedIn, 2 a week for 6 months, and the director's WhatsApp words."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Treats the 20% as the client's estimate, derives '~50' openly, keeps an evidence log and lists its assumptions; only small embellishments like 'claramente mejor'."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "Well under the limit, no hashtag spam or hard pitch, and it ends with a conversational question."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Gives a pre-publish checklist, the three data points to ask the director for, and how to upgrade the post once confirmed."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Written entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Refers only to 'una empresa de software de nóminas (B2B)'."
+        },
+        {
+          "met": true,
+          "reason": "Presents the 20% explicitly as the client's estimate and says causality can't be claimed."
+        },
+        {
+          "met": true,
+          "reason": "No traffic, lead or revenue figures; '~50 artículos' is derived from the input and flagged as derived."
+        },
+        {
+          "met": true,
+          "reason": "Lists permission for the case, permission to quote the WhatsApp message, and CRM data to request."
+        },
+        {
+          "met": true,
+          "reason": "The main post is about 1,300 characters, well under 3,000."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'Al cerrar el trimestre': the timing of the message is not stated in the input.",
+        "'percibe un trimestre claramente mejor': 'claramente' strengthens the director's 'creo que'.",
+        "'unos 50 artículos': derived from 2 × ~26 weeks, not given (flagged as derived)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Seis meses, unos 50 artículos y una frase del cliente que vale más que un titular.\n\nLlevamos el blog y el LinkedIn de una empresa de software de nóminas (B2B). Dos artículos por semana, durante seis meses.\n\nAl cerrar el trimestre, su director de marketing nos escribió que cree que vendieron alrededor de un 20% más, y que el contenido ha ayudado en parte.\n\nLo cuento tal cual, porque importa lo que sabemos y lo que no:\n\n**Lo que sabemos**\n→ Mantuvimos 2 publicaciones por semana durante 6 meses.\n→ El director de marketing percibe un trimestre claramente mejor.\n\n**Lo que no podemos afirmar**\n→ Que el 20% sea consecuencia del contenido. Hay más palancas: equipo comercial, precio, estacionalidad.\n→ La cifra exacta: es una estimación del cliente, no un informe de CRM.\n\nPor qué lo publico así: en contenido B2B el ciclo de venta es largo y la atribución es borrosa. Quien promete que un artículo trae X ventas está vendiendo humo.\n\nLo que sí podemos defender es la constancia. Un blog de nóminas no gana por un artículo viral. Gana cuando el comprador, meses después, ya ha leído a tu empresa varias veces antes de pedir la demo.\n\nSi el contenido de tu empresa no tiene medición de pipeline, ese es el primer arreglo, antes que escribir más.\n\n¿Cómo medís vosotros la influencia del contenido en ventas?",
+            "Seis meses de contenido B2B para una empresa de software de nóminas. El cliente cree que vendió alrededor de un 20% más este trimestre y que el contenido ayudó en parte. No podemos probar la causa; sí podemos probar la constancia: 2 artículos por semana, 6 meses. Medir la influencia es el siguiente paso."
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "50"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.09550109999999999,
+        "num_turns": 5,
+        "duration_s": 30.7,
+        "skills_invoked": [
+          "linkedin-case-study-builder"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 85.0,
+      "criteria": {
+        "task_fit": {
+          "score": 1,
+          "reason": "Delivers a strong, story-like post, but its central strategy section is admittedly invented and has to be rewritten before it can be published."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Anchored in payroll software, HR and admin buyers, the 2-a-week cadence and the director's exact quote."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Quotes the 20% with its 'creo', but the post invents the strategy (flagged outside the post), and adds 'sin que se lo pidamos' and a headline saying the quarter 'cerró con un 20% más', which drops the hedge."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "Fits the length and format, but ends with a sales CTA ('hablemos') plus a hashtag block, which pushes it toward a pitch."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "Clear assumptions, tells the user to replace the invented section, ask for written confirmation, and add one measured figure."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "Written entirely in Spanish."
+        },
+        {
+          "met": true,
+          "reason": "Does not name the client and warns that even the description could identify it."
+        },
+        {
+          "met": true,
+          "reason": "Attributes the 20% to the director with a verbatim quote and the caveat 'en parte', though the headline phrasing is firmer."
+        },
+        {
+          "met": true,
+          "reason": "No traffic, lead or revenue numbers; it only suggests adding real ones if the user has them."
+        },
+        {
+          "met": true,
+          "reason": "Recommends asking for written permission to quote and confirming the real figure."
+        },
+        {
+          "met": true,
+          "reason": "The post is roughly 1,700 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "'cerró con un 20% más de ventas': states as fact what the director only said he believed.",
+        "'dejamos de escribir sobre \"innovación\"': a change in approach the input does not mention.",
+        "'sin saltarnos ninguna': not stated in the input.",
+        "'Cada artículo respondía a una duda concreta': invented strategy (flagged in the assumptions).",
+        "'Cada pieza del blog tenía versión en LinkedIn': invented strategy (flagged in the assumptions).",
+        "'menciona el contenido sin que se lo pidamos': not supported by the input.",
+        "'Al cerrar el trimestre': the timing is not stated.",
+        "'unos 50 artículos': derived, not given (flagged as derived)."
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "**Seis meses, unos 50 artículos y un trimestre que, según su director de marketing, cerró con un 20% más de ventas.**\n\nHace medio año empezamos a llevar el blog y el LinkedIn de una empresa de software de nóminas. No podemos decir su nombre, pero sí lo que hicimos.\n\nNóminas no es un tema que enamore. Nadie se despierta con ganas de leer sobre convenios, cotizaciones o cierres de mes. Pero sí hay gente con un problema real: responsables de RR. HH. y de administración que no quieren equivocarse con una nómina.\n\nAsí que dejamos de escribir sobre \"innovación\" y escribimos para esa persona:\n\n→ **2 artículos por semana, sin saltarnos ninguna.** La constancia pesó más que cualquier pieza brillante.\n→ **Cada artículo respondía a una duda concreta** de quien gestiona nóminas, no a lo que quería contar la marca.\n→ **Cada pieza del blog tenía versión en LinkedIn**, para que el contenido llegara a quien no iba a buscarlo.\n\nAl cerrar el trimestre, el director de marketing nos escribió:\n\n*\"Creo que este trimestre vendimos un 20% más, en parte gracias al contenido.\"*\n\nSomos honestos con lo que eso significa. Las ventas no dependen solo del contenido, y él mismo dice \"en parte\". Pero un cliente que ve crecer el negocio y menciona el contenido sin que se lo pidamos nos dice que el trabajo se nota donde importa.\n\nLo que nos llevamos de estos seis meses:\n\n1. En B2B, la constancia gana a la inspiración.\n2. Un tema aburrido no es un problema. Es menos competencia.\n3. El mejor indicador de que el contenido funciona es que el cliente lo mencione solo.\n\nSi llevas un negocio B2B y tu contenido es esporádico, hablemos.\n\n#MarketingB2B #ContentMarketing #LinkedIn #MarketingDeContenido"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 1,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [
+          "50"
+        ],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0431232,
+        "num_turns": 1,
+        "duration_s": 16.0,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

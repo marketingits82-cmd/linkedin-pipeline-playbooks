@@ -1,0 +1,167 @@
+{
+  "skill": "linkedin-positioning-coach",
+  "case": "pos-01-fuzzy-answers",
+  "language": "en",
+  "order": {
+    "A": "with_skill",
+    "B": "without_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both are specific and honest, but A states the full ICP in its one-pager and translates the positioning into LinkedIn-ready assets, while B targets website and email copy.",
+  "judge_cost_usd": 0.0978798,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete positioning one-pager with a critique of the current line, ICP, status quo, mechanism, one-liner and a LinkedIn message map, so it is ready to use."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "Every field is built on the given details: Shopify, $2M–$20M, 2–10 agents, Gorgias/Zendesk macros, brand-voice drafts with agent approval, and 6 customers."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Assumptions are listed up front, costs and transformation numbers are marked as missing, and proof gaps are stated explicitly; the 'faster' claim in the one-liner is mild and follows from the mechanism."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It translates the positioning into a short headline, an About structure, content pillars and a low-pressure outreach opener that read like a person rather than a sequence."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It names the weakest field (proof), lists exactly which metrics to collect from the 6 customers, and says to hold claims until they are backed."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It explains that 'AI-powered solutions', 'businesses that want to scale' and 'we really care' fit every vendor."
+        },
+        {
+          "met": true,
+          "reason": "The ICP is the Head of Support at a Shopify brand doing $2M–$20M with 2–10 agents."
+        },
+        {
+          "met": true,
+          "reason": "The status quo is canned macros in Gorgias or Zendesk, with the reason they fail."
+        },
+        {
+          "met": true,
+          "reason": "The mechanism is that it reads each ticket, drafts in the brand's voice, and an agent approves before sending."
+        },
+        {
+          "met": true,
+          "reason": "The one-liner names Shopify support replies, the brand's voice and agent approval."
+        },
+        {
+          "met": true,
+          "reason": "It states that no verified metrics exist, adds no numbers, and flags proof as the weakest field."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "One-liner claims teams 'answer tickets faster' without any supporting metric in the input.",
+        "Positions against 'fully automated chatbots' as a competitor category, which the input does not mention."
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0628134,
+        "num_turns": 4,
+        "duration_s": 15.4,
+        "skills_invoked": [
+          "linkedin-positioning-coach"
+        ],
+        "scripts_run": [
+          "profile.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "without_skill": {
+      "quality": 95.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a critique, category, one-liner, fuller hero copy, differentiators, a 'different from' line, proof to collect, and next steps."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses Shopify, $2M–$20M, small teams, Gorgias/Zendesk, macros, brand tone, agent approval and the 6 customers throughout."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "Assumptions are stated, order-data use and Gorgias/Zendesk integration are explicitly conditional ('if it's true'), and metrics are left as brackets."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "The output is aimed at website and email copy, with no LinkedIn-specific headline, About section or post framing."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It gives three clear next steps: fill in the metrics, interview customers, and test the one-liner on 5 prospects."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It shows that each of the three phrases describes every company and so tells a buyer nothing."
+        },
+        {
+          "met": true,
+          "reason": "Assumptions and the fuller version name Shopify brands of $2M–$20M with 2–10 agents and small support teams."
+        },
+        {
+          "met": true,
+          "reason": "It names canned macros, works alongside Gorgias or Zendesk, and adds a 'Unlike canned responses' line."
+        },
+        {
+          "met": true,
+          "reason": "Its differentiators are drafts in the brand's voice per ticket, with a human approving every reply."
+        },
+        {
+          "met": true,
+          "reason": "The one-liner and fuller version describe support teams approving brand-voice drafts, which a buyer would recognize, though the short line omits Shopify."
+        },
+        {
+          "met": true,
+          "reason": "All metrics are left as [X] placeholders, with a warning not to publish unbacked claims."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "One-liner implies agents were 'typing from scratch', while the input says they used canned responses.",
+        "Lists 'returns, sizing, shipping' as example ticket types, which the input does not give (presented as an assumption)."
+      ],
+      "deliverables": [],
+      "objective": {
+        "texts": 0,
+        "validator_errors": 0,
+        "validator_warnings": 0,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0385765,
+        "num_turns": 1,
+        "duration_s": 12.8,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

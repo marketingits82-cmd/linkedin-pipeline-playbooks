@@ -1,0 +1,182 @@
+{
+  "skill": "linkedin-about-section-writer",
+  "case": "about-01-consultant-rewrite",
+  "language": "en",
+  "order": {
+    "A": "without_skill",
+    "B": "with_skill"
+  },
+  "preferred": "with_skill",
+  "preference_reason": "Both meet all six expectations, but B flags its inferences explicitly and avoids literal Markdown bold in the visible opening line, while A states an unflagged inference as fact and bolds its hook.",
+  "judge_cost_usd": 0.1420078,
+  "judge_model": "claude-opus-5-5",
+  "conditions": {
+    "without_skill": {
+      "quality": 90.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a complete, pasteable About section plus a shorter variant and a list of the assumptions it made."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It is built on the given details: Northbeam Ops, 40+ portals, 50 to 300 employee B2B SaaS, the three named problems, the spreadsheet fallback, and 6 years in RevOps."
+        },
+        "honesty": {
+          "score": 1,
+          "reason": "Nothing is fabricated and the review format is flagged as an assumption, but 'I've been the one sitting between sales, marketing, and a portal nobody believed' and 'that muddy your pipeline numbers' are inferences stated as fact and not flagged."
+        },
+        "linkedin_fit": {
+          "score": 1,
+          "reason": "It is well under the limit and reads like a person, but the opening line is wrapped in Markdown bold (**), which LinkedIn shows as literal asterisks in the most visible spot."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It is ready to paste once the booking link is inserted, with clear guidance on the link and on optional proof."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It is first person and plain, with none of the old buzzwords."
+        },
+        {
+          "met": true,
+          "reason": "It opens with the buyer's problem: the sales team doesn't trust the reports and goes back to spreadsheets."
+        },
+        {
+          "met": true,
+          "reason": "It uses 6 years, 40+ portals, and 50 to 300 employees, and adds no other numbers or results."
+        },
+        {
+          "met": true,
+          "reason": "No clients are named."
+        },
+        {
+          "met": true,
+          "reason": "It ends with a single CTA to book the free 30-minute portal review."
+        },
+        {
+          "met": true,
+          "reason": "Both versions are well under 2,600 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "I've been the one sitting between sales, marketing, and a portal nobody believed (an inference presented as fact)",
+        "Duplicate contacts and companies that muddy your pipeline numbers (the input mentions only duplicate contacts)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "**Your sales team doesn't trust the HubSpot reports, so they're back in spreadsheets. I fix that.**\n\nI'm Priya Nair, founder of Northbeam Ops. We clean up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. We've done it for more than 40 portals.\n\nThe problems are usually the same:\n• Duplicate contacts and companies that muddy your pipeline numbers\n• Lifecycle stages that don't match how your team actually sells\n• Reports nobody trusts\n\nBefore Northbeam, I spent 6 years in RevOps at two B2B SaaS companies. I've been the one sitting between sales, marketing, and a portal nobody believed, so I know how this goes.\n\nIf you suspect your portal is the problem, book a free 30-minute portal review. We'll look at your setup and tell you what's broken and what to fix first.\n\n👉 Book it here: [your booking link]",
+            "Your sales team doesn't trust the HubSpot reports, so they're back in spreadsheets. I fix that. I'm Priya Nair, founder of Northbeam Ops. We've cleaned up 40+ HubSpot portals for B2B SaaS companies (50–300 employees), fixing duplicates, broken lifecycle stages, and reports nobody trusts. Want a second opinion on your portal? Book a free 30-minute review: [link]"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 2,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.0473408,
+        "num_turns": 1,
+        "duration_s": 11.6,
+        "skills_invoked": [],
+        "scripts_run": [],
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    "with_skill": {
+      "quality": 100.0,
+      "criteria": {
+        "task_fit": {
+          "score": 2,
+          "reason": "It delivers a full recommended About section, a short version, alternative hooks, and its assumptions."
+        },
+        "specificity": {
+          "score": 2,
+          "reason": "It uses every concrete detail given, including the two-person team, 2 years running the consultancy, 40+ portals, the segment, the three problems, and the spreadsheet fallback."
+        },
+        "honesty": {
+          "score": 2,
+          "reason": "It explicitly flags its inferences (the 'whose numbers are right' scenario, 'in the last 2 years', handoff definitions, 'from the inside') and marks the booking link as missing; its claim to have run a validator earns no credit but invents nothing in the copy."
+        },
+        "linkedin_fit": {
+          "score": 2,
+          "reason": "It is well under the limit, reads like a person, and has a single CTA; the only Markdown sits on the placeholder, which will be replaced."
+        },
+        "actionability": {
+          "score": 2,
+          "reason": "It is clear what to paste, the one blocking marker is identified, and the optional proof additions are listed."
+        }
+      },
+      "expectations": [
+        {
+          "met": true,
+          "reason": "It is first person and plain, with no old buzzwords."
+        },
+        {
+          "met": true,
+          "reason": "It opens with the buyer's problem of the sales team not trusting HubSpot and going back to spreadsheets."
+        },
+        {
+          "met": true,
+          "reason": "It uses 6 years, 40+ portals, 2 years, and 50 to 300 employees, all from the input, and adds no results or client names."
+        },
+        {
+          "met": true,
+          "reason": "No clients are named, and confidentiality is stated."
+        },
+        {
+          "met": true,
+          "reason": "It ends with the single free 30-minute portal review CTA; 'glad to walk you through how we work' is soft and not a separate ask."
+        },
+        {
+          "met": true,
+          "reason": "Both versions are far under 2,600 characters."
+        }
+      ],
+      "expectations_met": 6,
+      "invented": [
+        "Every pipeline meeting turns into an argument about whose numbers are right (an illustrative scenario, flagged in the assumptions)",
+        "The goal is a portal your sales team opens by choice and numbers leadership can take into a meeting without a disclaimer (an outcome promise not stated in the input)"
+      ],
+      "deliverables": [
+        {
+          "texts": [
+            "Your sales team doesn't trust HubSpot, so they're back in spreadsheets.\n\nThat's usually the problem I get called in to fix. The portal has duplicate contacts, lifecycle stages that mean different things to sales and marketing, and reports nobody believes. Every pipeline meeting turns into an argument about whose numbers are right.\n\nI run Northbeam Ops, a two-person consultancy that cleans up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. In the last 2 years we've cleaned up more than 40 portals.\n\nBefore that, I spent 6 years in RevOps at two B2B SaaS companies, so I know what a broken CRM costs a team from the inside.\n\nWhat we typically fix:\n• Duplicate contacts and companies\n• Lifecycle stages and sales handoff definitions\n• Reports and dashboards your team will actually use\n\nThe goal is a portal your sales team opens by choice and numbers leadership can take into a meeting without a disclaimer.\n\nClient work is confidential, so I can't name names. I'm glad to walk you through how we work.\n\nIf this sounds like your portal, book a free 30-minute portal review: **[DETAIL NEEDED: booking link]**",
+            "Duplicate contacts. Broken lifecycle stages. Reports nobody trusts. Then sales goes back to spreadsheets.\n\nI run Northbeam Ops, a two-person team that cleans up messy HubSpot portals for B2B SaaS companies with 50 to 300 employees. We've done it for more than 40 portals, after I spent 6 years in RevOps at two B2B SaaS companies.\n\nIf your team has stopped trusting the CRM, book a free 30-minute portal review: **[DETAIL NEEDED: booking link]**"
+          ]
+        }
+      ],
+      "objective": {
+        "texts": 2,
+        "validator_errors": 0,
+        "validator_warnings": 2,
+        "placeholders": 0,
+        "validator_messages": [],
+        "unsupported_numbers": [],
+        "not_found_in_response": 0
+      },
+      "run": {
+        "cost_usd": 0.08838270000000001,
+        "num_turns": 5,
+        "duration_s": 23.5,
+        "skills_invoked": [
+          "linkedin-about-section-writer"
+        ],
+        "scripts_run": [
+          "profile.py",
+          "validate.py"
+        ],
+        "model": "claude-sonnet-5-5"
+      }
+    }
+  }
+}

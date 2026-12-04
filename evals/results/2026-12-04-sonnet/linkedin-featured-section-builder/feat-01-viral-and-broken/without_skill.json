@@ -1,0 +1,17 @@
+{
+  "result": "**Recommended Featured order (4 items):**\n\n1. **Kestrel Robotics case study (#3).** It's your strongest proof: 14 deal stages cut to 6, and the forecast meeting cut from 90 to 30 minutes. Those are the exact problems RevOps leaders hire you to fix. The client approved it, so it's safe to publish. Lead with it.\n2. **25-point HubSpot portal health checklist (#2).** It's a low-commitment way for a buyer to engage after seeing the proof. The email gate captures leads you can follow up with.\n3. **Free 30-minute portal review booking page (#5).** This is your conversion step for buyers who are ready. It comes after the checklist because the checklist warms people up. Someone who has scored their own portal is more likely to book a review.\n4. **RevOps careers podcast (#6), optional.** This one is a judgment call. It adds credibility and a human voice, but it's aimed at people building careers, not at buyers. Include it only if you want a fourth slot filled. Put it last so it doesn't dilute the offer.\n\n**Cut:**\n\n- **Remote work burnout post (#1).** The reach is impressive, but it has nothing to do with HubSpot. Visitors who see it in Featured will get a signal about who you serve that doesn't match your positioning. The post stays on your profile and in your feed, so you don't lose it.\n- **2022 Operations Hub webinar (#4).** The link returns a 404, so a buyer who clicks it hits a dead end. It's also four years old. Remove it. If you can recover the recording or re-host it, reconsider, but it would still be dated.\n\n**Assumptions I made:**\n\n- Your goal for this section is to generate leads and bookings from RevOps and marketing ops buyers, not to maximize general visibility.\n- The Kestrel case study is public and approved to be featured, and the numbers are accurate as stated.\n- The checklist and booking page both work as of now. You said the checklist link works, and I assumed the same for the booking page.\n- The podcast is a reasonable, professional appearance. I didn't have its audience or quality details, so I treated it as modest-value.\n- You want to keep the section to a short, focused set. Three to four items is plenty, and fewer, stronger items beat a full carousel.\n\n**Quick tip:** Check that the booking page link and the checklist gate each work on mobile, since a lot of LinkedIn traffic comes from phones.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0339869,
+  "num_turns": 1,
+  "duration_s": 7.3,
+  "is_error": false,
+  "tool_calls": [],
+  "skills_invoked": [],
+  "scripts_run": [],
+  "skill": "linkedin-featured-section-builder",
+  "case": "feat-01-viral-and-broken",
+  "run": "without_skill",
+  "condition": "without_skill",
+  "exit_code": 0,
+  "wall_s": 8.4
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04-sonnet",
+  "claude_version": "2.1.336 (Claude Code)",
+  "model": "sonnet",
+  "tools": "Bash,Read,Write,Edit,Glob,Grep,Skill",
+  "prompt_suffix": {
+    "en": "\n\nI can't answer follow-up questions right now, so make reasonable assumptions and state them.",
+    "es": "\n\nAhora no puedo responder preguntas, así que haz suposiciones razonables y dilas."
+  },
+  "skills_installed_with_skill": [
+    "linkedin-about-section-writer",
+    "linkedin-case-study-builder",
+    "linkedin-comment-to-dm-bridge",
+    "linkedin-company-page-optimizer",
+    "linkedin-connection-request-writer",
+    "linkedin-content-engine",
+    "linkedin-content-repurposing-engine",
+    "linkedin-dm-writer",
+    "linkedin-featured-section-builder",
+    "linkedin-icp-finder",
+    "linkedin-lead-scorer",
+    "linkedin-positioning-coach",
+    "linkedin-profile-optimizer"
+  ],
+  "runs": 94,
+  "note": "about-01-consultant-rewrite with_skill was run again after the first attempt lost its output folder."
+}

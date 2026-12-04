@@ -1,0 +1,35 @@
+{
+  "result": "**Signal:** acknowledge only. A like says \"this was relevant to me.\" It doesn't say she has a CRM problem or wants help. She's also not a connection, so a pitch in the first DM would read as cold outreach.\n\n**Recommendation:** send a DM, but don't pitch in it. Ask one question first and bring up the audit once she shows any interest. A $2,500 ask from someone she's never spoken to will mostly get ignored. A question about her situation has a real chance of getting a reply.\n\n## Ready to send (recommended)\n\n> Hi Jenna, thanks for the like on my CRM cleanup post yesterday. Quick question, since you run marketing at a company of your size: is HubSpot data quality something your team is actively dealing with, or has it mostly been under control? Curious how it looks from the marketing side.\n\n## Alternative (if you want the offer visible today)\n\nThis one is more direct, and I'd expect a lower reply rate. It's honest that you're reaching out because of fit, not because she showed interest.\n\n> Hi Jenna, I saw you liked my CRM cleanup post, so I'll be upfront: I run a fixed-scope HubSpot audit for $2,500, and I'm messaging because your team's size seems like a fit. Not assuming it's a priority for you. If it isn't, no worries at all. Would it be useful if I sent a short example of what the audit covers?\n\n## Branches\n\n- **She engages with detail** (for example, \"yes, our lifecycle stages are a mess\"):\n  > Thanks, Jenna, that's helpful context. What's the part that bites most: duplicate contacts, lifecycle stages and lead status drifting, or reporting you can't fully trust?\n\n  Only after she describes a real problem, mention the audit and ask if a short outline of what it covers would help. Don't send a calendar link until she asks for one.\n- **She gives a short or hesitant reply** (\"we're fine for now\"):\n  > Totally fair, and thanks for the reply. If it ever becomes a priority, I'm happy to share what I look for in a HubSpot audit. Otherwise I'll leave it there.\n\n**Timing:** send it today, on a weekday morning in her time zone. If she doesn't reply, send one short follow-up after 5–7 business days, and only if you have something new to add, like a relevant post. After that, stop.\n\n**Stop rule:** stop after a clear no, after no reply to one follow-up, or if she answers and says she has no problem to solve. Don't ask for a call in the first exchange.\n\n## Assumptions\n\n- You have no prior DMs with her. If you do, tell me and I'll adjust.\n- The audit is fixed-scope at $2,500. I didn't invent deliverables, timelines, or results. Add specifics yourself if you want them.\n- Your post was on a topic she'd care about as a VP Marketing. I didn't claim she has a CRM problem.\n- Sending a DM to a non-connection works for you, either through Premium/InMail or because her settings allow it.\n- Your voice is professional and low-key. I had no profile or samples to match.\n\n**Checks:** The validator found 0 errors and 0 warnings on all four messages. It skipped the proof check because no profile was found. I haven't verified any claims about her company or role beyond what you told me.",
+  "model": "claude-sonnet-5-5",
+  "cost_usd": 0.0732854,
+  "num_turns": 5,
+  "duration_s": 17.1,
+  "is_error": false,
+  "tool_calls": [
+    {
+      "tool": "Skill",
+      "input": "{\"skill\": \"linkedin-comment-to-dm-bridge\"}"
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-utxz7l1i/ws/.claude/skills/linkedin-comment-to-dm-bridge && python3 scripts/profile.py missing --for linkedin-comment-to-dm-b..."
+    },
+    {
+      "tool": "Bash",
+      "input": "{\"command\": \"cd /tmp/linkedin-eval-utxz7l1i/ws/.claude/skills/linkedin-comment-to-dm-bridge && \\ncat > /tmp/dm1.txt <<'EOF'\\nHi Jenna, thanks for the like on my..."
+    }
+  ],
+  "skills_invoked": [
+    "linkedin-comment-to-dm-bridge"
+  ],
+  "scripts_run": [
+    "profile.py",
+    "validate.py"
+  ],
+  "skill": "linkedin-comment-to-dm-bridge",
+  "case": "bridge-02-weak-signal",
+  "run": "with_skill",
+  "condition": "with_skill",
+  "exit_code": 0,
+  "wall_s": 18.2
+}
