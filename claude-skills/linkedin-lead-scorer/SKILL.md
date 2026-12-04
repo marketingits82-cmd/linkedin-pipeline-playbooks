@@ -50,4 +50,4 @@ For a list: a table sorted high to low with columns Name, Score, Tier, Why, and 
 
 ---
 
-Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See the [NOTICE file](../../NOTICE) for attribution.

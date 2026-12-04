@@ -71,11 +71,11 @@ Create:
 - Never combine results from different customers.
 - Never write a quote the client did not say.
 - Never expose a client, employee, or commercial detail without permission.
-- Use `[CONFIRM]` for unsupported claims and `[ANONYMIZED]` for hidden identities.
+- Use `[PROOF NEEDED]` for unsupported claims and `[ANONYMIZED]` for hidden identities. See the [placeholder markers reference](../../references/placeholder-markers.md).
 - Distinguish correlation from causation.
 - State the measurement window and baseline when reporting change.
 - Remove vanity metrics when they do not support the business outcome.
 
 ---
 
-Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See the [NOTICE file](../../NOTICE) for attribution.

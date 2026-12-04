@@ -19,8 +19,8 @@ Either guide the user field by field (ask one at a time), or take a draft and cr
 4. **Unique mechanism:** unlike [alternatives], we [the different thing] so that [why it works]. This is the wedge.
 5. **Transformation:** from [before state] to [after state], ideally with a number.
 6. **Proof:** [result or metric], [named client], [credibility marker].
-7. **Category frame:** we are the [category] for [ICP], or a better [familiar thing] for [ICP].
-8. **One-liner:** we help [ICP] [achieve outcome] without [pain], by [mechanism].
+7. **Category frame:** we are the [category] for [the ICP], or a better [familiar thing] for [the ICP].
+8. **One-liner:** we help [the ICP] [achieve outcome] without [pain], by [mechanism].
 9. **Message map:** where it shows up: headline, About, content pillars, outreach opener.
 
 ## Pressure-test rules (reject these)
@@ -40,4 +40,4 @@ If the user wants, turn the one-liner into a LinkedIn headline and the problem p
 
 ---
 
-Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See the [NOTICE file](../../NOTICE) for attribution.

@@ -14,7 +14,11 @@ The reference distinguishes between:
 - Working limits that should be checked in the live LinkedIn field
 - Practical recommendations that help readability but are not platform limits
 
-Quick workflow:
+### [Placeholder Markers](placeholder-markers.md)
+
+The canonical list of markers skills leave in a draft when a fact, source, permission, or check is missing, such as `[PROOF NEEDED]`. It says which markers block delivery. Scripts read the same list from [placeholder-markers.json](placeholder-markers.json).
+
+## Quick workflow for limits
 
 1. Find the field you are writing.
 2. Check the source and last-verified date.

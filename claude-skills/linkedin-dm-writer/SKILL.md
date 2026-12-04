@@ -57,4 +57,4 @@ If the user pastes an existing conversation, first identify the stage and what t
 
 ---
 
-Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See the [NOTICE file](../../NOTICE) for attribution.
