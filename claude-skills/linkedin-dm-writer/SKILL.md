@@ -29,7 +29,7 @@ If the user pastes an existing conversation, first identify the stage and what t
 ## Frameworks (pick by stage)
 
 - **Engager opener** (they liked or commented): react to their point, ask how they handle it. No pitch.
-- **Connection note** (sending a request): say why, reference something specific, promise no pitch. Keep under ~300 characters.
+- **Connection note** (sending a request): say why, reference something specific, promise no pitch. Keep under 200 characters by default. Use up to 300 only if the user confirms their LinkedIn interface shows that limit. For dedicated connection notes, use the [LinkedIn Connection Request Writer](../linkedin-connection-request-writer/SKILL.md).
 - **Post-accept opener** (just connected): name and remove the pitch fear, ask what they are focused on.
 - **Value follow-up** (they named a problem): offer a genuinely useful resource or take, no strings.
 - **Soft ask** (after a real exchange only): propose a short, no-pitch call with a built-in out.
