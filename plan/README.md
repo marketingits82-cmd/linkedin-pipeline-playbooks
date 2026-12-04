@@ -93,7 +93,7 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 | C-62 | hecho | About y headline validados; el perfil personal se puntúa con `personal-profile.json`. El posicionamiento ofrece guardar `company` con confirmación |
 | C-63 | hecho | Notas validadas contra 200 caracteres salvo confirmación de 300; DMs, InMail y respuestas públicas validados (frases vacías, presión de venta, huecos) |
 | C-64 | hecho | Posts validados contra 3.000 caracteres; el case study builder avisa de cifras y clientes fuera de `proof` y ofrece guardar pruebas nuevas. Mejores posts por tasa de interacción si el usuario da analíticas; lector pendiente de B-41 |
-| C-65 | pendiente | |
+| C-65 | hecho | Requisitos (`python3` 3.9+), instalación con `scripts/` y `data/`, perfil (`init`, `check`, orden de búsqueda, privacidad), primera auditoría y cada script con un ejemplo ejecutable. Recorrido de persona nueva hecho en un `HOME` vacío |
 | D-50 | pendiente | |
 | D-51 | pendiente | Necesita B-41 |
 | D-52 | pendiente | Opcional |
@@ -121,7 +121,7 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 | 3 | B-11, B-21, B-22, B-23, B-24, B-30 | **Hecho** |
 | 4 | B-25 | **Hecho** |
 | 5 | C-60, C-61, C-62, C-63, C-64 | **Hecho** |
-| 6 | C-65 | Documentación de instalación y README |
+| 6 | C-65 | **Hecho** |
 | 7 | D-50, D-51, D-52 | D-52 es opcional |
 | Bloqueado | B-41 | Necesita un export real de analíticas (ver decisiones) |
 
