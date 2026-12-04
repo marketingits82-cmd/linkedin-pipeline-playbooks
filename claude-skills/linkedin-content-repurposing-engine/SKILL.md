@@ -20,6 +20,15 @@ Gather:
 
 If the source is incomplete, say what is missing. Never fill factual gaps from imagination.
 
+### Start from the shared profile
+
+Paths in this skill are relative to this skill's folder. The scripts need `python3` 3.9 or later and nothing else. If `python3` is not available, ask for the inputs as usual and say in the Checks section that the scripts were not run.
+
+1. Run `python3 scripts/profile.py missing --for linkedin-content-repurposing-engine --json`.
+2. If a profile is found, read only what you need, such as `python3 scripts/profile.py get icp` for the audience, `get voice` to match the user's vocabulary, and `get proof` for numbers that are already verified. Ask only for the inputs that are still missing.
+3. If no profile is found, offer once to create one with `python3 scripts/profile.py init` (it never overwrites a file), or continue by asking as usual.
+4. A profile with `"fictional": true` is an example, never the user's data. Only claims in the profile's `proof` list count as verified.
+
 ## Build the source map
 
 Extract and label:
@@ -74,6 +83,22 @@ For every asset, include a `Source basis` line naming the exact section, timesta
 - Vary the format and emotional angle, not the facts.
 - Use a soft CTA only when it serves the asset.
 - Flag any claim that needs confirmation before publishing.
+
+## Check before delivery
+
+Run the validator on every finished asset before showing the package, one asset at a time:
+
+```bash
+python3 scripts/validate.py --field post --file post-1.txt
+python3 scripts/validate.py --field comment --text "comment text"
+```
+
+Use `--field post` for posts, `--field comment` for comments, and no `--field` for hooks and carousel slide copy. It checks the length against the [character limits reference](data/linkedin-character-limits.json), empty phrases from the [banned phrases list](data/banned-phrases.json), unresolved [placeholder markers](data/placeholder-markers.json), and, when a profile is found, numbers and client names that are not in its proof list.
+
+- Fix every error you can: shorten, or replace a flagged phrase using its suggestion.
+- A blocking marker stays until the user supplies the fact. Deliver that text as a draft and say what it needs.
+- A number the validator cannot find in the profile proof list must still trace to the source; name it in the asset's `Source basis` line.
+- End the package with a short Checks section listing every remaining warning or blocking marker per asset. If there is nothing to report, write "Checks: passed".
 
 ## Rules
 

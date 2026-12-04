@@ -1,0 +1,13 @@
+{
+  "files": [
+    "data/banned-phrases.json",
+    "data/profile-requirements.json",
+    "data/profile.example.json",
+    "data/profile.schema.json",
+    "references/linkedin-character-limits.json",
+    "references/placeholder-markers.json",
+    "scripts/profile.py",
+    "scripts/schema_lite.py",
+    "scripts/validate.py"
+  ]
+}

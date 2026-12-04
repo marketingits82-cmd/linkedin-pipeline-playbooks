@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "profile.schema.json",
+  "title": "Shared LinkedIn skills profile",
+  "description": "One file the user fills in once so every skill can read the ICP, voice, proof, and call to action instead of asking again. Every section is optional so a partial profile is still valid; profile.py missing --for <skill> lists what a skill still needs. Validated with schema_lite.py, which supports only the keywords used here.",
+  "x-lookup-order": [
+    "The path in the LINKEDIN_PROFILE environment variable",
+    "./linkedin-profile.json in the current working directory",
+    "~/.claude/linkedin-profile.json"
+  ],
+  "x-privacy": "The user's profile never belongs in this repository. linkedin-profile.json is listed in .gitignore.",
+  "type": "object",
+  "required": ["schema_version"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "description": "Version of this schema. Increase it on breaking changes.",
+      "const": 1
+    },
+    "fictional": {
+      "description": "True only for example profiles. A real profile omits it or sets false.",
+      "type": "boolean"
+    },
+    "language": {
+      "description": "Main language of the user's LinkedIn copy. The validator uses it to pick the banned-phrases list.",
+      "enum": ["en", "es"]
+    },
+    "updated_on": {
+      "description": "Last date the user reviewed this profile.",
+      "type": "string",
+      "format": "date"
+    },
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "website": {"type": "string", "pattern": "^https?://"},
+        "offer": {"description": "What the company sells, in one sentence.", "type": "string", "minLength": 1},
+        "mechanism": {"description": "How it is different: the unique way it gets the result.", "type": "string", "minLength": 1},
+        "main_outcome": {"description": "The main result a customer gets, in the buyer's words.", "type": "string", "minLength": 1}
+      }
+    },
+    "icp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "roles": {"$ref": "#/$defs/string_list", "description": "Job titles or functions of the buyer."},
+        "company_types": {"$ref": "#/$defs/string_list", "description": "Kinds of company, such as B2B SaaS or logistics broker."},
+        "company_sizes": {"$ref": "#/$defs/string_list", "description": "Employee ranges, such as 11-50 or 51-200."},
+        "industries": {"$ref": "#/$defs/string_list"},
+        "stages": {"$ref": "#/$defs/string_list", "description": "Funding or growth stage, such as seed or Series A."},
+        "regions": {"$ref": "#/$defs/string_list"},
+        "triggers": {"$ref": "#/$defs/string_list", "description": "Events that make the buyer ready now, such as a new VP of Sales."},
+        "disqualifiers": {"$ref": "#/$defs/string_list", "description": "Conditions that rule a prospect out."}
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tone": {"description": "Two to five words, such as direct, warm, plain.", "type": "string", "minLength": 1},
+        "words_to_use": {"$ref": "#/$defs/string_list"},
+        "words_to_avoid": {"$ref": "#/$defs/string_list"},
+        "examples": {
+          "description": "Two or three pieces of text the user really wrote, so skills can match their voice.",
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"type": "string", "minLength": 1},
+              "context": {"description": "Where it came from, such as a post or a DM.", "type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "proof": {
+      "description": "Verified evidence skills may cite. Anything not listed here is treated as unverified.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "type", "source", "permission"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+          "claim": {"description": "The exact statement, with the number or name it contains.", "type": "string", "minLength": 1},
+          "type": {"enum": ["client", "metric", "testimonial", "certification"]},
+          "source": {"description": "Where someone can verify it: a URL, a document name, or a system report.", "type": "string", "minLength": 1},
+          "permission": {
+            "description": "public: may be named. anonymized: may be used without names. private: must not be published.",
+            "enum": ["public", "anonymized", "private"]
+          },
+          "verified_on": {"type": "string", "format": "date"}
+        }
+      }
+    },
+    "cta": {
+      "description": "The main action the user wants a visitor to take.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": {"description": "For example: book a 20-minute diagnostic call.", "type": "string", "minLength": 1},
+        "url": {"type": "string", "pattern": "^https?://"}
+      }
+    }
+  },
+  "$defs": {
+    "string_list": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    }
+  }
+}

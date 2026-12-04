@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "fictional": true,
+  "language": "en",
+  "updated_on": "2026-12-04",
+  "company": {
+    "name": "Lumen Ledger (fictional example)",
+    "website": "https://lumen-ledger.example.com",
+    "offer": "Month-end close software for multi-entity finance teams.",
+    "mechanism": "Reconciles intercompany balances every night instead of once at month end.",
+    "main_outcome": "Close the books in five days instead of twelve."
+  },
+  "icp": {
+    "roles": ["Controller", "VP Finance", "Head of Accounting"],
+    "company_types": ["B2B SaaS", "Marketplace"],
+    "company_sizes": ["51-200", "201-500"],
+    "industries": ["Software", "E-commerce"],
+    "stages": ["Series A", "Series B"],
+    "regions": ["United States", "Canada"],
+    "triggers": ["Opened a second legal entity", "Hired a new CFO", "Preparing for a first audit"],
+    "disqualifiers": ["Single entity", "Fewer than 20 employees", "Uses an in-house ERP"]
+  },
+  "voice": {
+    "tone": "plain, direct, a little dry",
+    "words_to_use": ["close", "reconcile", "audit trail"],
+    "words_to_avoid": ["revolutionary", "seamless", "synergy"],
+    "examples": [
+      {
+        "text": "Month end should be boring. If your team works weekends to tie out intercompany, the process is the problem, not the people.",
+        "context": "LinkedIn post (fictional)"
+      },
+      {
+        "text": "Saw your note about the second entity. That is usually when spreadsheets stop scaling. Happy to share the checklist we use, no call needed.",
+        "context": "LinkedIn DM (fictional)"
+      }
+    ]
+  },
+  "proof": [
+    {
+      "id": "close-time-northwind",
+      "claim": "Northwind Parcel (fictional) cut its close from 12 to 5 business days.",
+      "type": "metric",
+      "source": "Fictional example: customer close report, Q2",
+      "permission": "public",
+      "verified_on": "2026-11-20"
+    },
+    {
+      "id": "series-b-marketplace",
+      "claim": "A Series B marketplace removed 40 hours of manual reconciliation per month.",
+      "type": "metric",
+      "source": "Fictional example: internal time study",
+      "permission": "anonymized",
+      "verified_on": "2026-10-02"
+    },
+    {
+      "id": "soc2",
+      "claim": "SOC 2 Type II report available on request.",
+      "type": "certification",
+      "source": "Fictional example: trust center",
+      "permission": "public",
+      "verified_on": "2026-09-15"
+    }
+  ],
+  "cta": {
+    "action": "Book a 20-minute close diagnostic.",
+    "url": "https://lumen-ledger.example.com/diagnostic"
+  }
+}
