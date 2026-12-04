@@ -1,0 +1,750 @@
+{
+  "version": 1,
+  "description": "Empty phrases that weaken LinkedIn copy: unproven superlatives, filler, jargon, and sales pressure. Used by validate.py. Each entry has a suggestion for what to write instead.",
+  "matching": {
+    "flags": "Python re, case-insensitive, Unicode.",
+    "pattern": "Each entry's pattern is a regular expression matched against the text. Patterns are narrow on purpose: 'leader' alone is never flagged, only claims such as 'the leader in'.",
+    "exceptions": "Optional list of regular expressions. A match is ignored when it falls inside a match of one of its exceptions, for example 'líder de equipo' (a real job title) for the 'líder en' entry.",
+    "example": "A sentence the pattern must flag. Tests check it.",
+    "not_flagged": "Optional sentences the entry must not flag. Tests check them.",
+    "severity": "error: fix before delivery unless the user supplies proof. warning: show to the user in the Checks section.",
+    "categories": {
+      "unproven_superlative": "A claim of superiority with no evidence attached.",
+      "filler": "Words that take space without saying anything specific.",
+      "jargon": "Vague business language a buyer has to translate.",
+      "sales_pressure": "Pushy asks or urgency that cost trust, especially in a first message."
+    }
+  },
+  "phrases": {
+    "en": [
+      {
+        "id": "en-world-class",
+        "phrase": "world-class",
+        "pattern": "\\bworld\\-class\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Name the result or ranking and its source.",
+        "example": "We are a world-class agency."
+      },
+      {
+        "id": "en-best-in-class",
+        "phrase": "best-in-class",
+        "pattern": "\\bbest[- ]in[- ]class\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Say what you measured and how it compares.",
+        "example": "A best-in-class platform for finance teams."
+      },
+      {
+        "id": "en-industry-leading",
+        "phrase": "industry-leading / a leading provider",
+        "pattern": "\\b(industry|market)[- ]leading\\b|\\b(a|the)\\s+leading\\s+(provider|platform|company|agency|firm|solution|partner|vendor)s?\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Replace with a verifiable fact, such as customer count or a named ranking.",
+        "example": "We are a leading provider of payroll software.",
+        "not_flagged": [
+          "Leading a team of five taught me to delegate.",
+          "This is leading to longer sales cycles."
+        ]
+      },
+      {
+        "id": "en-leader-in",
+        "phrase": "leader in / market leader",
+        "pattern": "\\b(a|the)\\s+(global\\s+|recognized\\s+)?leader\\s+in\\b|\\bmarket\\s+leaders?\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Cite the ranking or market share, with its source, or remove it.",
+        "example": "Northwind is the leader in parcel analytics.",
+        "not_flagged": [
+          "She is the team leader in our Denver office.",
+          "Our team leader in sales asked a great question."
+        ]
+      },
+      {
+        "id": "en-cutting-edge",
+        "phrase": "cutting-edge",
+        "pattern": "\\bcutting[- ]edge\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Describe the specific capability instead.",
+        "example": "We use cutting-edge technology."
+      },
+      {
+        "id": "en-state-of-the-art",
+        "phrase": "state-of-the-art",
+        "pattern": "\\bstate[- ]of[- ]the[- ]art\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Describe what the tool actually does.",
+        "example": "A state-of-the-art reporting engine."
+      },
+      {
+        "id": "en-innovative",
+        "phrase": "innovative",
+        "pattern": "\\binnovative\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Say what is new and why it matters to the buyer.",
+        "example": "An innovative approach to hiring."
+      },
+      {
+        "id": "en-revolutionary",
+        "phrase": "revolutionary",
+        "pattern": "\\brevolutionary\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Say what changes for the buyer, with a number if you have one.",
+        "example": "Our revolutionary onboarding flow."
+      },
+      {
+        "id": "en-game-changing",
+        "phrase": "game-changing / game changer",
+        "pattern": "\\bgame[- ]chang(ing|er|ers)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "State the before and after.",
+        "example": "This feature is a game changer."
+      },
+      {
+        "id": "en-unparalleled",
+        "phrase": "unparalleled / unmatched",
+        "pattern": "\\b(unparalleled|unmatched|second to none)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Compare against a named alternative with evidence, or remove it.",
+        "example": "Unparalleled customer support."
+      },
+      {
+        "id": "en-number-one",
+        "phrase": "#1 / number one",
+        "pattern": "(?<![\\w#])#\\s?1\\b|\\bnumber[- ]one\\b|\\bno\\.\\s?1\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Name who ranked you and when, or remove it.",
+        "example": "The #1 CRM for agencies.",
+        "not_flagged": [
+          "Step #12 is optional."
+        ]
+      },
+      {
+        "id": "en-premier",
+        "phrase": "premier",
+        "pattern": "\\bpremier\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Replace with a specific credential or result.",
+        "example": "The premier partner for SaaS founders."
+      },
+      {
+        "id": "en-top-notch",
+        "phrase": "top-notch",
+        "pattern": "\\btop[- ]notch\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Say what makes it good, specifically.",
+        "example": "Top-notch service every time."
+      },
+      {
+        "id": "en-award-winning",
+        "phrase": "award-winning",
+        "pattern": "\\baward[- ]winning\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Name the award and year, or remove it. Mark [PROOF NEEDED] if unknown.",
+        "example": "An award-winning design studio."
+      },
+      {
+        "id": "en-guaranteed-results",
+        "phrase": "guaranteed results",
+        "pattern": "\\bguarantee(d)?\\s+(results|growth|leads|roi)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "State the actual guarantee terms or remove it.",
+        "example": "Guaranteed results in 30 days."
+      },
+      {
+        "id": "en-trusted-by-thousands",
+        "phrase": "trusted by thousands",
+        "pattern": "\\btrusted by (thousands|hundreds|millions)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Give the real number from a source, or name customers you have permission to name.",
+        "example": "Trusted by thousands of teams."
+      },
+      {
+        "id": "en-full-service",
+        "phrase": "full-service",
+        "pattern": "\\bfull[- ]service\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "List the two or three services that matter to this buyer.",
+        "example": "A full-service marketing agency."
+      },
+      {
+        "id": "en-one-stop-shop",
+        "phrase": "one-stop shop",
+        "pattern": "\\bone[- ]stop[- ]shop\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Name the specific jobs you handle.",
+        "example": "Your one-stop shop for growth."
+      },
+      {
+        "id": "en-end-to-end",
+        "phrase": "end-to-end",
+        "pattern": "\\bend[- ]to[- ]end\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Say which steps you cover, from what to what.",
+        "example": "End-to-end revenue operations."
+      },
+      {
+        "id": "en-seamless",
+        "phrase": "seamless / seamlessly",
+        "pattern": "\\bseamless(ly)?\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Describe the effort saved, such as setup time.",
+        "example": "A seamless integration with your stack."
+      },
+      {
+        "id": "en-synergy",
+        "phrase": "synergy",
+        "pattern": "\\bsynerg(y|ies|istic)\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Say what each side gains.",
+        "example": "Let's explore the synergy between our teams."
+      },
+      {
+        "id": "en-leverage",
+        "phrase": "leverage (as a verb)",
+        "pattern": "\\bleverag(e|es|ing|ed)\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Use use, apply, or build on.",
+        "example": "We leverage data to grow revenue.",
+        "exceptions": [
+          "\\bfinancial leverage\\b",
+          "\\bleverage ratio\\b"
+        ],
+        "not_flagged": [
+          "Our financial leverage dropped last year."
+        ]
+      },
+      {
+        "id": "en-holistic",
+        "phrase": "holistic",
+        "pattern": "\\bholistic(ally)?\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "List what is included.",
+        "example": "A holistic view of your pipeline."
+      },
+      {
+        "id": "en-ai-powered",
+        "phrase": "AI-powered",
+        "pattern": "\\bai[- ]powered\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Say what the AI does for the buyer.",
+        "example": "AI-powered prospecting for agencies."
+      },
+      {
+        "id": "en-next-generation",
+        "phrase": "next-generation",
+        "pattern": "\\bnext[- ]gen(eration)?\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Say what is different from the previous approach.",
+        "example": "A next-gen analytics suite."
+      },
+      {
+        "id": "en-move-the-needle",
+        "phrase": "move the needle",
+        "pattern": "\\bmove the needle\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Name the metric and the change.",
+        "example": "Ideas that move the needle."
+      },
+      {
+        "id": "en-thought-leader",
+        "phrase": "thought leader",
+        "pattern": "\\bthought[- ]leader(s|ship)?\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Show the idea instead of the label.",
+        "example": "Thought leader in B2B marketing."
+      },
+      {
+        "id": "en-solutions-provider",
+        "phrase": "solutions provider",
+        "pattern": "\\bsolutions? provider\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Say what you sell.",
+        "example": "A trusted solutions provider."
+      },
+      {
+        "id": "en-value-add",
+        "phrase": "value-add / add value",
+        "pattern": "\\bvalue[- ]add(ed)?\\b|\\badd(ing)? value\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Say the specific value.",
+        "example": "Happy to add value where I can."
+      },
+      {
+        "id": "en-passionate",
+        "phrase": "passionate about",
+        "pattern": "\\bpassionate (about|professional)\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Show the interest with a specific action or result.",
+        "example": "Passionate professional with 10 years of experience."
+      },
+      {
+        "id": "en-results-driven",
+        "phrase": "results-driven",
+        "pattern": "\\bresults[- ](driven|oriented)\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Replace the label with one result.",
+        "example": "Results-driven leader."
+      },
+      {
+        "id": "en-hope-finds-you-well",
+        "phrase": "I hope this message finds you well",
+        "pattern": "\\bhope (this|my) (message|email|note) finds you well\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Open with the reason you are writing.",
+        "example": "I hope this message finds you well."
+      },
+      {
+        "id": "en-just-reaching-out",
+        "phrase": "just wanted to reach out / touch base",
+        "pattern": "\\bjust (wanted to )?(reach(ing)? out|touch(ing)? base|check(ing)? in|following up)\\b|\\btouch(ing)? base\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Open with the specific reason.",
+        "example": "Just wanted to reach out about your post."
+      },
+      {
+        "id": "en-fast-paced-world",
+        "phrase": "in today's fast-paced world",
+        "pattern": "\\bin today'?s (fast[- ]paced|ever[- ]changing|digital) (world|landscape|environment)\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Cut it and start with the point.",
+        "example": "In today's fast-paced world, teams need speed."
+      },
+      {
+        "id": "en-love-your-content",
+        "phrase": "love your content",
+        "pattern": "\\b(love|loved|great) your (content|posts?)\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Reference one specific idea from their post.",
+        "example": "Love your content!"
+      },
+      {
+        "id": "en-pick-your-brain",
+        "phrase": "pick your brain",
+        "pattern": "\\bpick your brain\\b",
+        "category": "sales_pressure",
+        "severity": "error",
+        "suggestion": "Ask one specific question instead.",
+        "example": "Could I pick your brain sometime?"
+      },
+      {
+        "id": "en-quick-call",
+        "phrase": "hop on a quick call",
+        "pattern": "\\b(hop|jump) on a (quick )?call\\b|\\bquick (call|chat)\\b",
+        "category": "sales_pressure",
+        "severity": "error",
+        "suggestion": "In a first message, ask a question that can be answered in one line.",
+        "example": "Can we hop on a quick call this week?"
+      },
+      {
+        "id": "en-fifteen-minutes",
+        "phrase": "15 minutes of your time",
+        "pattern": "\\b(15|fifteen|10|ten|5|five) minutes of your time\\b",
+        "category": "sales_pressure",
+        "severity": "error",
+        "suggestion": "Earn the call after a real exchange.",
+        "example": "Do you have 15 minutes of your time this week?"
+      },
+      {
+        "id": "en-limited-time",
+        "phrase": "limited-time offer / act now",
+        "pattern": "\\blimited[- ]time (offer|deal)\\b|\\bact now\\b|\\bdon'?t miss out\\b|\\bonly \\d+ (spots|seats) left\\b",
+        "category": "sales_pressure",
+        "severity": "warning",
+        "suggestion": "Give the real deadline and reason, or drop the pressure.",
+        "example": "Act now, this is a limited-time offer."
+      }
+    ],
+    "es": [
+      {
+        "id": "es-lider-en",
+        "phrase": "líder en / líder del sector",
+        "pattern": "\\bl[ií]der(es)?\\s+(en|del|de la|de los|de las|indiscutibles?)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Cita el ranking o la cuota de mercado con su fuente, o elimínalo.",
+        "example": "Somos líderes en software de nóminas.",
+        "exceptions": [
+          "\\bl[ií]der(es)? de (equipo|proyecto|producto|ventas|tecnolog[ií]a|marketing)\\b",
+          "\\bl[ií]der t[eé]cnico\\b"
+        ],
+        "not_flagged": [
+          "Soy líder de equipo en una consultora.",
+          "Busco un líder técnico."
+        ]
+      },
+      {
+        "id": "es-empresa-lider",
+        "phrase": "empresa líder",
+        "pattern": "\\b(empresa|compa[ñn][ií]a|agencia|firma|proveedor|plataforma|marca)s?\\s+l[ií]der(es)?\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Sustitúyelo por un dato verificable.",
+        "example": "Una empresa líder en logística."
+      },
+      {
+        "id": "es-innovador",
+        "phrase": "innovador / innovadora",
+        "pattern": "\\binnovador(a|es|as)?\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Explica qué es nuevo y por qué le importa al comprador.",
+        "example": "Un enfoque innovador para contratar."
+      },
+      {
+        "id": "es-clase-mundial",
+        "phrase": "de clase mundial",
+        "pattern": "\\bde clase mundial\\b|\\bde talla mundial\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Nombra el resultado o el ranking y su fuente.",
+        "example": "Un equipo de clase mundial."
+      },
+      {
+        "id": "es-vanguardia",
+        "phrase": "de vanguardia",
+        "pattern": "\\bde vanguardia\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Describe la capacidad concreta.",
+        "example": "Tecnología de vanguardia."
+      },
+      {
+        "id": "es-ultima-generacion",
+        "phrase": "de última generación",
+        "pattern": "\\bde [uú]ltima generaci[oó]n\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Describe lo que hace la herramienta.",
+        "example": "Un motor de informes de última generación."
+      },
+      {
+        "id": "es-revolucionario",
+        "phrase": "revolucionario",
+        "pattern": "\\brevolucionari(o|a|os|as)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Di qué cambia para el comprador, con una cifra si la tienes.",
+        "example": "Nuestro revolucionario sistema de onboarding."
+      },
+      {
+        "id": "es-disruptivo",
+        "phrase": "disruptivo",
+        "pattern": "\\bdisruptiv(o|a|os|as)\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Explica qué hace distinto y contra qué alternativa.",
+        "example": "Un modelo disruptivo de ventas."
+      },
+      {
+        "id": "es-los-mejores",
+        "phrase": "los mejores del mercado",
+        "pattern": "\\b(el|la|los|las) mejor(es)? (del|de la|en el) (mercado|sector|pa[ií]s|industria)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Compara con una alternativa concreta y con evidencia, o elimínalo.",
+        "example": "Somos los mejores del mercado."
+      },
+      {
+        "id": "es-numero-uno",
+        "phrase": "número 1 / nº 1",
+        "pattern": "\\bn[uú]mero (1|uno)\\b|\\bn[º°o]\\.?\\s?1\\b|(?<![\\w#])#\\s?1\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Di quién te clasificó y cuándo, o elimínalo.",
+        "example": "El CRM número 1 para agencias.",
+        "not_flagged": [
+          "Paso número 12 del proceso."
+        ]
+      },
+      {
+        "id": "es-sin-igual",
+        "phrase": "sin igual / inigualable",
+        "pattern": "\\bsin igual\\b|\\binigualables?\\b|\\bsin precedentes\\b|\\bsin competencia\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Compara con evidencia o elimínalo.",
+        "example": "Un servicio inigualable."
+      },
+      {
+        "id": "es-referente",
+        "phrase": "referente en el sector",
+        "pattern": "\\b(un |el )?referente (en|del)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Cita quién os reconoce como referente, o elimínalo.",
+        "example": "Somos referente en el sector."
+      },
+      {
+        "id": "es-excelencia",
+        "phrase": "comprometidos con la excelencia",
+        "pattern": "\\b(comprometid(o|a|os|as)|compromiso) con la excelencia\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Di qué estándar cumplís y cómo se mide.",
+        "example": "Comprometidos con la excelencia."
+      },
+      {
+        "id": "es-maxima-calidad",
+        "phrase": "máxima calidad",
+        "pattern": "\\b(m[aá]xima|la mejor|alt[ií]sima) calidad\\b",
+        "category": "unproven_superlative",
+        "severity": "warning",
+        "suggestion": "Explica qué significa calidad aquí, con un dato.",
+        "example": "Servicios de máxima calidad."
+      },
+      {
+        "id": "es-resultados-garantizados",
+        "phrase": "resultados garantizados",
+        "pattern": "\\bresultados garantizados\\b|\\bgarantizamos (resultados|el [eé]xito)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Indica las condiciones reales de la garantía o elimínalo.",
+        "example": "Resultados garantizados en 30 días."
+      },
+      {
+        "id": "es-premiado",
+        "phrase": "galardonado / premiado",
+        "pattern": "\\b(galardonad|premiad)(o|a|os|as)\\b",
+        "category": "unproven_superlative",
+        "severity": "error",
+        "suggestion": "Nombra el premio y el año. Si no lo sabes, marca [PROOF NEEDED].",
+        "example": "Un estudio galardonado."
+      },
+      {
+        "id": "es-solucion-integral",
+        "phrase": "soluciones integrales",
+        "pattern": "\\b(soluci[oó]n|soluciones|servicio|servicios|gesti[oó]n|enfoque) integral(es)?\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Enumera los dos o tres servicios que le importan a este comprador.",
+        "example": "Ofrecemos soluciones integrales de marketing.",
+        "not_flagged": [
+          "Prefiero el pan integral."
+        ]
+      },
+      {
+        "id": "es-soluciones-360",
+        "phrase": "soluciones 360",
+        "pattern": "\\b(soluci[oó]n|soluciones|servicio|servicios|estrategia|estrategias|marketing|enfoque|visi[oó]n) 360\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Di qué pasos cubres, de qué a qué.",
+        "example": "Soluciones 360 para tu marca.",
+        "not_flagged": [
+          "Tenemos 360 clientes activos.",
+          "Hicimos una evaluación 360 del equipo."
+        ]
+      },
+      {
+        "id": "es-a-medida",
+        "phrase": "soluciones a medida",
+        "pattern": "\\bsoluciones a medida\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Explica qué adaptas y para quién.",
+        "example": "Diseñamos soluciones a medida."
+      },
+      {
+        "id": "es-llave-en-mano",
+        "phrase": "llave en mano",
+        "pattern": "\\bllave en mano\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Di qué entregas exactamente.",
+        "example": "Proyectos llave en mano."
+      },
+      {
+        "id": "es-sinergia",
+        "phrase": "sinergia",
+        "pattern": "\\bsinergias?\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Di qué gana cada parte.",
+        "example": "Buscamos sinergias entre equipos."
+      },
+      {
+        "id": "es-apalancar",
+        "phrase": "apalancar",
+        "pattern": "\\bapalanc(ar|amos|a|an|ando|ado)\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Usa usar, aplicar o aprovechar.",
+        "example": "Apalancamos los datos para crecer.",
+        "exceptions": [
+          "\\bapalancamiento financiero\\b"
+        ]
+      },
+      {
+        "id": "es-holistico",
+        "phrase": "holístico",
+        "pattern": "\\bhol[ií]stic(o|a|os|as)\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Enumera qué incluye.",
+        "example": "Una visión holística del pipeline."
+      },
+      {
+        "id": "es-valor-anadido",
+        "phrase": "aportar valor / valor añadido",
+        "pattern": "\\baportar valor\\b|\\bvalor a[ñn]adido\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Di qué valor concreto.",
+        "example": "Me encantaría aportar valor."
+      },
+      {
+        "id": "es-transformacion-digital",
+        "phrase": "transformación digital",
+        "pattern": "\\btransformaci[oó]n digital\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Di qué proceso cambia y cómo.",
+        "example": "Expertos en transformación digital."
+      },
+      {
+        "id": "es-end-to-end",
+        "phrase": "end-to-end / de principio a fin",
+        "pattern": "\\bend[- ]to[- ]end\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Di qué pasos cubres.",
+        "example": "Gestión end-to-end de campañas."
+      },
+      {
+        "id": "es-impulsado-ia",
+        "phrase": "impulsado por IA",
+        "pattern": "\\b(impulsad|potenciad)(o|a|os|as) por (la )?ia\\b",
+        "category": "jargon",
+        "severity": "warning",
+        "suggestion": "Di qué hace la IA por el comprador.",
+        "example": "Prospección impulsada por IA."
+      },
+      {
+        "id": "es-apasionado",
+        "phrase": "apasionado por",
+        "pattern": "\\bapasionad(o|a|os|as) (por|de)\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Demuestra el interés con una acción o un resultado concreto.",
+        "example": "Profesional apasionado por el marketing."
+      },
+      {
+        "id": "es-orientado-resultados",
+        "phrase": "orientado a resultados",
+        "pattern": "\\borientad(o|a|os|as) (a|al) (resultados|logro|cliente)\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Sustituye la etiqueta por un resultado.",
+        "example": "Líder orientado a resultados."
+      },
+      {
+        "id": "es-mundo-actual",
+        "phrase": "en el mundo actual",
+        "pattern": "\\ben (el|un) mundo (actual|cada vez m[aá]s|tan cambiante|digital)\\b|\\ben los tiempos que corren\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Elimínalo y empieza por la idea.",
+        "example": "En el mundo actual, la velocidad lo es todo."
+      },
+      {
+        "id": "es-espero-bien",
+        "phrase": "espero que estés bien",
+        "pattern": "\\bespero que (est[eé]s|se encuentre|este mensaje te encuentre) bien\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Empieza por el motivo del mensaje.",
+        "example": "Hola Ana, espero que estés bien."
+      },
+      {
+        "id": "es-solo-queria",
+        "phrase": "solo quería contactarte",
+        "pattern": "\\bs[oó]lo quer[ií]a (contactarte|escribirte|saludarte|presentarme|hacer seguimiento)\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Empieza por el motivo concreto.",
+        "example": "Solo quería contactarte para presentarme."
+      },
+      {
+        "id": "es-me-encanta-contenido",
+        "phrase": "me encanta tu contenido",
+        "pattern": "\\bme encanta(n)? tu(s)? (contenido|publicaciones|posts?)\\b",
+        "category": "filler",
+        "severity": "warning",
+        "suggestion": "Menciona una idea concreta de su publicación.",
+        "example": "¡Me encanta tu contenido!"
+      },
+      {
+        "id": "es-llamada-rapida",
+        "phrase": "una llamada rápida",
+        "pattern": "\\b(una )?(llamada|charla|videollamada) r[aá]pida\\b",
+        "category": "sales_pressure",
+        "severity": "error",
+        "suggestion": "En el primer mensaje, haz una pregunta que se pueda responder en una línea.",
+        "example": "¿Hacemos una llamada rápida esta semana?"
+      },
+      {
+        "id": "es-minutos-tiempo",
+        "phrase": "15 minutos de tu tiempo",
+        "pattern": "\\b(5|10|15|cinco|diez|quince) minutos de tu tiempo\\b|\\btienes (5|10|15|cinco|diez|quince) minutos\\b",
+        "category": "sales_pressure",
+        "severity": "error",
+        "suggestion": "Gánate la llamada después de una conversación real.",
+        "example": "¿Tienes 15 minutos de tu tiempo?",
+        "not_flagged": [
+          "El informe tarda 15 minutos en generarse."
+        ]
+      },
+      {
+        "id": "es-tiempo-limitado",
+        "phrase": "oferta por tiempo limitado",
+        "pattern": "\\b(oferta|promoci[oó]n) por tiempo limitado\\b|\\bno te lo pierdas\\b|\\b[uú]ltimas plazas\\b|\\bplazas limitadas\\b",
+        "category": "sales_pressure",
+        "severity": "warning",
+        "suggestion": "Da la fecha límite real y el motivo, o quita la presión.",
+        "example": "Oferta por tiempo limitado, no te lo pierdas."
+      },
+      {
+        "id": "es-cafe-virtual",
+        "phrase": "tomar un café virtual",
+        "pattern": "\\bcaf[eé] virtual\\b",
+        "category": "sales_pressure",
+        "severity": "warning",
+        "suggestion": "Propón la llamada solo después de un intercambio real.",
+        "example": "¿Te apetece tomar un café virtual?"
+      }
+    ]
+  }
+}

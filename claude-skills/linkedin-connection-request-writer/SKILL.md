@@ -20,6 +20,15 @@ Ask only for missing inputs:
 
 Do not use a detail merely because it appears on the profile. Use it only if it creates a genuine reason to connect.
 
+### Start from the shared profile
+
+Paths in this skill are relative to this skill's folder. The scripts need `python3` 3.9 or later and nothing else. If `python3` is not available, ask for the inputs as usual, count characters by hand, and say in the Checks section that the scripts were not run.
+
+1. Run `python3 scripts/profile.py missing --for linkedin-connection-request-writer --json`.
+2. If a profile is found, read only what you need, such as `python3 scripts/profile.py get voice` to match the user's voice and `get icp` for relevance. Ask only for the inputs that are still missing.
+3. If no profile is found, offer once to create one with `python3 scripts/profile.py init` (it never overwrites a file), or continue by asking as usual.
+4. A profile with `"fictional": true` is an example, never the user's data.
+
 ## Decide whether to add a note
 
 Recommend **no note** when:
@@ -41,6 +50,21 @@ Use the character limit visible in the user's current LinkedIn interface. When t
 
 LinkedIn changes product limits. Never promise that account allowances or character limits are permanent.
 
+## Check every note
+
+Run the validator on every note before showing it. The default mode is the 200-character Basic limit:
+
+```bash
+python3 scripts/validate.py --field connection_note_basic --text "the note"
+```
+
+Use `--field connection_note_premium` (300 characters) only for the expanded version, and only after the user confirms their LinkedIn interface shows that limit. Never deliver a note that fails its mode's length check. The validator counts emoji the way browser counters do, so a note that passes here is not cut.
+
+It checks empty phrases and sales pressure from the [banned phrases list](data/banned-phrases.json), unresolved [placeholder markers](data/placeholder-markers.json) and unfilled `[slots]`, and, when a profile is found, numbers and client names that are not in its proof list.
+
+- Fix every error you can: shorten, or replace a flagged phrase using its suggestion. A message with a sales-pressure error does not go out as written.
+- An unfilled slot or blocking marker stays only when the user must supply the detail. Deliver that message as a template and say what to fill in.
+
 ## Message structure
 
 Use two or three of these elements, not all of them:
@@ -59,9 +83,10 @@ Provide:
 - Recommendation: note or no note
 - Best note
 - Two alternative notes with different angles
-- Exact character count beside every note
+- Exact character count beside every note, from the validator, and the mode it was checked against
 - Personalization detail used
 - One follow-up opener for after acceptance, clearly separated from the request
+- Checks: every remaining warning or slot to fill. If there is nothing to report, write "Checks: passed".
 
 ## Quality gate
 

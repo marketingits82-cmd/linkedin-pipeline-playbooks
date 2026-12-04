@@ -18,6 +18,15 @@ Gather only what you cannot infer:
 
 If the user pastes an existing conversation, first identify the stage and what the prospect has signaled, then write the next message.
 
+### Start from the shared profile
+
+Paths in this skill are relative to this skill's folder. The scripts need `python3` 3.9 or later and nothing else. If `python3` is not available, ask for the inputs as usual, count characters by hand, and say in the Checks section that the scripts were not run.
+
+1. Run `python3 scripts/profile.py missing --for linkedin-dm-writer --json`.
+2. If a profile is found, read only what you need, such as `python3 scripts/profile.py get icp` and `get company` for relevance, `get voice` to match how the user writes, and `get cta` for the eventual soft ask. Ask only for the inputs that are still missing.
+3. If no profile is found, offer once to create one with `python3 scripts/profile.py init` (it never overwrites a file), or continue by asking as usual.
+4. A profile with `"fictional": true` is an example, never the user's data.
+
 ## Principles (non-negotiable)
 
 1. **No pitch and no time-ask in message one.** The first message opens a conversation, nothing else.
@@ -48,12 +57,30 @@ If the user pastes an existing conversation, first identify the stage and what t
 - No multi-paragraph monologues. If it scrolls, it fails.
 - No emojis or hashtags unless the user's own style clearly uses them.
 
+## Check every message
+
+Run the validator on every message option before showing it:
+
+```bash
+python3 scripts/validate.py --file message.txt
+python3 scripts/validate.py --field connection_note_basic --text "the note"
+python3 scripts/validate.py --field inmail_body --file inmail.txt
+```
+
+Use no `--field` for a regular DM (LinkedIn publishes no message limit). Use `connection_note_basic` for a connection note, and `connection_note_premium` only if the user confirmed their interface shows 300 characters. Use `inmail_subject` and `inmail_body` for InMail.
+
+It checks empty phrases and sales pressure from the [banned phrases list](data/banned-phrases.json), unresolved [placeholder markers](data/placeholder-markers.json) and unfilled `[slots]`, and, when a profile is found, numbers and client names that are not in its proof list.
+
+- Fix every error you can: shorten, or replace a flagged phrase using its suggestion. A message with a sales-pressure error does not go out as written.
+- An unfilled slot or blocking marker stays only when the user must supply the detail. Deliver that message as a template and say what to fill in.
+
 ## Output
 
 - Give 2 to 3 options per message, each labeled with its framework.
 - Keep openers short (1 to 3 sentences). Mark personalization spots in [brackets] for the user to fill with a real detail.
 - When relevant, suggest the next step or follow-up timing.
 - End with a one-line note on why the chosen angle fits this prospect.
+- Finish with Checks: the slots the user must fill and any remaining warning. If there is nothing to report, write "Checks: passed".
 
 ---
 

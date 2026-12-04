@@ -20,6 +20,15 @@ Ask for:
 
 If exact wording is unavailable, label the result as a general template instead of pretending it is personalized.
 
+### Start from the shared profile
+
+Paths in this skill are relative to this skill's folder. The scripts need `python3` 3.9 or later and nothing else. If `python3` is not available, ask for the inputs as usual, count characters by hand, and say in the Checks section that the scripts were not run.
+
+1. Run `python3 scripts/profile.py missing --for linkedin-comment-to-dm-bridge --json`.
+2. If a profile is found, read only what you need, such as `python3 scripts/profile.py get icp` and `get company` for the relevance check, and `get voice` to match the user's voice. Ask only for the inputs that are still missing.
+3. If no profile is found, offer once to create one with `python3 scripts/profile.py init` (it never overwrites a file), or continue by asking as usual.
+4. A profile with `"fictional": true` is an example, never the user's data.
+
 ## Read the signal
 
 Classify the interaction:
@@ -53,6 +62,22 @@ For a valid DM transition, produce:
 
 Keep each message focused on one job. Do not jump from public interaction to a calendar link.
 
+## Check every message
+
+Run the validator on each public reply and each DM before showing it:
+
+```bash
+python3 scripts/validate.py --field comment --text "the public reply"
+python3 scripts/validate.py --file dm.txt
+```
+
+Use `--field comment` for public replies (a working limit, so expect a warning saying it is not confirmed) and no `--field` for DMs.
+
+It checks empty phrases and sales pressure from the [banned phrases list](data/banned-phrases.json), unresolved [placeholder markers](data/placeholder-markers.json) and unfilled `[slots]`, and, when a profile is found, numbers and client names that are not in its proof list.
+
+- Fix every error you can: shorten, or replace a flagged phrase using its suggestion. A message with a sales-pressure error does not go out as written.
+- An unfilled slot or blocking marker stays only when the user must supply the detail. Deliver that message as a template and say what to fill in.
+
 ## Output format
 
 - Signal classification and evidence
@@ -60,7 +85,7 @@ Keep each message focused on one job. Do not jump from public interaction to a c
 - Ready-to-send message
 - Alternative message
 - Branches and timing
-- Risk check for assumptions, pressure, or privacy
+- Risk check for assumptions, pressure, or privacy, including every validator warning. If there is nothing to report, write "Checks: passed".
 
 ## Rules
 
