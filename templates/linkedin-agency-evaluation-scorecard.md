@@ -183,13 +183,8 @@ Why the no-hire option was rejected or selected:
 Next review date:
 ```
 
-## Related resources
-
-- [Best LinkedIn Agencies for B2B Founders](https://www.promiseclick.com/blog/best-linkedin-agencies-2026-guide)
-- [PromiseClick Playbooks](https://www.promiseclick.com/resources/playbooks)
-
 This scorecard is provider-neutral. A transparent no-hire decision is better than forcing a provider choice.
 
 ---
 
-Created by [PromiseClick](https://www.promiseclick.com). Licensed CC BY 4.0.
+Licensed CC BY 4.0. See [NOTICE](../NOTICE) for attribution.

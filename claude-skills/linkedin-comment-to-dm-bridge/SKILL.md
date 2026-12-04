@@ -73,4 +73,4 @@ Keep each message focused on one job. Do not jump from public interaction to a c
 
 ---
 
-Part of [LinkedIn Pipeline Playbooks](https://github.com/promiseclick0-eng/linkedin-pipeline-playbooks) by PromiseClick. Use the broader [LinkedIn DM Writer](../linkedin-dm-writer/SKILL.md) after a real private conversation begins. Licensed CC BY 4.0.
+Part of LinkedIn Pipeline Playbooks. Use the broader [LinkedIn DM Writer](../linkedin-dm-writer/SKILL.md) after a real private conversation begins. Licensed CC BY 4.0. See [NOTICE](../../NOTICE) for attribution.

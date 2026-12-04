@@ -32,9 +32,8 @@ These values can change without a matching LinkedIn Help update. Use them as wor
 3. Put the most useful information before any visible cutoff.
 4. Use short paragraphs for mobile reading.
 5. Confirm the final count in LinkedIn's current interface.
-6. Preview posts with the [LinkedIn Post Formatter](https://www.promiseclick.com/linkedin-free-tools/linkedin-post-formatter).
-7. Preview About copy with the [LinkedIn About Section Formatter](https://www.promiseclick.com/linkedin-free-tools/linkedin-about-section-formatter).
-8. Build concise headline options with the [LinkedIn Headline Generator](https://www.promiseclick.com/linkedin-free-tools/linkedin-headline-generator).
+6. Preview the draft on mobile and desktop before publishing.
+7. For About and headline copy, use the [About Section Writer](../claude-skills/linkedin-about-section-writer/SKILL.md) and [Profile Optimizer](../claude-skills/linkedin-profile-optimizer/SKILL.md) skills.
 
 ## Connection-note warning
 
@@ -50,4 +49,4 @@ LinkedIn Help currently has conflicting documentation about how many personalize
 
 ---
 
-Maintained by [PromiseClick](https://www.promiseclick.com). Part of [LinkedIn Pipeline Playbooks](https://github.com/promiseclick0-eng/linkedin-pipeline-playbooks). Licensed CC BY 4.0.
+Part of LinkedIn Pipeline Playbooks. Licensed CC BY 4.0. See [NOTICE](../NOTICE) for attribution.

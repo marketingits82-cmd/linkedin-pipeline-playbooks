@@ -2,8 +2,6 @@
 
 The first one or two lines of a LinkedIn post decide whether anyone reads the rest. Only those lines show before the "see more" cut, so the hook is the whole game. This pack gives you a master AI prompt plus 12 proven hook formulas, each with an example, to write hooks that stop your ideal buyer from scrolling.
 
-Made by [PromiseClick](https://www.promiseclick.com). Full guide and more playbooks: [promiseclick.com/resources/playbooks](https://www.promiseclick.com/resources/playbooks).
-
 ## How to use this pack
 
 - **With AI:** copy the master prompt below into ChatGPT or Claude, fill in the brackets, and run it. Generate 10, keep 2.
@@ -92,8 +90,8 @@ Each formula is a starting line. Swap in your specifics and keep it concrete.
 - The first 1-2 lines are all that show before "see more". Front-load the tension.
 - Specific beats clever. A real number or a named situation outperforms wordplay.
 - One idea per hook. If it needs a comma to survive, it is two hooks.
-- Preview how it actually looks before posting with the free [LinkedIn Post Preview](https://www.promiseclick.com/linkedin-free-tools/linkedin-post-preview), and format the body with the [Post Formatter](https://www.promiseclick.com/linkedin-free-tools/linkedin-post-formatter).
+- Preview how it actually looks on mobile before posting. Only the first lines show before "see more".
 
 ## License
 
-Licensed under CC BY 4.0. Use and adapt freely with credit to PromiseClick. See [LICENSE](../LICENSE).
+Licensed under CC BY 4.0. Use and adapt freely. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE).

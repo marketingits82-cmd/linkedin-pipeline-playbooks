@@ -2,8 +2,6 @@
 
 Twenty-four proven LinkedIn post structures for B2B and SaaS founders. Each is a fill-in-the-blank skeleton with an example. Copy one, swap in your specifics, and post. Written for your buyer, not the algorithm.
 
-Made by [PromiseClick](https://www.promiseclick.com). More playbooks: [promiseclick.com/resources/playbooks](https://www.promiseclick.com/resources/playbooks).
-
 **How to use:** pick the structure that fits your idea, replace the [brackets], keep the short lines and white space (they make posts skimmable on mobile), and put any external link in the first comment, not the post body.
 
 ---
@@ -382,4 +380,4 @@ Bookmark it. You will need it next time you [situation].
 
 ## License
 
-Licensed under CC BY 4.0. Use and adapt freely with credit to PromiseClick. See [LICENSE](../LICENSE).
+Licensed under CC BY 4.0. Use and adapt freely. See [LICENSE](../LICENSE) and [NOTICE](../NOTICE).

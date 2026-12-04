@@ -63,7 +63,7 @@ For every criterion, define:
 - Whether the criterion is required, weighted, or informational
 - Whether conflicting sources require review
 
-Use the [LinkedIn ICP Finder](https://www.promiseclick.com/resources/playbooks/linkedin-icp-finder-claude-skill) if the ICP is still a loose list of industries and titles.
+Use the [LinkedIn ICP Finder](../claude-skills/linkedin-icp-finder/SKILL.md) if the ICP is still a loose list of industries and titles.
 
 ## Stage 2: Source accounts first
 
@@ -144,7 +144,7 @@ Do not hide every judgment in one number.
 | Relationship context | 0-10 | Is there a real reason for a public or private interaction? |
 | Data confidence | 0-10 | How complete, current, and consistent is the evidence? |
 
-Store the reason and source beside every score. Use the [LinkedIn Lead Scorer](https://www.promiseclick.com/resources/playbooks/linkedin-lead-scorer-claude-skill) to pressure-test the model and explain disqualifiers.
+Store the reason and source beside every score. Use the [LinkedIn Lead Scorer](../claude-skills/linkedin-lead-scorer/SKILL.md) to pressure-test the model and explain disqualifiers.
 
 Suggested routing bands:
 
@@ -203,7 +203,7 @@ Every route should have:
 - Expiry date
 - Outcome
 
-Use the [LinkedIn Connection Request Writer](https://www.promiseclick.com/resources/playbooks/linkedin-connection-request-writer) before connecting, and the [LinkedIn Comment-to-DM Bridge](https://www.promiseclick.com/resources/playbooks/linkedin-comment-to-dm-bridge) when a public interaction may justify a private message.
+Use the [LinkedIn Connection Request Writer](../claude-skills/linkedin-connection-request-writer/SKILL.md) before connecting, and the [LinkedIn Comment to DM Bridge](../claude-skills/linkedin-comment-to-dm-bridge/SKILL.md) when a public interaction may justify a private message.
 
 ## Quality and cost controls
 
@@ -247,13 +247,6 @@ Change one rule at a time when possible. Record the old rule, new rule, reason, 
 - [ ] Credit and outcome reporting is active.
 - [ ] Suppression and privacy rules are documented.
 
-## Related resources
-
-- [Clay review](https://www.promiseclick.com/resources/tools/clay)
-- [LinkedIn Sales Navigator review](https://www.promiseclick.com/resources/tools/linkedin-sales-navigator)
-- [LinkedIn Pipeline Tool Stack](https://www.promiseclick.com/resources/playbooks/linkedin-pipeline-tool-stack)
-- [How to Use Clay for B2B Prospecting](https://www.promiseclick.com/blog/how-to-use-clay-guide-b2b)
-
 ---
 
-Created by [PromiseClick](https://www.promiseclick.com). Licensed CC BY 4.0.
+Licensed CC BY 4.0. See [NOTICE](../NOTICE) for attribution.
