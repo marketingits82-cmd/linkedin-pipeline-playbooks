@@ -1,0 +1,30 @@
+{
+  "last_verified": "2026-12-04",
+  "markers": [
+    {
+      "marker": "[PROOF NEEDED]",
+      "blocking": true,
+      "meaning": "A claim, metric, result, or quote has no verified source yet."
+    },
+    {
+      "marker": "[DETAIL NEEDED]",
+      "blocking": true,
+      "meaning": "A factual detail only the user knows is missing, such as a name, date, number, or URL."
+    },
+    {
+      "marker": "[PERMISSION NEEDED]",
+      "blocking": true,
+      "meaning": "The text names a client, person, logo, quote, or private detail that may not be approved for publication."
+    },
+    {
+      "marker": "[REVIEW NEEDED]",
+      "blocking": true,
+      "meaning": "Something could not be checked from here, such as an inaccessible asset, a broken link, or a value in the live LinkedIn interface."
+    },
+    {
+      "marker": "[ANONYMIZED]",
+      "blocking": false,
+      "meaning": "An identity or commercial detail was hidden on purpose. The text is ready to publish as written."
+    }
+  ]
+}

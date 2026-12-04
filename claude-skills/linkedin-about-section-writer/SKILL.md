@@ -22,6 +22,15 @@ Ask only for missing information:
 
 If the user shares a current About section, preserve useful details and their natural phrasing.
 
+### Start from the shared profile
+
+Paths in this skill are relative to this skill's folder. The scripts need `python3` 3.9 or later and nothing else. If `python3` is not available, ask for the inputs as usual and say in the Checks section that the scripts were not run.
+
+1. Run `python3 scripts/profile.py missing --for linkedin-about-section-writer --json`.
+2. If a profile is found, read only what you need, such as `python3 scripts/profile.py get icp`, `get company`, `get proof`, `get cta`, and `get voice.examples` to match the user's voice. Ask only for the inputs that are still missing.
+3. If no profile is found, offer once to create one with `python3 scripts/profile.py init` (it never overwrites a file), or continue by asking as usual.
+4. A profile with `"fictional": true` is an example, never the user's data. Only claims in the profile's `proof` list count as verified.
+
 ## Choose the right structure
 
 Use the structure that best fits the evidence:
@@ -46,6 +55,20 @@ Write the opening so it works before the reader expands the section. Then build 
 
 Use short paragraphs and intentional white space. Write in first person unless the user asks otherwise.
 
+## Check before delivery
+
+Run the validator on each complete version before showing it:
+
+```bash
+python3 scripts/validate.py --field profile_about --file about.txt
+```
+
+It checks the length against the [character limits reference](data/linkedin-character-limits.json), empty phrases such as "results-driven" from the [banned phrases list](data/banned-phrases.json), unresolved [placeholder markers](data/placeholder-markers.json), and, when a profile is found, numbers and client names that are not in its proof list. Validate each opening hook with `--field profile_about` too, to catch empty phrases.
+
+- Fix every error you can: shorten, or replace a flagged phrase using its suggestion.
+- `[PROOF NEEDED]` and `[DETAIL NEEDED]` stay until the user supplies the fact. Deliver that version as a draft and list what it needs.
+- The About limit is a working value, not confirmed by LinkedIn Help. Say so once.
+
 ## Output format
 
 Provide:
@@ -54,8 +77,9 @@ Provide:
 - One shorter version for a simpler profile
 - Three alternative opening hooks
 - A proof-needed checklist
-- Character count for each complete version
+- Character count for each complete version, from the validator
 - One sentence explaining why the recommended structure fits
+- Checks: every remaining warning or blocking marker. If there is nothing to report, write "Checks: passed".
 
 ## Quality checks
 

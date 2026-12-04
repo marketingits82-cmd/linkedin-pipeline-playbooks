@@ -1,0 +1,9 @@
+{
+  "files": [
+    "data/profile-requirements.json",
+    "data/profile.example.json",
+    "data/profile.schema.json",
+    "scripts/profile.py",
+    "scripts/schema_lite.py"
+  ]
+}

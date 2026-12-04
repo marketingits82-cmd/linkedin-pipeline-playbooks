@@ -1,0 +1,170 @@
+{
+  "id": "personal-profile",
+  "name": "LinkedIn personal profile audit",
+  "version": 1,
+  "source_skill": "linkedin-profile-optimizer",
+  "description": "Scores each section that linkedin-profile-optimizer audits, 0 to 2, for a total out of 14. Levels replace the old weak, okay, and strong labels with observable conditions. Judge the buyer and the offer against the user's profile (icp, company, and cta) when there is one. If a section was not shared, score what the evidence supports and say in the evidence that it was not shared.",
+  "criteria": [
+    {
+      "id": "photo_banner",
+      "name": "Photo and banner",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "No photo or a photo where the face is not clearly visible, and the banner is the default or a stock image with no message.",
+          "example": "A group photo cropped to a small face, over the default blue banner."
+        },
+        {
+          "points": 1,
+          "descriptor": "A clear headshot, but the banner has no message or does not say who the user helps.",
+          "example": "Good headshot; banner is a city skyline."
+        },
+        {
+          "points": 2,
+          "descriptor": "A clear, recent headshot, and the banner states who the user helps and the outcome in a few words.",
+          "example": "Banner: \"Five-day month-end close for multi-entity finance teams.\""
+        }
+      ]
+    },
+    {
+      "id": "headline",
+      "name": "Headline",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "Only a job title and company, or a list of keywords; it does not say who the user helps or what result they get.",
+          "example": "\"CEO at Lumen Ledger | SaaS | Finance | Innovation | Leadership\""
+        },
+        {
+          "points": 1,
+          "descriptor": "Names who the user helps or the result, but not both, or buries them after the title or a list of keywords.",
+          "example": "\"Founder at Lumen Ledger. Helping finance teams.\""
+        },
+        {
+          "points": 2,
+          "descriptor": "Leads with who the user helps and the result, readable at a glance, with no keyword stuffing; the mechanism is optional.",
+          "example": "\"I help multi-entity finance teams close in five days, not twelve | Founder, Lumen Ledger\""
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "name": "About",
+      "description": "Five elements: a hook in the first two lines that names the reader or problem, the problem and who it is for, the approach, proof, and one next step. First person throughout.",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "Empty, a third-person biography, or a list of duties; two or fewer of the five elements are present.",
+          "example": "\"Experienced executive with a demonstrated history of working in the software industry.\""
+        },
+        {
+          "points": 1,
+          "descriptor": "Three or four of the five elements are present, or all five but the first two lines do not hook the right reader before the see-more cut.",
+          "example": "Explains the problem and approach well but has no proof and no next step."
+        },
+        {
+          "points": 2,
+          "descriptor": "All five elements are present, the first two lines hook the right reader before the see-more cut, and it is written in the first person.",
+          "example": "Opens with \"If your team works weekends to tie out intercompany, this is for you,\" and ends with a diagnostic call link."
+        }
+      ]
+    },
+    {
+      "id": "featured",
+      "name": "Featured",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "No Featured section, or every item is off-topic for the ICP or broken.",
+          "example": "One pinned post about a team offsite."
+        },
+        {
+          "points": 1,
+          "descriptor": "At least one relevant item, but none offers proof or a clear next step.",
+          "example": "A relevant opinion post, with no case study or lead magnet."
+        },
+        {
+          "points": 2,
+          "descriptor": "Pins at least one proof asset or lead magnet that is relevant to the ICP, and at least one item ends with a clear next step.",
+          "example": "A case study with a verified result, then a checklist that ends with a diagnostic call link."
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "name": "Experience",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The current role has no description or only a list of duties, and is not linked to a company page.",
+          "example": "\"CEO. Responsible for strategy, fundraising, and team.\" with a grey company logo."
+        },
+        {
+          "points": 1,
+          "descriptor": "The current role is linked to the live company page, or its description reinforces the positioning, but not both.",
+          "example": "Linked to the company page, but the description is a list of responsibilities."
+        },
+        {
+          "points": 2,
+          "descriptor": "The current role is linked to the live company page, and its description says who the company helps, the outcome, and one proof point.",
+          "example": "\"We help multi-entity finance teams close in five days. Northwind Parcel went from 12 to 5.\""
+        }
+      ]
+    },
+    {
+      "id": "social_proof",
+      "name": "Social proof",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "No recommendations from the last three years and no post, comment, or repost visible in the last 90 days.",
+          "example": "Two recommendations from 2019; activity tab is empty."
+        },
+        {
+          "points": 1,
+          "descriptor": "Has either recent recommendations (last three years) or visible activity in the last 90 days, but not both, or the listed skills are unrelated to the offer.",
+          "example": "Posts every week but has no recommendations."
+        },
+        {
+          "points": 2,
+          "descriptor": "At least one recommendation from the last three years from someone in or near the ICP, top skills related to the offer, and visible activity in the last 30 days.",
+          "example": "A Controller's recommendation from last year, top skills in financial close, and posts this month."
+        }
+      ]
+    },
+    {
+      "id": "alignment",
+      "name": "Alignment",
+      "max_points": 2,
+      "levels": [
+        {
+          "points": 0,
+          "descriptor": "The headline, About, and recent posts point to different audiences or offers, and there is no visible way to start a conversation.",
+          "example": "Headline about leadership coaching, About about close software, no contact link."
+        },
+        {
+          "points": 1,
+          "descriptor": "Headline, About, and posts agree on the audience and offer, but there is no obvious way to start a conversation, or the posts drift to other topics.",
+          "example": "Consistent positioning, but no link, CTA, or invitation to message anywhere."
+        },
+        {
+          "points": 2,
+          "descriptor": "Headline, About, Featured, and recent posts name the same audience and offer, and there is one obvious way to start a conversation.",
+          "example": "Every section talks about the five-day close, and About and Featured both point to the diagnostic call."
+        }
+      ]
+    }
+  ],
+  "tiers": [
+    {"name": "Strong", "min_percent": 78, "meaning": "11 to 14 points. Fix the remaining gaps and keep it current."},
+    {"name": "Okay", "min_percent": 50, "meaning": "7 to 10 points. Fix the top three gaps before driving outreach to the profile."},
+    {"name": "Weak", "min_percent": 0, "meaning": "0 to 6 points. Rewrite the headline and About first."}
+  ],
+  "fix_priority": ["headline", "about", "featured", "alignment", "photo_banner", "experience", "social_proof"]
+}

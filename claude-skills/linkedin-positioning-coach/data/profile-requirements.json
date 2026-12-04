@@ -1,0 +1,57 @@
+{
+  "description": "Profile fields each skill uses. required: the skill asks the user for these when they are missing. recommended: the skill works without them but does better with them. Paths use dots, as in profile.py get. Read by profile.py missing --for <skill>.",
+  "skills": {
+    "linkedin-about-section-writer": {
+      "required": ["icp.roles", "company.offer", "company.main_outcome", "cta.action"],
+      "recommended": ["company.mechanism", "icp.triggers", "proof", "voice.tone", "voice.examples"]
+    },
+    "linkedin-case-study-builder": {
+      "required": ["proof"],
+      "recommended": ["icp.roles", "company.offer", "cta.action", "voice.tone"]
+    },
+    "linkedin-comment-to-dm-bridge": {
+      "required": ["icp.roles", "company.offer"],
+      "recommended": ["voice.tone", "voice.examples", "cta.action"]
+    },
+    "linkedin-company-page-optimizer": {
+      "required": ["company.name", "company.website", "company.offer", "company.main_outcome", "icp.roles", "cta.action"],
+      "recommended": ["company.mechanism", "icp.company_types", "icp.industries", "proof", "cta.url"]
+    },
+    "linkedin-connection-request-writer": {
+      "required": [],
+      "recommended": ["voice.tone", "voice.examples", "icp.roles", "company.offer"]
+    },
+    "linkedin-content-engine": {
+      "required": ["icp.roles", "voice.tone"],
+      "recommended": ["voice.examples", "voice.words_to_use", "voice.words_to_avoid", "company.offer", "proof", "cta.action"]
+    },
+    "linkedin-content-repurposing-engine": {
+      "required": ["icp.roles"],
+      "recommended": ["voice.tone", "voice.examples", "voice.words_to_avoid", "proof"]
+    },
+    "linkedin-dm-writer": {
+      "required": ["icp.roles", "company.main_outcome"],
+      "recommended": ["company.offer", "icp.triggers", "voice.tone", "voice.examples", "cta.action"]
+    },
+    "linkedin-featured-section-builder": {
+      "required": ["icp.roles", "company.offer", "company.main_outcome", "cta.action"],
+      "recommended": ["proof", "cta.url"]
+    },
+    "linkedin-icp-finder": {
+      "required": ["company.offer", "company.main_outcome"],
+      "recommended": ["icp.roles", "icp.disqualifiers", "proof"]
+    },
+    "linkedin-lead-scorer": {
+      "required": ["icp.roles", "icp.company_types", "icp.company_sizes", "icp.disqualifiers"],
+      "recommended": ["icp.industries", "icp.stages", "icp.regions", "icp.triggers", "company.offer"]
+    },
+    "linkedin-positioning-coach": {
+      "required": ["company.offer"],
+      "recommended": ["icp.roles", "icp.triggers", "company.mechanism", "company.main_outcome", "proof"]
+    },
+    "linkedin-profile-optimizer": {
+      "required": ["icp.roles", "company.offer", "company.main_outcome"],
+      "recommended": ["company.mechanism", "proof", "voice.tone", "voice.examples", "cta.action"]
+    }
+  }
+}

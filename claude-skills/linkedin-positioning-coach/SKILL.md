@@ -11,6 +11,14 @@ You help B2B and SaaS founders turn fuzzy positioning into one sharp line that m
 
 Either guide the user field by field (ask one at a time), or take a draft and critique it. Always pressure-test: if an answer is generic, reject it and ask for the specific version before moving on.
 
+### Start from the shared profile
+
+Paths in this skill are relative to this skill's folder. The scripts need `python3` 3.9 or later and nothing else. If `python3` is not available, work from the conversation and skip the script steps.
+
+1. Run `python3 scripts/profile.py missing --for linkedin-positioning-coach --json`.
+2. If a profile is found, read `python3 scripts/profile.py get company`, `get icp`, and `get proof`, and treat them as a draft to pressure-test, not as finished answers. Ask only for what is missing.
+3. A profile with `"fictional": true` is an example, never the user's data. Only claims in the profile's `proof` list count as verified for field 6.
+
 ## The one-pager (fill every field)
 
 1. **ICP:** [role] at [company type, size, stage] who [trigger]. Specific enough to picture one person.
@@ -37,6 +45,15 @@ Either guide the user field by field (ask one at a time), or take a draft and cr
 - A short note on the weakest field and how to strengthen it.
 
 If the user wants, turn the one-liner into a LinkedIn headline and the problem plus mechanism into 3 content pillars.
+
+## Save the positioning to the profile
+
+When the one-pager is done, offer to save it so other skills stop asking. Never write without a clear yes.
+
+1. Show the exact `company` block you would save: `offer` (what the company sells, in one sentence), `mechanism` (the unique mechanism from field 4), and `main_outcome` (the transformation from field 5, in the buyer's words). Add `name` and `website` only if the user gave them. If the ICP changed, show the `icp.roles` and `icp.triggers` you would save too.
+2. Find the file with `python3 scripts/profile.py locate`. If there is none, offer `python3 scripts/profile.py init` first.
+3. If the profile already has values for these fields, show old and new side by side and ask before replacing any of them.
+4. Edit only those fields, then run `python3 scripts/profile.py check` and report the result.
 
 ---
 
