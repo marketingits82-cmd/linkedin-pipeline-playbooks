@@ -1,0 +1,8 @@
+{
+  "last_verified": "2026-12-04",
+  "notes": "Test fixture: a copy of two fields with an invented see_more_cut, to test the See more check. Not a LinkedIn value.",
+  "fields": {
+    "post": {"label": "Feed post", "max": 3000, "unit": "characters", "status": "confirmed", "source": null, "note": "", "see_more_cut": 60},
+    "profile_about": {"label": "Personal profile About section", "max": 2600, "unit": "characters", "status": "to_verify", "source": null, "note": "", "see_more_cut": 60}
+  }
+}
