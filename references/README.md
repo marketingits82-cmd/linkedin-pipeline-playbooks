@@ -26,4 +26,6 @@ The canonical list of markers skills leave in a draft when a fact, source, permi
 4. Confirm the final count in your current LinkedIn interface.
 5. Preview the draft on mobile and desktop before publishing.
 
+Skills run the same check automatically: `validate.py` reads the JSON versions of both references, errors on a confirmed limit that is exceeded, and warns when a limit is only a working value. See [shared/README.md](../shared/README.md).
+
 Platform limits can change. If the live interface conflicts with this repository, trust the live field and open an issue with the date, account type, and screenshot when possible.

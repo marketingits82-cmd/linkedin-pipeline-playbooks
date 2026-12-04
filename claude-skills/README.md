@@ -2,9 +2,16 @@
 
 Installable skills for focused LinkedIn jobs. Each folder contains one `SKILL.md` entry point with the workflow, quality checks, and output contract Claude follows.
 
+## Requirements
+
+- Claude Code, or another Claude surface that loads skills.
+- `python3` 3.9 or later for the scripts inside each skill. They use only the Python standard library, so there is nothing else to install. Check with `python3 --version`.
+
+Without `python3`, the skills still work: Claude follows the same rubric and rules by hand and says in its Checks section that the scripts were not run.
+
 ## Install a skill in Claude Code
 
-Choose one skill folder, then copy the complete folder to one of these locations:
+Choose one skill folder, then copy the complete folder, including its `scripts/` and `data/` folders, to one of these locations:
 
 - Personal use across all projects: `~/.claude/skills/<skill-name>/`
 - One project only: `.claude/skills/<skill-name>/`
@@ -25,6 +32,58 @@ Start Claude Code after copying the folder. Claude can activate the skill automa
 Claude Code watches existing skill directories for changes. If this is the first skill directory created during an active session, restart Claude Code so it can discover the directory.
 
 Official documentation: [Extend Claude with skills](https://code.claude.com/docs/en/skills)
+
+## What the scripts add
+
+Each skill folder carries copies of the shared scripts it needs. Claude runs them during the task:
+
+| Script | What it does | Used by |
+|---|---|---|
+| `scripts/profile.py` | Finds your shared profile and tells the skill which inputs are still missing, so Claude stops asking the same questions | Every skill |
+| `scripts/validate.py` | Checks ready-to-paste copy against LinkedIn character limits, empty phrases, unresolved placeholder markers, and the proof in your profile | Every skill that writes copy |
+| `scripts/score.py` | Turns a rubric evaluation into a total, a tier, and the top fixes, so the same evaluation always gets the same score | Company Page Optimizer, Featured Section Builder, Lead Scorer, Profile Optimizer |
+| `scripts/read_linkedin.py` | Reads LinkedIn's Connections export and lead lists from Clay, Sales Navigator, or a CRM | Lead Scorer, ICP Finder |
+
+Output that went through the validator ends with a short **Checks** section listing anything still to fix or confirm. The scripts are documented in [shared/README.md](../shared/README.md).
+
+## Create your shared profile
+
+The profile is one JSON file with your company, ICP, voice, verified proof, and main call to action. Every skill reads it, so you answer those questions once. It is optional: without it, skills ask as before.
+
+1. Create an empty profile with any installed skill. It never overwrites an existing file:
+
+   ```bash
+   python3 ~/.claude/skills/linkedin-lead-scorer/scripts/profile.py init --path ~/.claude/linkedin-profile.json
+   ```
+
+2. Open `~/.claude/linkedin-profile.json` and fill in what you know. Leave anything unknown empty. The fields are described in `data/profile.schema.json` inside any skill folder, and `data/profile.example.json` shows a complete fictional example.
+3. Check it:
+
+   ```bash
+   python3 ~/.claude/skills/linkedin-lead-scorer/scripts/profile.py check --profile ~/.claude/linkedin-profile.json
+   ```
+
+   `check` reports errors and lists empty fields. To see what one skill still needs, run `profile.py missing --for <skill-name>`.
+
+Skills look for the profile in this order and use the first one found:
+
+1. The path in the `LINKEDIN_PROFILE` environment variable
+2. `linkedin-profile.json` in the current working directory, for a per-project profile
+3. `~/.claude/linkedin-profile.json`
+
+Only list proof you can verify: anything outside the `proof` list is treated as unverified. Mark each proof item `public`, `anonymized`, or `private`; skills never publish a private one. Your profile holds private business details, so keep it out of any repository. This repository ignores `linkedin-profile.json` in `.gitignore`.
+
+Some skills offer to save their result to the profile: the ICP Finder saves your ICP, the Positioning Coach saves your offer, mechanism, and outcome, and the Case Study Builder adds newly verified proof. They show the exact change and write only after you confirm.
+
+## Run your first audit
+
+With the Profile Optimizer installed and your profile filled in, start Claude Code and ask:
+
+```text
+/linkedin-profile-optimizer Audit my LinkedIn profile. Here is my headline, About section, and Featured list: ...
+```
+
+Claude reads your profile, asks only for what is missing, scores each section with the rubric through `score.py`, rewrites the weakest sections, validates the rewrites, and ends with the Checks section. Run the same audit again with the same input and the score is the same.
 
 ## Use a skill from this repository without installing it
 
@@ -59,11 +118,11 @@ Give Claude access to the repository, point it to the selected `SKILL.md`, and a
 ## Get better outputs
 
 1. Provide source material instead of asking Claude to guess.
-2. Include your ICP, objective, and natural voice when relevant.
+2. Fill in your shared profile, or include your ICP, objective, and natural voice when relevant.
 3. Label confidential details before sharing them.
 4. Verify claims, customer names, quotes, and metrics before publishing.
 5. Treat the first result as a working draft and give specific feedback.
 
 ## Safety and accuracy
 
-These skills are designed to mark missing evidence instead of inventing it. You remain responsible for checking claims, permissions, platform limits, and final copy before using an output publicly.
+These skills are designed to mark missing evidence instead of inventing it. The validator flags numbers and client names that are not in your profile's proof list, but it only checks against what you listed. You remain responsible for checking claims, permissions, platform limits, and final copy before using an output publicly.

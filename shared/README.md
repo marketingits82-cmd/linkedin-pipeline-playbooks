@@ -13,6 +13,95 @@ This folder is the single source for scripts and data that several skills use. S
 
 The JSON files in [references/](../references/README.md), such as `linkedin-character-limits.json` and `placeholder-markers.json`, stay in `references/` next to their Markdown versions. Manifests can still list them.
 
+## Scripts
+
+Every script prints readable text by default and JSON with `--json`, so a skill can parse it. The examples run from the repository root; inside an installed skill, use `scripts/` and `data/` relative to the skill folder instead. Exit codes are 0 for success, 1 for a problem that blocks delivery, and 2 for invalid input, unless a script says otherwise.
+
+### profile.py
+
+Finds the user's profile, checks it against [profile.schema.json](data/profile.schema.json), and returns parts of it. Lookup order: the `LINKEDIN_PROFILE` environment variable, then `./linkedin-profile.json`, then `~/.claude/linkedin-profile.json`. Empty values count as missing, not as errors.
+
+```bash
+python3 shared/scripts/profile.py init --path ~/.claude/linkedin-profile.json   # empty profile, never overwrites
+python3 shared/scripts/profile.py locate                                         # which file is used
+python3 shared/scripts/profile.py check                                          # errors, missing fields, proof warnings
+python3 shared/scripts/profile.py get icp                                        # one part: icp, proof, voice.examples, proof.0.claim
+python3 shared/scripts/profile.py missing --for linkedin-lead-scorer             # what this skill still needs
+python3 shared/scripts/profile.py check --profile shared/data/profile.example.json
+```
+
+`missing --for` reads [profile-requirements.json](data/profile-requirements.json), which lists the required and recommended fields of each skill, and exits 1 when a required field is missing.
+
+### validate.py
+
+Checks copy before delivery: length against [linkedin-character-limits.json](../references/linkedin-character-limits.json), the See more cut when the reference has a value for it, empty phrases from [banned-phrases.json](data/banned-phrases.json), markers from [placeholder-markers.json](../references/placeholder-markers.json) and unfilled lowercase slots, and, when a profile is found, numbers and possible client names missing from its proof list.
+
+```bash
+python3 shared/scripts/validate.py --field post --file draft.txt
+python3 shared/scripts/validate.py --field profile_headline --text "I help finance teams close in five days"
+python3 shared/scripts/validate.py --input shared/tests/fixtures/validate/fields.json --no-profile
+python3 shared/scripts/validate.py --file dm.txt --lang en                      # no --field: content checks only
+```
+
+Field ids are the ones in the limits reference. Length counts every character, and the larger of Unicode code points and UTF-16 units is checked, because browser counters count most emoji as two. Each issue has a field, check, severity (`error`, `warning`, or `info`), position, and suggestion. Exit 1 means at least one error.
+
+### score.py
+
+Scores evaluations against a rubric in [data/rubrics/](data/rubrics/lead.json): `company-page`, `featured-asset`, `lead`, and `personal-profile`. Claude chooses the level of each criterion and writes the evidence; the script does the total, tier, gates, disqualifiers, and top three fixes. The rubric format is [rubric.schema.json](data/rubric.schema.json).
+
+Save an evaluation like this one as `evaluation.json`, with one entry per criterion of the rubric:
+
+```json
+{
+  "subject": "Dana Reyes (fictional), Controller at Northwind Parcel (fictional)",
+  "rubric": "lead",
+  "criteria": {
+    "role_fit": {"level": 30, "evidence": "Title is Controller, an ICP buyer role."},
+    "company_fit": {"level": 25, "evidence": "B2B SaaS, 180 employees, Series B."},
+    "decision_power": {"level": 15, "evidence": "Owns the finance tooling budget."},
+    "intent": {"level": 20, "evidence": "Posted about opening a second entity last month."},
+    "reachability": {"level": 5, "evidence": "Connected, no messages yet."}
+  },
+  "disqualifiers": []
+}
+```
+
+```bash
+python3 shared/scripts/score.py --rubric shared/data/rubrics/lead.json --input evaluation.json
+```
+
+The rubric fixtures in `shared/tests/fixtures/` wrap an evaluation like this with its expected result, under the `evaluation` key.
+
+Every criterion needs a level and evidence, or the script rejects the evaluation. A list of evaluations is scored in batch mode and comes back sorted by tier, then total. `--weights <file>` changes criterion weights for one user and is recorded in the output. Exit codes: 0 scored, 2 invalid rubric, weights, or evaluation.
+
+### read_linkedin.py
+
+Reads CSV exports into records with the same field names, whatever the source columns are called.
+
+```bash
+python3 shared/scripts/read_linkedin.py connections Connections.csv
+python3 shared/scripts/read_linkedin.py leads leads.csv --map sales-navigator --json
+```
+
+`connections` reads LinkedIn's own Connections export, including its notes lines before the header. `leads` needs a column map: `clay`, `sales-navigator`, `generic-crm` from [data/lead-maps/](data/lead-maps/clay.json), or a path to your own map. Dates become ISO dates, and a missing required column gives an error that lists the expected and found columns. Exit codes: 0 read, 2 invalid input.
+
+### schema_lite.py
+
+The minimal JSON Schema validator that `profile.py` and `score.py` use. It supports only the keywords these schemas use and fails loudly on any other.
+
+```bash
+python3 shared/scripts/schema_lite.py shared/data/profile.schema.json shared/data/profile.example.json
+```
+
+## Tests
+
+```bash
+python3 -m unittest discover -s shared/tests
+python3 -m unittest discover -s tools/tests
+```
+
+Fixtures in `shared/tests/fixtures/` are fictional. The rubric fixtures hold an evaluation and its expected result; `test_rubrics.py` checks that each one scores as expected and identically every time.
+
 ## Manifest format
 
 ```json

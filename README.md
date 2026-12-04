@@ -16,10 +16,18 @@ Free, practical resources for B2B and SaaS founders and GTM teams building pipel
 
 ### [References](references/README.md)
 - **[LinkedIn Character Limits and Formatter](references/linkedin-character-limits.md)** - current post, article, connection-note, and InMail limits with source links, verification notes, and a practical formatting workflow.
+- **[Placeholder Markers](references/placeholder-markers.md)** - the markers skills leave in a draft when a fact, source, or permission is missing, and which ones block publishing.
 
 ### [Claude skills](claude-skills/README.md)
 
 Installable skills that teach Claude to do one job well, every time. Add a folder to Claude and it activates when you need it.
+
+The skills carry small Python scripts (standard library only) that make the results checkable instead of best effort:
+
+- **Validate:** ready-to-paste copy is checked against LinkedIn character limits, a list of empty phrases in English and Spanish, unresolved placeholder markers, and the verified proof in your profile before it reaches you.
+- **Score repeatably:** audits and lead scores come from rubrics in data files. Claude picks each level with its evidence and a script does the arithmetic, so the same evaluation always gets the same score.
+- **Read exports:** LinkedIn's Connections export and lead lists from Clay, Sales Navigator, or a CRM are read by a script instead of by eye.
+- **Remember the basics:** one shared profile with your ICP, voice, proof, and call to action, so every skill stops asking the same questions.
 
 - **[LinkedIn DM Writer](claude-skills/linkedin-dm-writer/SKILL.md)** - warm, personalized LinkedIn DMs and follow-up sequences (no pitch, high reply rate).
 - **[LinkedIn Lead Scorer](claude-skills/linkedin-lead-scorer/SKILL.md)** - scores prospects 0-100 against your ICP and flags disqualifiers with reasons.
@@ -39,7 +47,7 @@ Installable skills that teach Claude to do one job well, every time. Add a folde
 
 Choose the resource type that matches your workflow:
 
-- **Claude Skill:** Install the complete skill folder under `~/.claude/skills/` for personal use or `.claude/skills/` for one project. See the [Claude Skills guide](claude-skills/README.md).
+- **Claude Skill:** Install the complete skill folder under `~/.claude/skills/` for personal use or `.claude/skills/` for one project, and optionally create your shared profile. The scripts need `python3` 3.9 or later. See the [Claude Skills guide](claude-skills/README.md).
 - **Prompt pack:** Copy the master prompt, replace the bracketed inputs, and run it in your preferred assistant. See the [Prompt Packs guide](prompts/README.md).
 - **Template:** Choose a structure, replace every placeholder, and edit it in your voice. See the [Templates guide](templates/README.md).
 - **Framework:** Follow the decision gates in order, adapt the tools to your stack, and preserve the evidence behind each action. See the [Frameworks guide](frameworks/README.md).
@@ -54,6 +62,9 @@ linkedin-pipeline-playbooks/
 |-- templates/       Copy-and-adapt structures
 |-- frameworks/      Multi-stage operating systems
 |-- references/      Source-linked working references
+|-- shared/          Single source for the scripts and data the skills use
+|-- tools/           Repository checks and the shared-file sync
+|-- plan/            Improvement plan and ticket status
 |-- CONTRIBUTING.md  Quality and contribution standards
 |-- LICENSE          CC BY 4.0 terms
 |-- NOTICE           Attribution for the original material
