@@ -6,7 +6,7 @@ Source-linked working references for LinkedIn fields, limits, and publishing dec
 
 ### [LinkedIn Character Limits and Formatter](linkedin-character-limits.md)
 
-Use it to check current working limits for posts, articles, connection notes, InMail, headlines, About sections, and comments.
+Use it to check current working limits for posts, articles, connection notes, InMail, headlines, About sections, comments, Company Page fields, and Featured items. Scripts read the same values from [linkedin-character-limits.json](linkedin-character-limits.json).
 
 The reference distinguishes between:
 
