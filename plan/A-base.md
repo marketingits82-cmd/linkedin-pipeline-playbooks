@@ -23,7 +23,7 @@ Correcciones y decisiones que el resto del plan necesita. Son tickets pequeños.
 ## A-02. Unificar las marcas de información pendiente
 
 **Depende de:** A-01 (mismo agente, para no editar dm-writer dos veces en paralelo).
-**Archivos:** nuevo `references/placeholder-markers.md`, `references/README.md`, y los `SKILL.md` que usan marcas.
+**Archivos:** nuevo `references/placeholder-markers.md`, nuevo `references/placeholder-markers.json`, `references/README.md`, y los `SKILL.md` que usan marcas.
 
 **Problema:** las skills usan siete marcas distintas: `[PROOF NEEDED]`, `[DETAIL NEEDED]`, `[PERMISSION NEEDED]`, `[REVIEW NEEDED]`, `[CONFIRM]`, `[ANONYMIZED]`, `[ICP]`. El validador (B-30) necesita una lista cerrada.
 
@@ -31,11 +31,13 @@ Correcciones y decisiones que el resto del plan necesita. Son tickets pequeños.
 - Crear `references/placeholder-markers.md` con la lista canónica. Para cada marca: qué significa, si bloquea la entrega (por ejemplo `[PROOF NEEDED]` bloquea, `[ANONYMIZED]` no) y un ejemplo.
 - Decidir si alguna marca se fusiona con otra (por ejemplo `[CONFIRM]` dentro de `[REVIEW NEEDED]`). Justificarlo en el archivo.
 - Actualizar los `SKILL.md` para que usen solo marcas de la lista.
+- Crear `references/placeholder-markers.json` con la misma lista, para el validador (B-30): `{"markers": [{"marker": "[PROOF NEEDED]", "blocking": true, "meaning": "..."}]}`.
 - Añadir el archivo a `references/README.md`.
 
 **Aceptación:**
 - `grep -rhoE "\[[A-Z][A-Z ]+\]" claude-skills | sort -u` devuelve solo marcas que están en la lista canónica.
 - La lista indica para cada marca si bloquea o no.
+- El JSON y el Markdown tienen exactamente las mismas marcas.
 
 ---
 
@@ -86,14 +88,15 @@ Correcciones y decisiones que el resto del plan necesita. Son tickets pequeños.
 - Fuente única en `shared/`:
   - `shared/scripts/` para los scripts (`validate.py`, `score.py`, `profile.py`, `read_linkedin.py`).
   - `shared/data/` para los datos que leen los scripts (límites, marcas, frases vacías, rúbricas).
-- `tools/sync_shared.py` copia a cada skill solo lo que esa skill usa, según un manifiesto `shared/manifest.json` (skill: lista de archivos). Destino: `claude-skills/<skill>/scripts/` y `claude-skills/<skill>/data/`.
+- `tools/sync_shared.py` copia a cada skill solo lo que esa skill usa, según un manifiesto por skill en `shared/manifest.d/<skill>.json` (lista de archivos). Un archivo por skill evita que los agentes del bloque C choquen editando el mismo manifiesto. Destino: `claude-skills/<skill>/scripts/` y `claude-skills/<skill>/data/`.
+- Fuentes que se pueden copiar: `shared/scripts/`, `shared/data/` y los JSON de `references/` (`linkedin-character-limits.json`, `placeholder-markers.json`). Los JSON de `references/` siguen viviendo ahí porque acompañan a su versión en Markdown.
 - `tools/sync_shared.py --check` falla si alguna copia difiere de la fuente. Lo usa el CI.
 - Las copias se suben al repo, para que copiar la carpeta de una skill siga siendo suficiente para instalarla.
 - El perfil del usuario (B-10) nunca vive en el repo. Añadir `linkedin-profile.json` a `.gitignore`.
 - Actualizar `CONTRIBUTING.md`: nuevas carpetas `shared/`, `tools/`, `plan/`, y la regla "edita en `shared/`, nunca en la copia de la skill; luego corre `tools/sync_shared.py`".
 
 **Aceptación:**
-- `python3 tools/sync_shared.py` y `python3 tools/sync_shared.py --check` funcionan con un manifiesto vacío o de ejemplo.
+- `python3 tools/sync_shared.py` y `python3 tools/sync_shared.py --check` funcionan sin manifiestos y con un manifiesto de ejemplo (que se borra al terminar).
 - `CONTRIBUTING.md` explica el flujo en cinco líneas o menos.
 
 ---

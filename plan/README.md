@@ -17,6 +17,87 @@ Que el paquete de skills haga cosas que Claude no haría igual sin él:
 
 Los puntos son una estimación, no una medición. Los evals del bloque D son la medición real.
 
+## Cómo ejecutar este plan en una sesión nueva
+
+Este plan está pensado para que lo ejecute una sesión de Claude Code que no conoce la conversación en la que se escribió. Todo lo necesario está en `plan/`.
+
+### Requisitos
+
+- La sesión tiene que partir de una rama que contenga la carpeta `plan/`. Mientras el plan no esté en `main`, está en la rama `claude/gracious-brahmagupta-837tv4`. Si la sesión arranca en otra rama sin `plan/`, primero: `git fetch origin claude/gracious-brahmagupta-837tv4 && git merge --no-edit FETCH_HEAD`.
+- `python3` 3.9 o superior.
+- Acceso web a `www.linkedin.com/help` (ticket A-03).
+
+### Prompt de arranque
+
+Pegar esto en la sesión nueva:
+
+```text
+Eres el orquestador del plan que está en plan/README.md de este repo.
+Lee plan/README.md y los cuatro archivos de bloque antes de hacer nada.
+Ejecuta la siguiente oleada pendiente según la tabla "Estado de los tickets",
+siguiendo la sección "Procedimiento del orquestador".
+Al cerrar la oleada, actualiza la tabla de estado, haz commit y push,
+dame un informe corto y espera mi confirmación antes de la siguiente oleada.
+No ejecutes tickets bloqueados ni tomes decisiones que el plan marca como del usuario.
+```
+
+### Procedimiento del orquestador
+
+1. **Rama de trabajo:** la rama de desarrollo asignada a la sesión. Todo se junta y se sube ahí. No abrir pull requests salvo que el usuario lo pida.
+2. **Elegir la oleada:** la primera de la tabla "Orden de ejecución" que tenga tickets en estado `pendiente` y todas sus dependencias en `hecho`.
+3. **Lanzar un subagente por ticket o grupo de tickets** de la oleada, en paralelo, con aislamiento en worktree, usando la plantilla de abajo. Si la sesión no puede lanzar subagentes, ejecutar los tickets uno a uno en la propia sesión.
+4. **Revisar** el informe de cada subagente contra los criterios de aceptación del ticket. Si falta alguno, devolverle el ticket con lo que falta, una vez. Si sigue fallando, marcarlo `bloqueado` con el motivo.
+5. **Juntar** las ramas de los subagentes en la rama de trabajo, en el orden de la tabla. Resolver conflictos solo en archivos compartidos previstos (por ejemplo `references/README.md`); si hay un conflicto en otro archivo, parar y avisar al usuario.
+6. **Comprobar** en la rama de trabajo, cuando existan: `python3 -m unittest discover -s shared/tests` y `python3 tools/sync_shared.py --check` y `python3 tools/check_repo.py`. Si algo falla, corregirlo o devolver el ticket antes de cerrar la oleada.
+7. **Cerrar la oleada:** actualizar "Estado de los tickets" (estado y una línea de nota), commit `plan: oleada N cerrada`, push.
+8. **Decisiones del usuario:** si un ticket necesita una decisión que no está resuelta en este archivo (por ejemplo P-2), no inventarla: preguntar al usuario y seguir con lo demás.
+
+### Plantilla para cada subagente
+
+```text
+Trabajas en el repo linkedin-pipeline-playbooks. Tu tarea es el ticket <ID> de plan/<archivo de bloque>.
+Lee primero, en este orden: plan/README.md (sección "Convenciones para todos los agentes"),
+CONTRIBUTING.md y el ticket <ID> completo.
+Haz solo lo que pide el ticket y toca solo los archivos que lista. No edites nada en plan/.
+Haz un commit con el mensaje "<ID>: <resumen corto en inglés>".
+Termina con un informe: archivos cambiados, pruebas que corriste y su resultado,
+cada criterio de aceptación con "cumplido" o "no cumplido" y por qué.
+```
+
+## Estado de los tickets
+
+Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`, `bloqueado`.
+
+| Ticket | Estado | Nota |
+|---|---|---|
+| A-01 | pendiente | |
+| A-02 | pendiente | |
+| A-03 | pendiente | |
+| A-04 | pendiente | |
+| A-05 | hecho | Referencias a PromiseClick eliminadas; atribución en `NOTICE` |
+| A-06 | pendiente | |
+| B-10 | pendiente | |
+| B-11 | pendiente | |
+| B-20 | pendiente | |
+| B-21 | pendiente | |
+| B-22 | pendiente | |
+| B-23 | pendiente | |
+| B-24 | pendiente | |
+| B-25 | pendiente | |
+| B-30 | pendiente | |
+| B-31 | pendiente | |
+| B-40 | pendiente | |
+| B-41 | bloqueado | Espera P-2 (export real de analíticas) |
+| C-60 | pendiente | |
+| C-61 | pendiente | |
+| C-62 | pendiente | |
+| C-63 | pendiente | |
+| C-64 | pendiente | |
+| C-65 | pendiente | |
+| D-50 | pendiente | |
+| D-51 | pendiente | Necesita B-41 |
+| D-52 | pendiente | Opcional |
+
 ## Bloques
 
 | Bloque | Archivo | Qué produce | Edita `SKILL.md` |
@@ -35,7 +116,7 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 | Oleada | Tickets en paralelo | Notas |
 |---|---|---|
 | 0 | A-05, solo | **Hecho** |
-| 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | |
+| 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | A-02 y A-03 tocan `references/README.md`: conflicto pequeño previsto |
 | 2 | B-10, B-20, B-31, B-40 | |
 | 3 | B-11, B-21, B-22, B-23, B-24, B-30 | B-21 a B-24 solo crean JSON y fixtures |
 | 4 | B-25 | Pruebas de repetibilidad de todas las rúbricas |
@@ -51,7 +132,7 @@ Dependencias principales:
 - A-04 -> todo el bloque B
 - B-10 -> B-11 -> C-60 a C-64
 - B-20 -> B-21 a B-24 -> B-25 -> C-60, C-61, C-62
-- B-31 -> B-30 -> C-60, C-62, C-63, C-64
+- B-10 y B-31 -> B-30 -> C-60, C-62, C-63, C-64
 - B-40 -> B-41 (bloqueado por P-2) y C-61
 - C-60 a C-64 -> C-65 -> bloque D
 
@@ -66,7 +147,7 @@ Dependencias principales:
 
 ## Convenciones para todos los agentes
 
-- **Rama:** trabajar en la rama que indique el orquestador. Un commit por ticket, con el id en el mensaje (`B-30: validator core`).
+- **Rama:** cada subagente trabaja en su worktree; el orquestador junta todo en la rama de trabajo de la sesión. Un commit por ticket, con el id en el mensaje (`B-30: validator core`).
 - **Idioma:** el contenido público del repo (skills, referencias, scripts, documentación) sigue en inglés, como el resto del repo. Este plan está en español.
 - **Reglas de `CONTRIBUTING.md`:** sin guiones largos ni medios (em dash, en dash), enlaces locales que resuelvan, nada de `TODO`, fuentes oficiales para límites de la plataforma, fecha de última verificación en referencias.
 - **Código:** Python 3.9 o superior, solo biblioteca estándar. Pruebas con `unittest`. Sin dependencias externas salvo que el ticket lo diga.

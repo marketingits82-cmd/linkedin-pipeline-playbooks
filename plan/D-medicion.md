@@ -20,7 +20,7 @@ Empieza cuando el bloque C está cerrado. Es lo que convierte la estimación de 
 - Hay resultados guardados para las 13 skills.
 - El resumen dice dónde la skill no mejora nada (eso también es un resultado útil).
 
-**Nota:** la skill `skill-creator` disponible en la sesión tiene un flujo para correr evals de skills; evaluar si conviene usarlo.
+**Nota:** si la sesión tiene la skill `skill-creator`, trae un flujo para correr evals de skills con y sin la skill; evaluar si conviene usarlo.
 
 ---
 

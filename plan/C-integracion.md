@@ -10,7 +10,7 @@ Aplicar solo lo que corresponde a la skill (ver la tabla de abajo):
 2. **Rúbrica:** cambiar la puntuación en prosa por: Claude elige el nivel de cada criterio con su evidencia, guarda la evaluación en JSON y corre `scripts/score.py`. El texto de la skill ya no repite los criterios: los lee de `data/rubrics/<rúbrica>.json`.
 3. **Validador:** antes de entregar cualquier texto listo para pegar, correr `scripts/validate.py` sobre cada campo. Corregir los errores. Mostrar los avisos al usuario en una sección corta "Checks".
 4. **Lector:** cuando el usuario da un export, leerlo con `scripts/read_linkedin.py` en lugar de interpretarlo a mano.
-5. Añadir la skill y sus archivos a `shared/manifest.json` y correr `tools/sync_shared.py`.
+5. Crear `shared/manifest.d/<skill>.json` con los archivos que usa la skill y correr `tools/sync_shared.py`.
 6. Mantener el cuerpo de `SKILL.md` por debajo de 500 líneas y cargar los archivos de `data/` solo cuando hacen falta.
 7. Probar la skill con al menos tres pedidos realistas (regla de `CONTRIBUTING.md`) y anotar el resultado en el informe del ticket.
 
@@ -37,7 +37,7 @@ Las skills que "escriben" una parte del perfil (icp-finder, positioning-coach, c
 ## C-60. Página de empresa y Featured
 
 **Depende de:** B-11, B-21, B-23, B-25, B-30. B-41 si ya está cerrado; si no, dejar el criterio Activity con su descriptor sin datos y abrir una nota para integrarlo después.
-**Archivos:** `claude-skills/linkedin-company-page-optimizer/`, `claude-skills/linkedin-featured-section-builder/`, `shared/manifest.json`.
+**Archivos:** `claude-skills/linkedin-company-page-optimizer/`, `claude-skills/linkedin-featured-section-builder/`, y sus `shared/manifest.d/<skill>.json`.
 
 **Aceptación específica:**
 - La auditoría de la página da la misma nota dos veces seguidas con la misma entrada.
@@ -47,7 +47,7 @@ Las skills que "escriben" una parte del perfil (icp-finder, positioning-coach, c
 ## C-61. Lead scorer e ICP finder
 
 **Depende de:** B-11, B-22, B-25, B-40.
-**Archivos:** `claude-skills/linkedin-lead-scorer/`, `claude-skills/linkedin-icp-finder/`, `shared/manifest.json`.
+**Archivos:** `claude-skills/linkedin-lead-scorer/`, `claude-skills/linkedin-icp-finder/`, y sus `shared/manifest.d/<skill>.json`.
 
 **Aceptación específica:**
 - Con un CSV de 50 leads ficticios, el scorer devuelve la tabla ordenada completa en una pasada, calculada por `score.py` en modo lote.
@@ -57,7 +57,7 @@ Las skills que "escriben" una parte del perfil (icp-finder, positioning-coach, c
 ## C-62. About, perfil personal y posicionamiento
 
 **Depende de:** B-11, B-24, B-25, B-30.
-**Archivos:** `claude-skills/linkedin-about-section-writer/`, `claude-skills/linkedin-profile-optimizer/`, `claude-skills/linkedin-positioning-coach/`, `shared/manifest.json`.
+**Archivos:** `claude-skills/linkedin-about-section-writer/`, `claude-skills/linkedin-profile-optimizer/`, `claude-skills/linkedin-positioning-coach/`, y sus `shared/manifest.d/<skill>.json`.
 
 **Aceptación específica:**
 - El About y el headline se validan contra sus límites y la lista de frases vacías.
@@ -66,7 +66,7 @@ Las skills que "escriben" una parte del perfil (icp-finder, positioning-coach, c
 ## C-63. Conexión, DMs y paso de comentario a DM
 
 **Depende de:** A-01, B-11, B-30.
-**Archivos:** `claude-skills/linkedin-connection-request-writer/`, `claude-skills/linkedin-dm-writer/`, `claude-skills/linkedin-comment-to-dm-bridge/`, `shared/manifest.json`.
+**Archivos:** `claude-skills/linkedin-connection-request-writer/`, `claude-skills/linkedin-dm-writer/`, `claude-skills/linkedin-comment-to-dm-bridge/`, y sus `shared/manifest.d/<skill>.json`.
 
 **Aceptación específica:**
 - Ninguna nota de conexión entregada supera 200 caracteres salvo que el usuario haya confirmado 300.
@@ -75,14 +75,14 @@ Las skills que "escriben" una parte del perfil (icp-finder, positioning-coach, c
 ## C-64. Contenido y casos de éxito
 
 **Depende de:** B-11, B-30. B-41 si ya está cerrado.
-**Archivos:** `claude-skills/linkedin-content-engine/`, `claude-skills/linkedin-content-repurposing-engine/`, `claude-skills/linkedin-case-study-builder/`, `shared/manifest.json`.
+**Archivos:** `claude-skills/linkedin-content-engine/`, `claude-skills/linkedin-content-repurposing-engine/`, `claude-skills/linkedin-case-study-builder/`, y sus `shared/manifest.d/<skill>.json`.
 
 **Aceptación específica:**
 - Los posts se validan contra el límite de 3.000 caracteres y la lista de frases vacías.
 - El case study builder marca como aviso cualquier cifra que no esté en `proof` del perfil.
 - Si hay analíticas, el content engine usa los mejores posts del usuario como referencia de formato y tema.
 
-**Nota de orquestación:** C-60 a C-64 editan `shared/manifest.json` a la vez. Cada agente añade solo sus entradas; el orquestador resuelve los conflictos de ese archivo al juntar las ramas. Alternativa si se prefiere evitarlo: un archivo de manifiesto por skill (`shared/manifest.d/<skill>.json`), decisión que se toma en A-04.
+**Nota de orquestación:** cada skill tiene su propio manifiesto (`shared/manifest.d/<skill>.json`, ver A-04), así que C-60 a C-64 no comparten ningún archivo.
 
 ---
 

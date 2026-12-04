@@ -141,7 +141,7 @@ Cada script:
 
 ### B-30. Script validador
 
-**Depende de:** A-02, A-03, A-04, B-31. Usa B-11 si está disponible (la prueba contra el perfil es opcional).
+**Depende de:** A-02, A-03, A-04, B-10, B-31. También B-10: la comprobación contra el perfil lee el JSON del perfil según `profile.schema.json`, sin depender de B-11, que se hace en paralelo.
 **Archivos:** nuevo `shared/scripts/validate.py`, `shared/tests/test_validate.py`, fixtures en `shared/tests/fixtures/validate/`.
 
 **Hacer:**
@@ -150,7 +150,7 @@ Cada script:
   1. **Límites:** cuenta caracteres como LinkedIn (espacios y saltos de línea incluidos; documentar cómo cuentan los emoji). Error si supera el máximo. Aviso si el campo es `to_verify`.
   2. **Corte visible:** para About y posts, aviso si la idea principal no está antes del corte de "See more" (usar el valor de la referencia si existe; si no, no comprobarlo).
   3. **Frases vacías:** según `banned-phrases.json`, con la sugerencia.
-  4. **Marcas pendientes:** según `placeholder-markers.md` (A-02). Error para las que bloquean.
+  4. **Marcas pendientes:** según `references/placeholder-markers.json` (A-02). Error para las que bloquean.
   5. **Pruebas no verificadas (si hay perfil):** cifras, porcentajes y nombres de clientes que aparecen en el texto pero no en `proof` del perfil. Aviso, no error.
 - Salida: lista de problemas con campo, tipo, gravedad, posición y sugerencia.
 
