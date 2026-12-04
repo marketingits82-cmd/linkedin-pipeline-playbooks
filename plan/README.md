@@ -83,7 +83,7 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 | B-22 | hecho | Pesos fijos; pesos propios con `--weights`, registrados en la salida. 4 descalificadores duros y un `gate` (rol fuera del grupo de compra, como mucho C). 6 fixtures: A, B, C, nota baja, competidor y pesos propios |
 | B-23 | hecho | Total sobre 10 y tiers Keep, Improve y Remove. La interacción no es criterio; dos `gates` de relevancia ICP. Enlace roto y oferta caducada son descalificadores |
 | B-24 | hecho | 7 secciones con niveles 0 a 2, total sobre 14, tiers Weak, Okay y Strong |
-| B-25 | pendiente | |
+| B-25 | hecho | `shared/tests/test_rubrics.py`: esquema, ejemplos y descriptores únicos, nota esperada de cada fixture, y resultado idéntico al puntuar dos veces, con claves en otro orden, por la línea de comandos y por lotes |
 | B-30 | hecho | `validate.py`: límites (cuenta en puntos de código y UTF-16, usa el mayor), frases vacías en los dos idiomas, marcas y huecos sin rellenar, y pruebas sin verificar contra el perfil. El corte de See more no se comprueba porque la referencia no tiene valor; se activa si se añade `see_more_cut` |
 | B-31 | hecho | 39 entradas en inglés y 37 en español; patrones acotados con `exceptions` y frases `not_flagged` comprobadas por pruebas |
 | B-40 | hecho | `read_linkedin.py connections` y `leads --map`; mapas de ejemplo en `shared/data/lead-maps/` (clay, sales-navigator, generic-crm) |
@@ -119,7 +119,7 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 | 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | **Hecho** |
 | 2 | B-10, B-20, B-31, B-40 | **Hecho** |
 | 3 | B-11, B-21, B-22, B-23, B-24, B-30 | **Hecho** |
-| 4 | B-25 | Pruebas de repetibilidad de todas las rúbricas |
+| 4 | B-25 | **Hecho** |
 | 5 | C-60, C-61, C-62, C-63, C-64 | Cada agente es dueño de sus skills |
 | 6 | C-65 | Documentación de instalación y README |
 | 7 | D-50, D-51, D-52 | D-52 es opcional |
