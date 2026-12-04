@@ -77,14 +77,14 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 | A-05 | hecho | Referencias a PromiseClick eliminadas; atribución en `NOTICE` |
 | A-06 | hecho | `.github/workflows/checks.yml` y `tools/check_repo.py`; la coherencia Markdown y JSON de límites y marcas (A-02, A-03) se comprueba aquí |
 | B-10 | hecho | Esquema y ejemplo ficticio (Lumen Ledger). Añadido `shared/scripts/schema_lite.py`: validador mínimo de JSON Schema que reutilizan B-11 y B-25 |
-| B-11 | pendiente | |
+| B-11 | hecho | `profile.py` con `locate`, `check`, `get`, `missing --for` e `init` (nunca sobrescribe). `profile-requirements.json` cubre las 13 skills. Los valores vacíos cuentan como faltantes, así que el perfil de `init` pasa `check` |
 | B-20 | hecho | `score.py` con tiers por porcentaje, descalificadores, `gates` (para la regla del Featured, B-23) y `--weights` (pesos propios del lead scorer, B-22). Necesita `schema_lite.py` en el manifiesto |
-| B-21 | pendiente | |
-| B-22 | pendiente | |
-| B-23 | pendiente | |
-| B-24 | pendiente | |
+| B-21 | hecho | 7 áreas, total sobre 14, tiers Strong, Needs work y Weak. Activity con umbrales de analíticas y alternativa por el feed visible cuando no hay datos |
+| B-22 | hecho | Pesos fijos; pesos propios con `--weights`, registrados en la salida. 4 descalificadores duros y un `gate` (rol fuera del grupo de compra, como mucho C). 6 fixtures: A, B, C, nota baja, competidor y pesos propios |
+| B-23 | hecho | Total sobre 10 y tiers Keep, Improve y Remove. La interacción no es criterio; dos `gates` de relevancia ICP. Enlace roto y oferta caducada son descalificadores |
+| B-24 | hecho | 7 secciones con niveles 0 a 2, total sobre 14, tiers Weak, Okay y Strong |
 | B-25 | pendiente | |
-| B-30 | pendiente | |
+| B-30 | hecho | `validate.py`: límites (cuenta en puntos de código y UTF-16, usa el mayor), frases vacías en los dos idiomas, marcas y huecos sin rellenar, y pruebas sin verificar contra el perfil. El corte de See more no se comprueba porque la referencia no tiene valor; se activa si se añade `see_more_cut` |
 | B-31 | hecho | 39 entradas en inglés y 37 en español; patrones acotados con `exceptions` y frases `not_flagged` comprobadas por pruebas |
 | B-40 | hecho | `read_linkedin.py connections` y `leads --map`; mapas de ejemplo en `shared/data/lead-maps/` (clay, sales-navigator, generic-crm) |
 | B-41 | bloqueado | Espera P-2 (export real de analíticas) |
@@ -118,7 +118,7 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 | 0 | A-05, solo | **Hecho** |
 | 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | **Hecho** |
 | 2 | B-10, B-20, B-31, B-40 | **Hecho** |
-| 3 | B-11, B-21, B-22, B-23, B-24, B-30 | B-21 a B-24 solo crean JSON y fixtures |
+| 3 | B-11, B-21, B-22, B-23, B-24, B-30 | **Hecho** |
 | 4 | B-25 | Pruebas de repetibilidad de todas las rúbricas |
 | 5 | C-60, C-61, C-62, C-63, C-64 | Cada agente es dueño de sus skills |
 | 6 | C-65 | Documentación de instalación y README |
