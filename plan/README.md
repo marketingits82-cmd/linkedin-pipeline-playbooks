@@ -78,7 +78,7 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 | A-06 | hecho | `.github/workflows/checks.yml` y `tools/check_repo.py`; la coherencia Markdown y JSON de límites y marcas (A-02, A-03) se comprueba aquí |
 | B-10 | hecho | Esquema y ejemplo ficticio (Lumen Ledger). Añadido `shared/scripts/schema_lite.py`: validador mínimo de JSON Schema que reutilizan B-11 y B-25 |
 | B-11 | hecho | `profile.py` con `locate`, `check`, `get`, `missing --for` e `init` (nunca sobrescribe). `profile-requirements.json` cubre las 13 skills. Los valores vacíos cuentan como faltantes, así que el perfil de `init` pasa `check` |
-| B-20 | hecho | `score.py` con tiers por porcentaje, descalificadores, `gates` (para la regla del Featured, B-23) y `--weights` (pesos propios del lead scorer, B-22). Necesita `schema_lite.py` en el manifiesto |
+| B-20 | hecho | `score.py` con tiers por porcentaje, descalificadores, `gates` (para la regla del Featured, B-23) y `--weights` (pesos propios del lead scorer, B-22). Necesita `schema_lite.py` en el manifiesto. En la oleada 5, el modo lote pasa a ordenar por tier y luego por total |
 | B-21 | hecho | 7 áreas, total sobre 14, tiers Strong, Needs work y Weak. Activity con umbrales de analíticas y alternativa por el feed visible cuando no hay datos |
 | B-22 | hecho | Pesos fijos; pesos propios con `--weights`, registrados en la salida. 4 descalificadores duros y un `gate` (rol fuera del grupo de compra, como mucho C). 6 fixtures: A, B, C, nota baja, competidor y pesos propios |
 | B-23 | hecho | Total sobre 10 y tiers Keep, Improve y Remove. La interacción no es criterio; dos `gates` de relevancia ICP. Enlace roto y oferta caducada son descalificadores |
@@ -88,11 +88,11 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 | B-31 | hecho | 39 entradas en inglés y 37 en español; patrones acotados con `exceptions` y frases `not_flagged` comprobadas por pruebas |
 | B-40 | hecho | `read_linkedin.py connections` y `leads --map`; mapas de ejemplo en `shared/data/lead-maps/` (clay, sales-navigator, generic-crm) |
 | B-41 | bloqueado | Espera P-2 (export real de analíticas) |
-| C-60 | pendiente | |
-| C-61 | pendiente | |
-| C-62 | pendiente | |
-| C-63 | pendiente | |
-| C-64 | pendiente | |
+| C-60 | hecho | Perfil, `score.py` (company-page, featured-asset) y `validate.py` en las dos skills. Featured se puntúa en un lote y el tier es la decisión Keep, Improve o Remove. Activity usa el descriptor sin datos hasta B-41 (pendiente integrar el lector) |
+| C-61 | hecho | El scorer lee el ICP del perfil, los CSV con `read_linkedin.py` y puntúa todo en un lote; probado con 50 leads ficticios. El ICP finder lee el export de conexiones y ofrece guardar `icp` con confirmación |
+| C-62 | hecho | About y headline validados; el perfil personal se puntúa con `personal-profile.json`. El posicionamiento ofrece guardar `company` con confirmación |
+| C-63 | hecho | Notas validadas contra 200 caracteres salvo confirmación de 300; DMs, InMail y respuestas públicas validados (frases vacías, presión de venta, huecos) |
+| C-64 | hecho | Posts validados contra 3.000 caracteres; el case study builder avisa de cifras y clientes fuera de `proof` y ofrece guardar pruebas nuevas. Mejores posts por tasa de interacción si el usuario da analíticas; lector pendiente de B-41 |
 | C-65 | pendiente | |
 | D-50 | pendiente | |
 | D-51 | pendiente | Necesita B-41 |
@@ -120,7 +120,7 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 | 2 | B-10, B-20, B-31, B-40 | **Hecho** |
 | 3 | B-11, B-21, B-22, B-23, B-24, B-30 | **Hecho** |
 | 4 | B-25 | **Hecho** |
-| 5 | C-60, C-61, C-62, C-63, C-64 | Cada agente es dueño de sus skills |
+| 5 | C-60, C-61, C-62, C-63, C-64 | **Hecho** |
 | 6 | C-65 | Documentación de instalación y README |
 | 7 | D-50, D-51, D-52 | D-52 es opcional |
 | Bloqueado | B-41 | Necesita un export real de analíticas (ver decisiones) |
