@@ -76,17 +76,17 @@ Solo el orquestador edita esta tabla. Estados: `pendiente`, `en curso`, `hecho`,
 | A-04 | hecho | `shared/`, `tools/sync_shared.py` con manifiestos en `shared/manifest.d/`; las carpetas `scripts/` y `data/` de cada skill las gestiona la herramienta |
 | A-05 | hecho | Referencias a PromiseClick eliminadas; atribución en `NOTICE` |
 | A-06 | hecho | `.github/workflows/checks.yml` y `tools/check_repo.py`; la coherencia Markdown y JSON de límites y marcas (A-02, A-03) se comprueba aquí |
-| B-10 | pendiente | |
+| B-10 | hecho | Esquema y ejemplo ficticio (Lumen Ledger). Añadido `shared/scripts/schema_lite.py`: validador mínimo de JSON Schema que reutilizan B-11 y B-25 |
 | B-11 | pendiente | |
-| B-20 | pendiente | |
+| B-20 | hecho | `score.py` con tiers por porcentaje, descalificadores, `gates` (para la regla del Featured, B-23) y `--weights` (pesos propios del lead scorer, B-22). Necesita `schema_lite.py` en el manifiesto |
 | B-21 | pendiente | |
 | B-22 | pendiente | |
 | B-23 | pendiente | |
 | B-24 | pendiente | |
 | B-25 | pendiente | |
 | B-30 | pendiente | |
-| B-31 | pendiente | |
-| B-40 | pendiente | |
+| B-31 | hecho | 39 entradas en inglés y 37 en español; patrones acotados con `exceptions` y frases `not_flagged` comprobadas por pruebas |
+| B-40 | hecho | `read_linkedin.py connections` y `leads --map`; mapas de ejemplo en `shared/data/lead-maps/` (clay, sales-navigator, generic-crm) |
 | B-41 | bloqueado | Espera P-2 (export real de analíticas) |
 | C-60 | pendiente | |
 | C-61 | pendiente | |
@@ -117,7 +117,7 @@ Los tickets de una misma oleada se pueden lanzar en paralelo. Una oleada empieza
 |---|---|---|
 | 0 | A-05, solo | **Hecho** |
 | 1 | A-01 + A-02 (un agente), A-03, A-04 + A-06 (un agente) | **Hecho** |
-| 2 | B-10, B-20, B-31, B-40 | |
+| 2 | B-10, B-20, B-31, B-40 | **Hecho** |
 | 3 | B-11, B-21, B-22, B-23, B-24, B-30 | B-21 a B-24 solo crean JSON y fixtures |
 | 4 | B-25 | Pruebas de repetibilidad de todas las rúbricas |
 | 5 | C-60, C-61, C-62, C-63, C-64 | Cada agente es dueño de sus skills |
